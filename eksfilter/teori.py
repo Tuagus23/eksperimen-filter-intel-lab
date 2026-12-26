@@ -5,7 +5,7 @@ Untuk sinyal dengan spektrum daya S(f) = A f^-p dan derau putih, filter dengan r
     MSE(h) = A h^(p-1) B + c / h,   B = integral |1 - H(u)|^2 u^-p du,   c sebanding dengan sigma^2 V,   V = integral |H(u)|^2 du.
 
 Minimumnya terjadi pada h yang sebanding dengan sigma^(2/p), dan nilai minimumnya sebanding dengan B^(1/p) V^((p-1)/p).
-Jadi peringkat filter hanya bergantung pada p. Berlaku di bagian tengah sinyal (tanpa pengaruh tepi) dan untuk p di antara 1 dan 5.
+Di naskah, p ditulis beta, sedangkan B dan V ditulis K1 dan K2. Jadi peringkat filter hanya bergantung pada p. Berlaku di bagian tengah sinyal (tanpa pengaruh tepi) dan untuk p di antara 1 dan 5.
 """
 
 from __future__ import annotations

@@ -46,6 +46,13 @@ INGGRIS = {
     "Keunggulan RMSE Butterworth (%)": "RMSE advantage of Butterworth (%)", "Kebijakan tepi Butterworth": "Butterworth edge policy", "Kebijakan tepi MA": "Moving-average edge policy", "derau": "noise", "sampel": "samples",
     "masukan berderau": "noisy input", "suhu terekam": "recorded temperature", "Waktu sebelum akhir rekaman (menit)": "Time before the end of the record (min)", "Suhu (°C)": "Temperature (°C)", "Contoh: mote": "Example: sensor",
     "derau masukan": "noise of the input", "Jarak dari ujung rekaman (menit)": "Distance from the end of the record (min)", "Galat di dekat ujung, 50 mote": "Error near the ends, 50 sensors",
+    "Waktu (jam)": "Time (h)", "Waktu (menit)": "Time (min)", "Rekaman asli": "Original record", "Perbesaran 20 menit": "20-minute close-up", "Ditambah derau 0,5 °C": "With 0.5 °C noise added",
+    "1. Data terbuka": "1. Open data", "Intel Lab: 54 sensor, tiap 30 detik\nCU-BEMS: lantai 2–7, tiap 60 detik": "Intel Lab: 54 sensors, every 30 s\nCU-BEMS: floors 2–7, every 60 s",
+    "2. Seleksi": "2. Selection", "buang bacaan rusak dan lonjakan\nperbaiki format desimal CU-BEMS\npotong menjadi rekaman 6 jam": "drop faulty readings and spikes\nrepair the CU-BEMS decimals\ncut into 6-hour records",
+    "3. Ukur derau": "3. Measure the noise", "selisih orde dua, simpangan Allan\nkalibrasi pada suhu tiruan\n(pertanyaan 1)": "second differences, Allan deviation\ncalibration on synthetic temperature\n(question 1)",
+    "4. Hitung galat harapan": "4. Compute the expected error", "4 filter, 4 kebijakan tepi, bawaan SciPy\nderau asli dan derau 0,05–2 °C\n(pertanyaan 2 dan 3)": "4 filters, 4 edge policies, SciPy defaults\nactual noise and 0.05–2 °C noise\n(questions 2 and 3)",
+    "5. Pilih parameter": "5. Choose the parameter", "dari sensor lain, GCV, SURE,\nvarians Allan, rumus Sadeghi\n(pertanyaan 4)": "from other sensors, GCV, SURE,\nAllan variance, Sadeghi rule\n(question 4)",
+    "6. Uji dan jelaskan": "6. Test and explain", "Wilcoxon, Holm, bootstrap\nuji ketahanan\nkemiringan spektrum suhu": "Wilcoxon, Holm, bootstrap\nrobustness checks\nslope of the temperature spectrum",
     "Satu parameter": "One setting for all", "Varians Allan": "Allan variance", "Rumus Sadeghi": "Sadeghi rule", "Median tambahan RMSE (%)": "Median extra RMSE (%)",
 }
 _bahasa = "id"
@@ -94,6 +101,61 @@ def _label_ujung(ax, label: list[tuple[str, float, str]], x: float, jarak: float
     for (teks, nilai, warna), asal, baru in zip(urut, y, geser):
         ax.annotate(teks, xy=(x, nilai), xytext=(15, (baru - asal) / skala), textcoords="offset points", va="center", fontsize=7.5, color=TINTA,
                     arrowprops={"arrowstyle": "-", "color": warna, "linewidth": 0.8, "shrinkA": 1, "shrinkB": 3}, annotation_clip=False)
+
+
+def gambar_alur(akar: Path) -> None:
+    kotak = [("1. Data terbuka", "Intel Lab: 54 sensor, tiap 30 detik\nCU-BEMS: lantai 2–7, tiap 60 detik"),
+             ("2. Seleksi", "buang bacaan rusak dan lonjakan\nperbaiki format desimal CU-BEMS\npotong menjadi rekaman 6 jam"),
+             ("3. Ukur derau", "selisih orde dua, simpangan Allan\nkalibrasi pada suhu tiruan\n(pertanyaan 1)"),
+             ("4. Hitung galat harapan", "4 filter, 4 kebijakan tepi, bawaan SciPy\nderau asli dan derau 0,05–2 °C\n(pertanyaan 2 dan 3)"),
+             ("5. Pilih parameter", "dari sensor lain, GCV, SURE,\nvarians Allan, rumus Sadeghi\n(pertanyaan 4)"),
+             ("6. Uji dan jelaskan", "Wilcoxon, Holm, bootstrap\nuji ketahanan\nkemiringan spektrum suhu")]
+    fig, a = plt.subplots(figsize=(7.2, 2.75), layout="constrained")
+    a.set_xlim(0, 100)
+    a.set_ylim(0, 100)
+    a.axis("off")
+    lebar, tinggi, kolom, baris = 30, 38, (0.5, 35, 69.5), (60, 2)
+    panah = {"arrowstyle": "-|>", "color": TINTA2, "linewidth": 1.1, "shrinkA": 0, "shrinkB": 0, "mutation_scale": 9}
+    for i, (judul, isi) in enumerate(kotak):
+        x, y = kolom[i % 3], baris[i // 3]
+        a.add_patch(plt.Rectangle((x, y), lebar, tinggi, facecolor="#f3f8fe", edgecolor=BIRU, linewidth=0.9))
+        a.text(x + lebar / 2, y + tinggi - 4.5, _t(judul), ha="center", va="top", fontsize=8.5, fontweight="bold", color=TINTA)
+        a.text(x + lebar / 2, y + tinggi - 15, _t(isi), ha="center", va="top", fontsize=7.3, color=TINTA, linespacing=1.35)
+        if i % 3 < 2:
+            a.annotate("", xy=(kolom[i % 3 + 1], y + tinggi / 2), xytext=(x + lebar, y + tinggi / 2), arrowprops=panah)
+    tengah = (baris[0] + baris[1] + tinggi) / 2  # panah siku dari kotak 3 ke kotak 4
+    a.plot([kolom[2] + lebar / 2] * 2 + [kolom[0] + lebar / 2], [baris[0], tengah, tengah], color=TINTA2, linewidth=1.1, solid_joinstyle="miter")
+    a.annotate("", xy=(kolom[0] + lebar / 2, baris[1] + tinggi), xytext=(kolom[0] + lebar / 2, tengah), arrowprops=panah)
+    _simpan(fig, akar, "alur")
+
+
+def gambar_contoh(akar: Path, cfg: dict) -> None:
+    """Satu rekaman Intel Lab yang lengkap: asli, diperbesar pada bagian tenang, dan setelah ditambah derau yang lazim dipakai."""
+    j, _ = data.jendela_intel(cfg, akar)
+    rentang = np.ptp(j.acuan, axis=0)
+    k = int(np.flatnonzero((j.ada.mean(axis=0) > 0.95) & (rentang > 2) & (rentang < 4))[0])
+    ada, x = j.ada[:, k], j.acuan[:, k]
+    n = round(1200 / j.periode_s)
+    gerak = np.convolve(np.diff(x, 2) ** 2, np.ones(n - 2), mode="valid")  # bagian 20 menit yang paling tenang, tanpa sampel hilang
+    lengkap = np.convolve(ada, np.ones(n), mode="valid") > n - 0.5
+    i = int(np.argmin(np.where(lengkap, gerak, np.inf)))
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.2, 2.35), layout="constrained")
+    jam = np.arange(len(x)) * j.periode_s / 3600
+    a.plot(jam[ada], x[ada], color=BIRU, linewidth=1)
+    a.axvspan(jam[i], jam[i + n - 1], color=ORANYE, alpha=0.25, linewidth=0)
+    menit = np.arange(n) * j.periode_s / 60
+    b.plot(menit, x[i:i + n], color=ABU, linewidth=0.8)
+    b.scatter(menit, x[i:i + n], s=9, color=BIRU, linewidth=0, zorder=3)
+    berderau = x + 0.5 * np.random.default_rng(4).normal(size=len(x))
+    c.plot(jam[ada], berderau[ada], color=TINTA2, linewidth=0.5)
+    a.set_ylim(c.get_ylim())
+    for s, judul, sumbu, bentuk in ((a, f"a  {_t('Rekaman asli')}, mote {j.sensor[k]}", "Waktu (jam)", "g"), (b, "b  " + _t("Perbesaran 20 menit"), "Waktu (menit)", ".2f"), (c, "c  " + _t("Ditambah derau 0,5 °C"), "Waktu (jam)", "g")):
+        s.set_title(judul)
+        s.set_xlabel(_t(sumbu))
+        _sumbu_biasa(s, "x")
+        _sumbu_biasa(s, "y", bentuk)
+    a.set_ylabel(_t("Suhu (°C)"))
+    _simpan(fig, akar, "contoh")
 
 
 def gambar_derau(akar: Path, hasil: dict[str, Path]) -> None:
@@ -368,6 +430,8 @@ def semua(akar: Path) -> None:
     if "intel" not in hasil:
         return
     with plt.rc_context(GAYA):
+        gambar_alur(akar)
+        gambar_contoh(akar, cfg)
         gambar_derau(akar, hasil)
         gambar_parameter(akar, hasil, ringkas)
         gambar_teori(akar, hasil, ringkas)

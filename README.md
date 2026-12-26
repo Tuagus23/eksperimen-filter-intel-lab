@@ -36,7 +36,7 @@ Untuk menjalankan tes:
 
 ## Naskah paper
 
-`naskah/naskah.docx` siap disunting di Word. Bagian bertanda kuning harus Anda lengkapi. Dua skrip di `naskah/sumber/` bersifat opsional:
+`naskah/naskah.docx` berisi paper lengkap dalam format umum (A4, belum mengikuti templat jurnal): pendahuluan sampai kesimpulan, 11 tabel, 8 gambar, nomenklatur, dan empat lampiran. Berkas ini siap disunting di Word. Bagian bertanda kuning harus Anda lengkapi. Draf yang sempat disesuaikan ke jurnal JOKI ITB tersimpan di cabang Git `joki`. Dua skrip di `naskah/sumber/` bersifat opsional:
 
 - `periksa_angka.py` mencocokkan angka di `naskah.md` dengan `hasil/`.
 - `bangun.py --timpa` menulis ulang `naskah.docx` dari `naskah.md`, sehingga **suntingan Anda di Word akan hilang**. Perlu [pandoc](https://pandoc.org) dan paket `python-docx`.
@@ -52,7 +52,7 @@ Untuk menjalankan tes:
 | `jalankan.py` | menjalankan semua eksperimen |
 | `eksfilter/` | kode: `data`, `filters`, `noise`, `risk`, `pilih`, `teori`, `stats`, `eksperimen`, `gambar` |
 | `hasil/` | tabel CSV per dataset dan `ringkasan.json` |
-| `gambar/` | enam gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
+| `gambar/` | delapan gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
 | `literatur/` | matriks 48 paper dari proyek lama dan `referensi.bib` |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
 | `tests/` | 24 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
