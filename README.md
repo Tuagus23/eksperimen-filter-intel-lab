@@ -2,7 +2,7 @@
 
 Proyek ini berdiri sendiri dan terpisah dari `noise-data-intel-lab`. Isinya eksperimen untuk paper: berapa noise suhu Intel Lab yang sebenarnya, dan apa akibatnya bagi perbandingan Moving Average dengan Butterworth.
 
-**Mulai dari [LAPORAN.pdf](LAPORAN.pdf)** (isinya sama dengan `LAPORAN.md`). Rancangan dan hipotesis ada di [PROTOKOL.md](PROTOKOL.md).
+**Naskah papernya di [naskah/naskah.docx](naskah/naskah.docx).** Ringkasan hasil untuk Anda sendiri ada di [LAPORAN.pdf](LAPORAN.pdf) (isinya sama dengan `LAPORAN.md`), sedangkan rancangan dan hipotesis ada di [PROTOKOL.md](PROTOKOL.md).
 
 ## Menjalankan ulang di Windows
 
@@ -38,16 +38,17 @@ Untuk menjalankan tes:
 
 | Bagian | Isi |
 |---|---|
+| `naskah/` | naskah paper (`naskah.docx`, `naskah.pdf`) dan sumbernya di `naskah/sumber/` |
 | `LAPORAN.md`, `LAPORAN.pdf` | hasil dan artinya |
 | `PROTOKOL.md` | pertanyaan, aturan, dan hipotesis yang ditulis sebelum hasil dihitung |
 | `config.json` | semua pengaturan eksperimen |
 | `jalankan.py` | menjalankan semua eksperimen |
-| `eksfilter/` | kode: `data`, `filters`, `noise`, `risk`, `pilih`, `stats`, `eksperimen`, `gambar` |
+| `eksfilter/` | kode: `data`, `filters`, `noise`, `risk`, `pilih`, `teori`, `stats`, `eksperimen`, `gambar` |
 | `hasil/` | tabel CSV per dataset dan `ringkasan.json` |
-| `gambar/` | lima gambar paper dalam PNG 300 dpi dan PDF vektor |
-| `literatur/` | matriks 48 paper dan `referensi.bib`, disalin dari proyek lama |
+| `gambar/` | enam gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
+| `literatur/` | matriks 48 paper dari proyek lama dan `referensi.bib` |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
-| `tests/` | 20 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
+| `tests/` | 24 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
 
 ## Eksperimen dan berkas hasilnya
 
@@ -60,6 +61,7 @@ Untuk menjalankan tes:
 | E4 | Seberapa besar pengaruh ujung sinyal? | `e4_matriks_tepi`, `e4_per_sigma`, `e4_profil_ujung`, `e4_panjang_sinyal` |
 | E5 | Bisakah parameter dipilih tanpa ground truth? | `e5_pemilihan` |
 | E6 | Apakah kesimpulan tahan terhadap asumsi? | `e6_ketahanan` |
+| E7 | Mengapa selisih antarfilter sebesar itu? (di luar protokol) | `e7_teori`, `e7_spektrum` |
 
 Pada tabel perbandingan, metode A adalah Moving Average dan metode B adalah pembandingnya. Selisih positif berarti metode B lebih baik.
 

@@ -218,16 +218,17 @@ def e4_tepi(k: Kasus) -> dict:
     risiko_ma = {t: risk.risiko(k.keluarga["MA"], j, t)["seluruh"] for t in TEPI}
     risiko_bw = {t: risk.risiko(k.keluarga["Butterworth"], j, t)["seluruh"] for t in TEPI}
     risiko_bw["odd, 9 sampel"] = risk.risiko(bawaan, j, "odd")["seluruh"]
+    risiko_ma["reflect"] = risk.risiko(k.keluarga["MA"], j, "reflect")["seluruh"]
 
     def terbaik(r: risk.Risiko, s: float) -> np.ndarray:
         return _silang(r.mse(s), j.sensor)[0]
 
     matriks, per_sigma = [], []
-    for ta in TEPI:
+    for ta in risiko_ma:
         for tb in risiko_bw:
             matriks.append({"tepi_ma": ta, "tepi_butterworth": tb, **stats.bandingkan(terbaik(risiko_ma[ta], lama), terbaik(risiko_bw[tb], lama), j.sensor, j.mulai_s, b, seed)})
     for s in k.sigma:
-        for nama, ta, tb in [("pipeline lama", "replicate", "odd, 9 sampel")] + [(f"keduanya {t}", t, t) for t in TEPI]:
+        for nama, ta, tb in [("pipeline lama", "replicate", "odd, 9 sampel"), ("bawaan SciPy", "reflect", "odd, 9 sampel")] + [(f"keduanya {t}", t, t) for t in TEPI]:
             per_sigma.append({"sigma": s, "kebijakan": nama, **stats.bandingkan(terbaik(risiko_ma[ta], s), terbaik(risiko_bw[tb], s), j.sensor, j.mulai_s, b, seed)})
     matriks, per_sigma = pd.DataFrame(matriks), pd.DataFrame(per_sigma)
     matriks["p_holm"], per_sigma["p_holm"] = stats.holm(matriks["p"]), stats.holm(per_sigma["p"])
@@ -251,12 +252,13 @@ def e4_tepi(k: Kasus) -> dict:
         potongan = potongan.pilih(potongan.ada[[0, -1]].all(axis=0) & (potongan.ada.mean(axis=0) >= k.cfg["kelengkapan_min"]))
         kel = keluarga_filter(potongan.n)
         kel_bawaan = Keluarga("Butterworth", kel["Butterworth"].parameter, kel["Butterworth"].nu3, bawaan.terapkan)
-        for nama, (a, ta, bb, tb) in {"pipeline lama": (kel["MA"], "replicate", kel_bawaan, "odd"), "keduanya even": (kel["MA"], "even", kel["Butterworth"], "even")}.items():
-            ra, rb = (_silang(risk.risiko(f, potongan, t)["seluruh"].mse(lama), potongan.sensor)[0] for f, t in ((a, ta), (bb, tb)))
+        for nama, ta, bw, tb in (("pipeline lama", "replicate", kel_bawaan, "odd"), ("bawaan SciPy", "reflect", kel_bawaan, "odd"), ("keduanya even", "even", kel["Butterworth"], "even")):
+            ra, rb = (_silang(risk.risiko(f, potongan, t)["seluruh"].mse(lama), potongan.sensor)[0] for f, t in ((kel["MA"], ta), (bw, tb)))
             panjang.append({"jam": k.menit(potongan.n) / 60, "kebijakan": nama, **stats.bandingkan(ra, rb, potongan.sensor, potongan.mulai_s, b, seed)})
 
     m = matriks.set_index(["tepi_ma", "tepi_butterworth"])
-    angka = {"pipeline_lama": m.loc[("replicate", "odd, 9 sampel")].to_dict(), "sama": {t: m.loc[(t, t)].to_dict() for t in TEPI}}
+    angka = {"pipeline_lama": m.loc[("replicate", "odd, 9 sampel")].to_dict(), "bawaan_scipy": m.loc[("reflect", "odd, 9 sampel")].to_dict(),
+             "sama": {t: m.loc[(t, t)].to_dict() for t in TEPI}}
     return {"angka": angka, "tabel": {"e4_matriks_tepi": matriks, "e4_per_sigma": per_sigma, "e4_profil_ujung": pd.DataFrame(profil), "e4_panjang_sinyal": pd.DataFrame(panjang)}}
 
 
@@ -307,6 +309,10 @@ def e6_ketahanan(k: Kasus) -> dict:
         r = {nama: risk.risiko(k.keluarga[nama], j, k.tepi, phi=phi)["seluruh"] for nama in ("MA", "Butterworth")}
         for s in (0.1, 0.5):
             catat(f"noise AR(1), phi = {phi}", s, r["MA"].mse(s), r["Butterworth"].mse(s), j, k.keluarga)
+    derau_acuan = k.sigma_jendela("tenang") ** 2
+    r = {nama: risk.bagian_derau_acuan(k.keluarga[nama], j, k.tepi) * derau_acuan for nama in ("MA", "Butterworth")}
+    for s in (0.05, 0.1, 0.5):
+        catat("derau acuan dikurangkan", s, *(k.risiko_utama[nama]["seluruh"].mse(s) - r[nama] for nama in ("MA", "Butterworth")), j, k.keluarga)
     lengkap = j.pilih(j.ada.mean(axis=0) >= 0.8)
     r = {nama: risk.risiko(k.keluarga[nama], lengkap, k.tepi)["seluruh"] for nama in ("MA", "Butterworth")}
     for s in (0.1, 0.5):

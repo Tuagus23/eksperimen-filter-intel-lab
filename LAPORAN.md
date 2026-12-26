@@ -4,9 +4,9 @@
 
 ## Jawaban singkat
 
-1. **Noise sensornya sangat kecil.** Mediannya 0,008 °C di Intel Lab dan 0,003 °C di CU-BEMS, setara resolusi ADC. Paper terdahulu yang menambahkan noise ukur ke data ini umumnya memakai 0,2–8 °C.
+1. **Noise sensornya sangat kecil.** Mediannya 0,008 °C di Intel Lab dan 0,003 °C di CU-BEMS, setara resolusi ADC. Paper terdahulu yang menambahkan noise ukur ke data ini umumnya memakai 0,2–8 °C. Di gambar, noise ditulis *derau*.
 2. **Pada data asli, menghaluskan lebih banyak merusak.** 34 dari 50 mote paling baik tanpa Moving Average (MA). Jendela yang dipilih untuk noise 0,5 °C memberi galat 8 kali noise sensornya.
-3. **Cara mengisi ujung sinyal bisa membalik pemenang.** Dengan pengaturan proyek lama, MA tampak 1,1% lebih baik. Setelah tepi disamakan, Butterworth 4,1% lebih baik di semua 50 mote.
+3. **Cara mengisi ujung sinyal bisa membalik pemenang.** Dengan pengaturan proyek lama, MA tampak 1,1% lebih baik; dengan pengaturan bawaan SciPy, 3,3%. Setelah tepi disamakan, Butterworth 4,1% lebih baik di semua 50 mote.
 4. **Jenis filter paling kecil pengaruhnya.** Parameter yang dipilih per jendela memberi perbaikan jauh lebih besar daripada mengganti MA dengan Butterworth.
 
 Kenaikan RMSE akibat tiap keputusan, pada noise 0,5 °C kecuali baris pertama:
@@ -31,7 +31,7 @@ Kenaikan RMSE akibat tiap keputusan, pada noise 0,5 °C kecuali baris pertama:
 
 ## 1. Berapa noise aslinya?
 
-![Noise terukur dan simpangan Allan](gambar/gambar1_noise.png)
+![Noise terukur dan simpangan Allan](gambar/derau.png)
 
 *Gambar 1. (a) Noise tiap sensor dibandingkan angka di paper terdahulu. He dkk. dan Safaei dkk. memakainya sebagai data rusak atau outlier buatan, bukan noise sensor. Satuan pada Yang dkk. tidak disebutkan di papernya. (b) Simpangan Allan; garis putus-putus menunjukkan bentuk yang diharapkan jika noise 0,5 °C memang ada.*
 
@@ -47,7 +47,7 @@ Kenaikan RMSE akibat tiap keputusan, pada noise 0,5 °C kecuali baris pertama:
 
 ## 2. Bagaimana noise mengubah parameter terbaik?
 
-![Jendela terbaik dan kerugian salah noise](gambar/gambar2_parameter.png)
+![Jendela terbaik dan kerugian salah noise](gambar/parameter.png)
 
 *Gambar 2. (a) Jendela MA terbaik per sensor menurut besar noise. (b) RMSE relatif jika jendela dipilih untuk noise yang salah, Intel Lab.*
 
@@ -69,29 +69,30 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 
 ## 3. Seberapa besar pengaruh ujung sinyal?
 
-![Pengaruh kebijakan tepi](gambar/gambar3_tepi.png)
+![Pengaruh kebijakan tepi](gambar/tepi.png)
 
-*Gambar 3. (a, b) Keunggulan Butterworth jika tepi sama (biru) dan jika memakai pengaturan proyek lama (oranye). (c, d) Semua kombinasi kebijakan tepi pada noise 0,5 °C. Angka tebal = kebijakan sama; \* = pengaturan proyek lama.*
+*Gambar 3. (a, b) Keunggulan Butterworth jika tepi sama (biru), dengan pengaturan uji awal di proyek lama (abu-abu), dan dengan bawaan SciPy (oranye). (c, d) Semua kombinasi kebijakan tepi pada noise 0,5 °C. Angka tebal = kebijakan sama; \* = uji awal; † = bawaan SciPy, yaitu* reflect *untuk MA (`uniform_filter1d`) dan* odd *9 sampel untuk Butterworth (`sosfiltfilt`).*
 
-![Galat di dekat ujung](gambar/gambar4_ujung.png)
+![Galat di dekat ujung](gambar/ujung.png)
 
 *Gambar 4. (a) Contoh satu jam terakhir sebuah rekaman. (b) Galat Butterworth menurut jarak dari ujung.*
 
 - **Pemenangnya bergantung pada kombinasi tepi.** Selisihnya bergerak dari −6% sampai +13% di Intel Lab, padahal filternya sama.
+- **Bawaan SciPy menghasilkan kesimpulan yang salah.** MA tampak 3,3% lebih baik di Intel Lab dan 6,4% di CU-BEMS pada noise 0,5 °C, lalu 28% dan 31% pada noise 2 °C.
 - ***Odd* paling buruk untuk data noisy.** Jika perpanjangannya cukup panjang, keluaran di ujung sama persis dengan sampel terakhir yang noisy. Bawaan `filtfilt` di SciPy (*odd*, 9 sampel) lebih ringan, tetapi RMSE-nya masih 7% di atas *even*.
 - ***Even* dan *shrink* hampir setara** dan mendekati Kalman smoother.
 - **Makin pendek sinyalnya, makin besar distorsinya:**
 
-| Panjang sinyal | Intel Lab, pengaturan lama | Intel Lab, tepi sama | CU-BEMS, pengaturan lama | CU-BEMS, tepi sama |
-|---|---:|---:|---:|---:|
-| 6 jam | −1,1% | +4,1% | −3,0% | +5,5% |
-| 3 jam | −5,8% | +4,1% | −9,9% | +5,1% |
-| 2 jam | −9,7% | +4,0% | −15,5% | +4,8% |
-| 1 jam | −18,0% | +3,7% | −27,1% | +4,1% |
+| Panjang sinyal | Intel Lab: proyek lama | bawaan SciPy | tepi sama | CU-BEMS: proyek lama | bawaan SciPy | tepi sama |
+|---|---:|---:|---:|---:|---:|---:|
+| 6 jam | −1,1% | −3,3% | +4,1% | −3,0% | −6,4% | +5,5% |
+| 3 jam | −5,8% | −10,6% | +4,1% | −9,9% | −15,1% | +5,1% |
+| 2 jam | −9,7% | −17,0% | +4,0% | −15,5% | −23,2% | +4,8% |
+| 1 jam | −18,0% | −31,7% | +3,7% | −27,1% | −42,2% | +4,1% |
 
 ## 4. Bisakah parameter dipilih tanpa ground truth?
 
-![Kerugian tiap aturan pemilihan](gambar/gambar5_pemilihan.png)
+![Kerugian tiap aturan pemilihan](gambar/pemilihan.png)
 
 *Gambar 5. Kerugian RMSE terhadap pilihan terbaik yang hanya bisa diketahui setelah melihat acuan, Intel Lab.*
 
@@ -100,11 +101,23 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 - **Allan variance** (Haeri dkk.) rugi 23–107%. Aturannya dirancang untuk MA kausal, sedangkan di sini MA terpusat.
 - **Rumus Sadeghi & Behnia** baik pada noise kecil (2–4%), tetapi rugi sampai 96% pada noise besar karena suhu nyata tidak semulus asumsinya.
 
-## 5. Kapan temuan ini tidak berlaku?
+## 5. Mengapa selisih antarfilter sebesar itu?
+
+*Analisis tambahan di luar protokol, dibuat setelah hasil utama diketahui.*
+
+![Spektrum suhu dan prediksi teori](gambar/teori.png)
+
+*Gambar 6. (a) Spektrum suhu; garis = median antarsensor, bidang abu-abu = pita untuk menghitung kemiringan β. (b) Keunggulan tiap filter terhadap MA di bagian tengah sinyal: prediksi dari β saja (garis) dan hasil ukur pada enam tingkat noise (titik).*
+
+- **Peringkat filter ditentukan oleh kemiringan spektrum suhu**, S(f) ∝ f^−β. β-nya 2,7 di Intel Lab dan 4,0 di CU-BEMS.
+- **Jendela terbaik seharusnya tumbuh sebagai σ^(2/β)**, yaitu σ^0,73 dan σ^0,49. Yang terukur σ^0,71 dan σ^0,55.
+- **Prediksinya meleset rata-rata 0,6 poin persen di Intel Lab** dan 1,9 poin persen di CU-BEMS. Tandanya benar pada 23 dan 19 dari 24 perbandingan.
+
+## 6. Kapan temuan ini tidak berlaku?
 
 - **Noise berkorelasi kuat.** Pada AR(1) dengan φ = 0,9 dan σ 0,1 °C, MA justru 1% lebih baik di kedua dataset.
 - **Orde Butterworth.** Orde 4 hanya unggul 0,3–1,1% di Intel Lab. Orde 1 kalah 1,6% di CU-BEMS pada σ 0,1 °C.
-- **Tetap berlaku** pada pembulatan 0,1 dan 1 °C dan pada kelengkapan data minimal 80%.
+- **Tetap berlaku** pada pembulatan 0,1 dan 1 °C, pada kelengkapan data minimal 80%, dan setelah noise milik sinyal acuan dikurangkan dari galat.
 
 ## Temuan tentang dataset
 
@@ -125,12 +138,11 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 - **Sensor dalam satu gedung saling berkaitan.** Selang kepercayaan sudah mencakup bootstrap hari, tetapi generalisasi ke gedung lain baru didukung dua gedung.
 - **Arah H1–H4 sudah terlihat di uji awal.** Uji utama memakai jendela lain, jadi ini konfirmasi, bukan penemuan independen.
 
-**Penyimpangan dari protokol:** pada tabel kerugian salah noise (Gambar 2b), satu parameter dipakai untuk semua sensor karena itulah praktik yang ditiru. Versi awal E4 dan E6 juga memakai satu parameter. Keduanya sudah diperbaiki agar sesuai protokol, dan arah hasilnya tidak berubah.
+**Penyimpangan dari protokol:** pada tabel kerugian salah noise (Gambar 2b), satu parameter dipakai untuk semua sensor karena itulah praktik yang ditiru. Versi awal E4 dan E6 juga memakai satu parameter. Keduanya sudah diperbaiki agar sesuai protokol, dan arah hasilnya tidak berubah. Uji bawaan SciPy, uji ketahanan, dan analisis spektrum ditambahkan setelah protokol ditulis.
 
 **Bantuan AI:** kode, analisis, dan laporan ini dikerjakan dengan bantuan AI. Periksa kembali sebelum dikutip, dan cantumkan penggunaan AI sesuai aturan jurnal tujuan.
 
 ## Langkah berikutnya
 
-1. Pilih jurnal atau konferensi tujuan, karena bahasa, panjang, dan format mengikutinya.
-2. Tulis paper dari hasil ini. Gambar sudah tersedia dalam PNG 300 dpi dan PDF vektor.
-3. Jika memungkinkan, rekam satu sensor murah (misalnya DHT22) berdampingan dengan termometer acuan. Data itu akan menguji kesimpulan pada noise sensor yang nyata, bukan buatan.
+1. Lengkapi naskah di `naskah/naskah.docx`, lalu pindahkan ke templat jurnal tujuan.
+2. Jika memungkinkan, rekam satu sensor murah (misalnya DHT22) berdampingan dengan termometer acuan. Data itu akan menguji kesimpulan pada noise sensor yang nyata, bukan buatan.

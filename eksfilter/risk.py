@@ -57,6 +57,19 @@ def risiko(keluarga: Keluarga, jendela: Jendela, tepi: str, bagian: dict[str, np
     return {k: Risiko(np.array(bias2[k]), np.array(gain[k])) for k in bagian}
 
 
+def bagian_derau_acuan(keluarga: Keluarga, jendela: Jendela, tepi: str) -> np.ndarray:
+    """Bagian bias2 yang berasal dari derau putih milik acuan sendiri, per satuan varians derau itu: rata-rata 1 - 2 H_ii + sum_j H_ij^2.
+
+    Pengaruh interpolasi pada sampel hilang diabaikan. Hasil: [parameter, jendela].
+    """
+    bobot = jendela.ada / jendela.ada.sum(axis=0)
+    hasil = []
+    for p in keluarga.parameter:
+        h = keluarga.terapkan(np.eye(jendela.n), p, tepi)
+        hasil.append((1 - 2 * np.diag(h) + (h ** 2).sum(axis=1)) @ bobot)
+    return np.array(hasil)
+
+
 def profil_ujung(keluarga: Keluarga, parameter, jendela: Jendela, tepi: str, sigma: float, panjang: int) -> np.ndarray:
     """RMSE harapan menurut jarak dari ujung (0 = sampel paling ujung), rata-rata kedua ujung dan semua jendela."""
     galat2 = (keluarga.terapkan(jendela.acuan, parameter, tepi) - jendela.acuan) ** 2

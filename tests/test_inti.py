@@ -3,6 +3,7 @@
 import unittest
 
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfiltfilt
 
 from eksfilter import data, filters, noise, pilih, risk, stats, teori
@@ -30,6 +31,10 @@ class TesFilter(unittest.TestCase):
         self.assertEqual(filters.perpanjang(x, 2, "even").ravel().tolist(), [4, 2, 1, 2, 4, 8, 4, 2])
         self.assertEqual(filters.perpanjang(x, 2, "odd").ravel().tolist(), [-2, 0, 1, 2, 4, 8, 12, 14])
         self.assertEqual(filters.perpanjang(x, 2, "replicate").ravel().tolist(), [1, 1, 1, 2, 4, 8, 8, 8])
+
+    def test_ma_reflect_sama_dengan_bawaan_scipy(self):
+        x = ACAK.normal(size=(40, 2))
+        np.testing.assert_allclose(filters.moving_average(x, 9, "reflect"), uniform_filter1d(x, 9, axis=0), atol=1e-12)
 
     def test_sinyal_konstan_tidak_berubah(self):
         x = np.full((150, 1), 21.5)
@@ -95,6 +100,14 @@ class TesRisiko(unittest.TestCase):
                     y = j.acuan[:, :1] + sigma * akar @ ACAK.normal(size=(j.n, ulangan))
                     galat = ((k.terapkan(y, p, tepi) - j.acuan[:, :1]) ** 2)[j.ada[:, 0]].mean(axis=0)
                     self.assertLess(abs(galat.mean() - eksak), 4 * galat.std() / ulangan ** 0.5, f"{nama} {tepi} phi={phi}")
+
+    def test_bagian_derau_acuan(self):
+        """Untuk acuan yang hanya berisi derau putih, bias2 harapannya sama dengan jumlah kuadrat baris (H - I)."""
+        j, _ = jendela_buatan(k=1, hilang=0.0)
+        for nama, p in (("MA", 11), ("Butterworth", 0.03)):
+            k = filters.Keluarga(nama, (p,), (0.03,), filters.keluarga_filter(j.n)[nama].terapkan)
+            harap = ((k.terapkan(np.eye(j.n), p, "even") - np.eye(j.n)) ** 2).sum(axis=1).mean()
+            self.assertAlmostEqual(risk.bagian_derau_acuan(k, j, "even")[0, 0], harap, places=10)
 
     def test_kovarians_ar1(self):
         akar = risk.akar_kovarians_ar1(40, 0.8)

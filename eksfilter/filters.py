@@ -22,7 +22,10 @@ SETENGAH_DAYA = math.sqrt(0.5)
 
 
 def perpanjang(x: np.ndarray, p: int, tepi: str) -> np.ndarray:
-    """Tambah p sampel di kedua ujung. even = cermin, odd = cermin terbalik, replicate = nilai ujung diulang, nol = 0."""
+    """Tambah p sampel di kedua ujung. even = cermin, odd = cermin terbalik, replicate = nilai ujung diulang, nol = 0.
+
+    reflect = cermin yang ikut mengulang nilai ujung, yaitu bawaan scipy.ndimage.uniform_filter1d.
+    """
     if p == 0:
         return x
     if tepi == "nol":
@@ -30,6 +33,8 @@ def perpanjang(x: np.ndarray, p: int, tepi: str) -> np.ndarray:
         return np.concatenate((nol, x, nol))
     if tepi == "replicate":
         return np.concatenate((np.repeat(x[:1], p, axis=0), x, np.repeat(x[-1:], p, axis=0)))
+    if tepi == "reflect":
+        return np.concatenate((x[p - 1::-1], x, x[:-p - 1:-1]))
     kiri, kanan = x[p:0:-1], x[-2:-p - 2:-1]
     if tepi == "odd":
         kiri, kanan = 2 * x[:1] - kiri, 2 * x[-1:] - kanan

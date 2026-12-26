@@ -41,11 +41,11 @@ INGGRIS = {
     "Jendela terbaik mengikuti besar derau": "The best window follows the noise level", "Derau sebenarnya (°C)": "Actual noise (°C)", "Derau yang diasumsikan (°C)": "Assumed noise (°C)",
     "RMSE relatif terhadap pilihan terbaik": "RMSE relative to the best choice", "Kerugian jika derau salah ditetapkan": "Cost of assuming the wrong noise level",
     "Periode perubahan suhu (menit)": "Period of temperature change (min)", "Rapat spektrum daya (°C²/Hz)": "Power spectral density (°C²/Hz)", "Spektrum suhu": "Temperature spectrum",
-    "Kemiringan spektrum, p": "Spectral slope, p", "Keunggulan RMSE terhadap MA (%)": "RMSE advantage over MA (%)", "Teori (garis) dan hasil ukur (titik)": "Theory (lines) and measurements (points)",
-    "orde": "order", "kebijakan tepi sama": "same edge policy", "kebijakan tepi berbeda": "different edge policies", "Butterworth lebih baik": "Butterworth better", "MA lebih baik": "Moving average better",
+    "Kemiringan spektrum, β": "Spectral slope, β", "Keunggulan (%)": "Advantage (%)", "Teori dan hasil ukur": "Theory and measurements", "teori": "theory",
+    "orde": "order", "kebijakan tepi sama": "same edge policy", "bawaan SciPy": "SciPy defaults", "pengaturan uji awal": "settings of our pilot", "Butterworth lebih baik": "Butterworth better", "MA lebih baik": "Moving average better",
     "Keunggulan RMSE Butterworth (%)": "RMSE advantage of Butterworth (%)", "Kebijakan tepi Butterworth": "Butterworth edge policy", "Kebijakan tepi MA": "Moving-average edge policy", "derau": "noise", "sampel": "samples",
     "masukan berderau": "noisy input", "suhu terekam": "recorded temperature", "Waktu sebelum akhir rekaman (menit)": "Time before the end of the record (min)", "Suhu (°C)": "Temperature (°C)", "Contoh: mote": "Example: sensor",
-    "bawaan SciPy": "SciPy default", "derau masukan": "noise of the input", "Jarak dari ujung rekaman (menit)": "Distance from the end of the record (min)", "Galat di dekat ujung, 50 mote": "Error near the ends, 50 sensors",
+    "derau masukan": "noise of the input", "Jarak dari ujung rekaman (menit)": "Distance from the end of the record (min)", "Galat di dekat ujung, 50 mote": "Error near the ends, 50 sensors",
     "Satu parameter": "One setting for all", "Varians Allan": "Allan variance", "Rumus Sadeghi": "Sadeghi rule", "Median tambahan RMSE (%)": "Median extra RMSE (%)",
 }
 _bahasa = "id"
@@ -205,7 +205,10 @@ def gambar_parameter(akar: Path, hasil: dict[str, Path], ringkas: dict) -> None:
 
 
 def gambar_teori(akar: Path, hasil: dict[str, Path], ringkas: dict) -> None:
-    fig, (kiri, kanan) = plt.subplots(1, 2, figsize=(7.2, 3.2), gridspec_kw={"width_ratios": [1, 1.25]}, layout="constrained")
+    fig = plt.figure(figsize=(7.2, 3.5), layout="constrained")
+    luar = fig.add_gridspec(1, 2, width_ratios=[1, 1.45])
+    kiri = fig.add_subplot(luar[0])
+    kanan = luar[1].subgridspec(2, 2).subplots(sharex=True, sharey=True)
     kiri.axvspan(10, 120, color="#f1f1f1", linewidth=0, zorder=0)
     for d, warna in (("intel", BIRU), ("cubems", ORANYE)):
         if d not in hasil:
@@ -214,7 +217,7 @@ def gambar_teori(akar: Path, hasil: dict[str, Path], ringkas: dict) -> None:
         s = s[s["frekuensi_hz"] <= 1 / (2.5 * ringkas[d]["periode_s"])]
         menit = 1 / s["frekuensi_hz"] / 60
         kiri.fill_between(menit, s["q1"], s["q3"], color=warna, alpha=0.14, linewidth=0)
-        kiri.plot(menit, s["median"], color=warna, linewidth=1.3, label=f"{NAMA_DATASET[d]}, p = {_angka(ringkas[d]['e7']['p_spektrum']['median'], '.1f')}")
+        kiri.plot(menit, s["median"], color=warna, linewidth=1.3, label=f"{NAMA_DATASET[d]}, β = {_angka(ringkas[d]['e7']['p_spektrum']['median'], '.1f')}")
     _sumbu_log(kiri, "x", [360, 120, 60, 30, 10, 5, 2])
     kiri.set_yscale("log")
     kiri.set_yticks([], minor=True)
@@ -224,65 +227,62 @@ def gambar_teori(akar: Path, hasil: dict[str, Path], ringkas: dict) -> None:
     kiri.legend(loc="lower left")
     kiri.set_title("a  " + _t("Spektrum suhu"))
 
-    warna_filter = {"Butterworth orde 1": HIJAU, "Butterworth orde 2": BIRU, "Butterworth orde 4": TINTA2, "Savitzky-Golay": ORANYE}
+    # satu panel per filter; warna = dataset, sama seperti panel kiri
     p = np.linspace(2, 4.5, 51)
-    kanan.axhline(0, color=TINTA2, linewidth=0.8)
-    label = []
-    for nama, warna in warna_filter.items():
-        y = [teori.keunggulan(nama, v) for v in p]
-        kanan.plot(p, y, color=warna)
-        teks = nama.replace("orde", _t("orde")) if "orde" in nama else nama
-        label.append((teks, y[-1], warna))
-        for d, isi in (("intel", warna), ("cubems", "white")):
+    for a, nama in zip(kanan.flat, ("Butterworth orde 1", "Butterworth orde 2", "Butterworth orde 4", "Savitzky-Golay")):
+        a.axhline(0, color=TINTA2, linewidth=0.8)
+        a.plot(p, [teori.keunggulan(nama, v) for v in p], color=ABU, linewidth=2.4, label=_t("teori"))
+        for d, warna in (("intel", BIRU), ("cubems", ORANYE)):
             if d in hasil:
                 t = pd.read_csv(hasil[d] / "e7_teori.csv").query("filter == @nama")
-                kanan.scatter(t["p_lokal"], t["terukur_persen"], s=22, facecolor=isi, edgecolor=warna if isi == "white" else "white", linewidth=1.2 if isi == "white" else 0.6, zorder=3)
-    for isi, tepi, nama in ((TINTA, "white", "Intel Lab"), ("white", TINTA, "CU-BEMS")):
-        kanan.scatter([], [], s=22, facecolor=isi, edgecolor=tepi, linewidth=1.1, label=nama)
-    kanan.set_xlim(1.95, 4.5)
-    kanan.set_ylim(-7, 13.5)
-    _sumbu_biasa(kanan, "x", ".1f")
-    _sumbu_biasa(kanan, "y")
-    kanan.set_xlabel(_t("Kemiringan spektrum, p"))
-    kanan.set_ylabel(_t("Keunggulan RMSE terhadap MA (%)"))
-    kanan.legend(loc="upper left", handletextpad=0.2)
-    kanan.set_title("b  " + _t("Teori (garis) dan hasil ukur (titik)"))
-    fig.canvas.draw()
-    _label_ujung(kanan, label, 4.5)
+                a.scatter(t["p_lokal"], t["terukur_persen"], s=20, color=warna, edgecolor="white", linewidth=0.6, zorder=3, label=NAMA_DATASET[d])
+        a.text(0.04, 0.95, nama.replace("orde", _t("orde")), transform=a.transAxes, fontsize=7.5, va="top", color=TINTA)
+        a.set_xlim(1.95, 4.55)
+        a.set_ylim(-7, 14)
+        a.set_yticks([-5, 0, 5, 10])
+        _sumbu_biasa(a, "x", "g")
+        _sumbu_biasa(a, "y")
+    kanan[0, 0].set_title("b  " + _t("Teori dan hasil ukur"))
+    kanan[0, 0].legend(loc="lower left", fontsize=6.8, handletextpad=0.5, borderaxespad=0.1, labelspacing=0.25)
+    for a in kanan[1]:
+        a.set_xlabel(_t("Kemiringan spektrum, β"))
+    for a in kanan[:, 0]:
+        a.set_ylabel(_t("Keunggulan (%)"))
     _simpan(fig, akar, "teori")
 
 
 def gambar_tepi(akar: Path, hasil: dict[str, Path]) -> None:
-    fig, ax = plt.subplots(2, len(hasil), figsize=(3.6 * len(hasil), 5.2), layout="constrained", squeeze=False, gridspec_kw={"height_ratios": [1, 0.92]})
-    kolom = [*TEPI, "odd, 9 sampel"]
+    fig, ax = plt.subplots(2, len(hasil), figsize=(3.6 * len(hasil), 5.6), layout="constrained", squeeze=False)
+    baris, kolom = [*TEPI, "reflect"], [*TEPI, "odd, 9 sampel"]
+    khusus = {("replicate", "odd, 9 sampel"): "*", ("reflect", "odd, 9 sampel"): "†"}  # uji awal dan bawaan SciPy
     for j, (d, folder) in enumerate(hasil.items()):
         t = pd.read_csv(folder / "e4_per_sigma.csv")
         a = ax[0, j]
         a.axhline(0, color=TINTA2, linewidth=0.8)
-        for kebijakan, warna, nama in (("keduanya even", BIRU, "kebijakan tepi sama"), ("pipeline lama", ORANYE, "kebijakan tepi berbeda")):
+        for kebijakan, warna, bentuk, nama in (("keduanya even", BIRU, "o-", "kebijakan tepi sama"), ("pipeline lama", TINTA2, "s--", "pengaturan uji awal"), ("bawaan SciPy", ORANYE, "D-", "bawaan SciPy")):
             b = t[t["kebijakan"] == kebijakan]
             y = b["selisih_median_persen"]
-            a.errorbar(b["sigma"], y, yerr=[y - b["ci_bawah"], b["ci_atas"] - y], color=warna, marker="o", markersize=4.5, markeredgecolor="white", markeredgewidth=0.6, elinewidth=1, label=_t(nama))
+            a.errorbar(b["sigma"], y, yerr=[y - b["ci_bawah"], b["ci_atas"] - y], color=warna, fmt=bentuk, linewidth=1.2 if bentuk == "s--" else 1.6, markersize=4.2, markeredgecolor="white",
+                       markeredgewidth=0.6, elinewidth=1, label=_t(nama))
         _sumbu_log(a, "x", [0.05, 0.1, 0.2, 0.5, 1, 2])
         _sumbu_biasa(a, "y")
-        a.set_ylim(-14.5, 10.5)
+        a.set_ylim(-40, 13)
         a.set_xlabel(_t("Simpangan baku derau (°C)"))
         a.set_title(f"{'ab'[j]}  {NAMA_DATASET[d]}")
-        a.text(0.047, 9.9, _t("Butterworth lebih baik"), fontsize=7, color=TINTA2, va="top")
-        a.text(0.047, -13.9, _t("MA lebih baik"), fontsize=7, color=TINTA2, va="bottom")
+        a.text(0.047, 12.5, _t("Butterworth lebih baik"), fontsize=7, color=TINTA2, va="top")
+        a.text(0.047, -39, _t("MA lebih baik"), fontsize=7, color=TINTA2, va="bottom")
         if j == 0:
             a.set_ylabel(_t("Keunggulan RMSE Butterworth (%)"))
             a.legend(loc="lower left", bbox_to_anchor=(0, 0.1))
 
-        m = pd.read_csv(folder / "e4_matriks_tepi.csv").pivot(index="tepi_ma", columns="tepi_butterworth", values="selisih_median_persen").loc[list(TEPI), kolom]
+        m = pd.read_csv(folder / "e4_matriks_tepi.csv").pivot(index="tepi_ma", columns="tepi_butterworth", values="selisih_median_persen").loc[baris, kolom]
         a = ax[1, j]
         gbr = a.pcolormesh(m.to_numpy(), cmap=DIVERGEN, norm=TwoSlopeNorm(0, -17, 17), edgecolor="white", linewidth=1.5)
         for (r, c), v in np.ndenumerate(m.to_numpy()):
-            tebal = "bold" if r == c else "normal"
-            lama = m.index[r] == "replicate" and m.columns[c] == "odd, 9 sampel"
-            a.text(c + 0.5, r + 0.5, _angka(v, "+.1f") + ("*" if lama else ""), ha="center", va="center", fontsize=8, fontweight=tebal, color="white" if abs(v) > 9.5 else TINTA)
+            tebal = "bold" if m.index[r] == m.columns[c] else "normal"
+            a.text(c + 0.5, r + 0.5, _angka(v, "+.1f") + khusus.get((m.index[r], m.columns[c]), ""), ha="center", va="center", fontsize=8, fontweight=tebal, color="white" if abs(v) > 9.5 else TINTA)
         a.set_xticks(np.arange(len(kolom)) + 0.5, [*TEPI, f"odd,\n9 {_t('sampel')}"])
-        a.set_yticks(np.arange(len(TEPI)) + 0.5, TEPI)
+        a.set_yticks(np.arange(len(baris)) + 0.5, baris)
         a.invert_yaxis()
         a.grid(visible=False)
         a.spines[:].set_visible(False)
