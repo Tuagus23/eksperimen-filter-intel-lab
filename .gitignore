@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 data/data.txt.gz
-data/cubems/
+data/cubems
 data/*.npz
 .venv/

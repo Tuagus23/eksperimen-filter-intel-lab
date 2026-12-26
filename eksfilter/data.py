@@ -91,21 +91,50 @@ def baca_intel(cfg: dict, akar: Path) -> dict[str, np.ndarray]:
     return hasil
 
 
-def sesi_intel(baris: dict[str, np.ndarray], mote: int, periode_s: float, lonjakan_c: float) -> list[tuple[float, np.ndarray]]:
-    """Deret suhu per sesi (antara dua kali mote mulai ulang) pada grid epoch; epoch yang hilang = NaN."""
+def _sesi_mentah(baris: dict[str, np.ndarray], mote: int, periode_s: float):
+    """Epoch, waktu terima, dan suhu tiap sesi. Sesi baru dimulai saat waktu terima tidak lagi sejalan dengan epoch."""
     milik = baris["mote"] == mote
     urut = np.argsort(baris["detik"][milik], kind="stable")
     epoch, detik, suhu = (baris[k][milik][urut] for k in ("epoch", "detik", "suhu"))
     if len(epoch) < 2:
-        return []
+        return
     geser = detik - periode_s * epoch  # tetap selama penghitung epoch tidak mulai ulang
-    sesi = []
     for potong in np.split(np.arange(len(epoch)), np.flatnonzero(np.abs(np.diff(geser)) > TOLERANSI_JITTER_S) + 1):
         e, i = np.unique(epoch[potong], return_index=True)
-        deret = np.full(e[-1] - e[0] + 1, np.nan)
-        deret[e - e[0]] = suhu[potong][i]
-        sesi.append((float(detik[potong][i[0]]), buang_lonjakan(deret, lonjakan_c)))
+        yield e, detik[potong][i], suhu[potong][i]
+
+
+def sesi_intel(baris: dict[str, np.ndarray], mote: int, periode_s: float, lonjakan_c: float) -> list[tuple[float, np.ndarray]]:
+    """Deret suhu per sesi pada grid epoch; epoch yang hilang = NaN."""
+    sesi = []
+    for epoch, detik, suhu in _sesi_mentah(baris, mote, periode_s):
+        deret = np.full(epoch[-1] - epoch[0] + 1, np.nan)
+        deret[epoch - epoch[0]] = suhu
+        sesi.append((float(detik[0]), buang_lonjakan(deret, lonjakan_c)))
     return sesi
+
+
+def periksa_periode(baris: dict[str, np.ndarray], periode_s: float, epoch_min: int = 2000) -> dict[str, float]:
+    """Ukur detik per epoch dari waktu terima, dan bandingkan epoch dengan timestamp sebagai penunjuk waktu sampel.
+
+    Perbandingan memakai tiga bacaan berurutan saat suhu berubah cepat: makin tepat penunjuk waktunya,
+    makin kecil beda bacaan tengah terhadap garis lurus antara kedua tetangganya.
+    """
+    kemiringan, beda_epoch, beda_waktu = [], [], []
+    for mote in np.unique(baris["mote"]):
+        for epoch, detik, suhu in _sesi_mentah(baris, mote, periode_s):
+            if epoch[-1] - epoch[0] >= epoch_min:
+                kemiringan.append(np.polyfit(epoch - epoch[0], detik, 1)[0])
+            langkah = np.diff(epoch)
+            i = np.flatnonzero((langkah[:-1] == 1) & (langkah[1:] == 1))
+            a, b, c = suhu[i], suhu[i + 1], suhu[i + 2]
+            cepat = (np.abs(c - a) > 0.15) & (np.abs(c - a) < 2)
+            porsi = (detik[i + 1] - detik[i]) / (detik[i + 2] - detik[i])
+            beda_epoch.append((b - (a + c) / 2)[cepat])
+            beda_waktu.append((b - a - porsi * (c - a))[cepat])
+    mad = [1.4826 * float(np.median(np.abs(np.concatenate(x)))) for x in (beda_epoch, beda_waktu)]
+    return {"jumlah_sesi": len(kemiringan), "detik_per_epoch_median": float(np.median(kemiringan)), "detik_per_epoch_min": float(min(kemiringan)),
+            "detik_per_epoch_maks": float(max(kemiringan)), "sisa_c_dengan_epoch": mad[0], "sisa_c_dengan_timestamp": mad[1]}
 
 
 def buang_lonjakan(deret: np.ndarray, ambang: float) -> np.ndarray:

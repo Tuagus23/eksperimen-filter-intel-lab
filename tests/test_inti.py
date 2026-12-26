@@ -152,6 +152,13 @@ class TesData(unittest.TestCase):
         self.assertEqual([len(x) for _, x in sesi], [4, 3])
         self.assertTrue(np.isnan(sesi[0][1][2]))
 
+    def test_periode_terukur_walau_dugaan_awal_salah(self):
+        epoch = np.arange(3000)
+        waktu = 30.0 * epoch + ACAK.uniform(-3, 3, len(epoch))
+        baris = {"mote": np.ones(3000, int), "epoch": epoch, "detik": waktu, "suhu": 20 + np.sin(epoch / 5)}
+        for dugaan in (30.0, 31.0):
+            self.assertAlmostEqual(data.periksa_periode(baris, dugaan)["detik_per_epoch_median"], 30.0, places=2)
+
     def test_jendela_tidak_tumpang_tindih_dan_mematuhi_larangan(self):
         x = np.full(1000, 20.0)
         j = data.susun("x", 30.0, {"1": [(0.0, x)]}, 100, 0.6, 10, {"1": (3000.0, 6000.0)})

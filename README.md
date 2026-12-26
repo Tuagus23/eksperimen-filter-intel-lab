@@ -1,0 +1,69 @@
+# Eksperimen filter suhu Intel Lab
+
+Proyek ini berdiri sendiri dan terpisah dari `noise-data-intel-lab`. Isinya eksperimen untuk paper: berapa noise suhu Intel Lab yang sebenarnya, dan apa akibatnya bagi perbandingan Moving Average dengan Butterworth.
+
+**Mulai dari [LAPORAN.pdf](LAPORAN.pdf)** (isinya sama dengan `LAPORAN.md`). Rancangan dan hipotesis ada di [PROTOKOL.md](PROTOKOL.md).
+
+## Menjalankan ulang di Windows
+
+Perlu Python 3.10 atau lebih baru. Buka PowerShell di folder ini, lalu jalankan satu per satu:
+
+```powershell
+py -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+```powershell
+.venv\Scripts\python jalankan.py --hanya intel
+```
+
+Lamanya sekitar 1–3 menit. Tabel ditulis ke `hasil/` dan gambar ke `gambar/`.
+
+Untuk mengulang dataset kedua juga (mengunduh 205 MB dari Figshare):
+
+```powershell
+.venv\Scripts\python jalankan.py --unduh-cubems
+```
+
+Untuk menjalankan tes:
+
+```powershell
+.venv\Scripts\python -m unittest discover -s tests -t .
+```
+
+## Isi folder
+
+| Bagian | Isi |
+|---|---|
+| `LAPORAN.md`, `LAPORAN.pdf` | hasil dan artinya |
+| `PROTOKOL.md` | pertanyaan, aturan, dan hipotesis yang ditulis sebelum hasil dihitung |
+| `config.json` | semua pengaturan eksperimen |
+| `jalankan.py` | menjalankan semua eksperimen |
+| `eksfilter/` | kode: `data`, `filters`, `noise`, `risk`, `pilih`, `stats`, `eksperimen`, `gambar` |
+| `hasil/` | tabel CSV per dataset dan `ringkasan.json` |
+| `gambar/` | lima gambar paper dalam PNG 300 dpi dan PDF vektor |
+| `literatur/` | matriks 48 paper dan `referensi.bib`, disalin dari proyek lama |
+| `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
+| `tests/` | 20 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
+
+## Eksperimen dan berkas hasilnya
+
+| Kode | Pertanyaan | Tabel |
+|---|---|---|
+| E1 | Berapa noise tiap sensor? | `e1_noise_per_sensor`, `e1_allan`, `e1_kalibrasi` |
+| E2 | Apakah filter membantu pada data asli? | `e2_noise_asli` |
+| E3 | Parameter mana yang terbaik, dan filter mana yang unggul? | `e3_terbaik`, `e3_perbandingan`, `e3_bandwidth_sama` |
+| E3b | Berapa kerugian jika noise salah ditetapkan? | `e3b_salah_sigma` |
+| E4 | Seberapa besar pengaruh ujung sinyal? | `e4_matriks_tepi`, `e4_per_sigma`, `e4_profil_ujung`, `e4_panjang_sinyal` |
+| E5 | Bisakah parameter dipilih tanpa ground truth? | `e5_pemilihan` |
+| E6 | Apakah kesimpulan tahan terhadap asumsi? | `e6_ketahanan` |
+
+Pada tabel perbandingan, metode A adalah Moving Average dan metode B adalah pembandingnya. Selisih positif berarti metode B lebih baik.
+
+## Sumber data
+
+- Intel Lab Data: Bodik dkk. (2004), http://db.csail.mit.edu/labdata/labdata.html
+- CU-BEMS: Pipattanasomporn dkk. (2020), https://doi.org/10.1038/s41597-020-00582-3. Datanya tidak disertakan di sini.

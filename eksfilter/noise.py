@@ -38,7 +38,7 @@ def noise_tenang(deret: list[np.ndarray]) -> float:
         jumlah = np.isfinite(blok).sum(axis=1)
         for m in np.unique(jumlah[jumlah >= MIN_PER_BLOK]):
             lokal.append(np.nanmean(blok[jumlah == m], axis=1) / 6 / _koreksi_median(int(m)))
-    return math.sqrt(np.median(np.concatenate(lokal)))
+    return math.sqrt(np.median(np.concatenate(lokal))) if lokal else math.nan
 
 
 def noise_tenang_kolom(y: np.ndarray) -> np.ndarray:
