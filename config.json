@@ -1,0 +1,30 @@
+{
+  "intel": {
+    "berkas": "data/data.txt.gz",
+    "sha256": "d99288c8f406ca6604d359ceaa0d8adfffa79e7095061a1e27dc4399f48c7225",
+    "segmen_uji_awal": "data/segmen_uji_awal.csv",
+    "periode_s": 30.0,
+    "langkah_adc_c": 0.0098,
+    "tegangan_min_v": 2.4,
+    "suhu_c": [0.0, 50.0],
+    "sampel_per_jendela": 720,
+    "celah_maks_sampel": 10
+  },
+  "cubems": {
+    "folder": "data/cubems",
+    "periode_s": 60.0,
+    "langkah_adc_c": 0.01,
+    "sampel_per_jendela": 360,
+    "celah_maks_sampel": 5
+  },
+  "kelengkapan_min": 0.6,
+  "lonjakan_c": 0.3,
+  "sigma_c": [0.05, 0.1, 0.2, 0.5, 1.0, 2.0],
+  "sigma_proyek_lama_c": 0.5,
+  "tepi_utama": "even",
+  "ujung_menit": 30,
+  "bootstrap": 5000,
+  "ulangan_pemilihan": 10,
+  "jendela_per_sensor_pemilihan": 10,
+  "seed": 20261226
+}

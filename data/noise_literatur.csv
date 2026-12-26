@@ -1,0 +1,9 @@
+paper,jenis,sigma_min_c,sigma_maks_c,tautan
+Yang et al. (2022),assumed,0.0001,0.0001,https://arxiv.org/abs/2102.10085
+Kangethe et al. (2026),assumed,0.2,2.0,https://arxiv.org/abs/2607.19590
+Previous project,assumed,0.5,0.5,
+Sandberg & Chehreghani (2025),assumed,0.7,0.7,https://arxiv.org/abs/2502.01226
+Ji (2023),assumed,1.0,8.0,https://arxiv.org/abs/2401.00133
+He et al. (2022),assumed,4.4721,4.4721,https://doi.org/10.3390/s22051992
+Safaei et al. (2022),assumed,5.0,10.0,https://doi.org/10.1002/spe.3020
+Kharkovskii et al. (2020),estimated,0.2443,0.2443,https://arxiv.org/abs/2002.09670

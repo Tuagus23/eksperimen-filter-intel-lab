@@ -1,0 +1,185 @@
+"""Tes inti perhitungan terhadap cara independen. Jalankan: python -m unittest discover -s tests -t ."""
+
+import unittest
+
+import numpy as np
+from scipy.signal import butter, sosfiltfilt
+
+from eksfilter import data, filters, noise, pilih, risk, stats
+
+ACAK = np.random.default_rng(3)
+
+
+def jendela_buatan(n=200, k=4, hilang=0.25):
+    t = np.arange(n)[:, None]
+    suhu = 20 + np.sin(2 * np.pi * t / 90 + np.arange(k)) + 0.01 * t
+    ada = ACAK.random((n, k)) > hilang
+    ada[[0, -1]] = True
+    acuan = np.column_stack([np.interp(np.arange(n), np.flatnonzero(ada[:, j]), suhu[ada[:, j], j]) for j in range(k)])
+    return data.Jendela("buatan", 30.0, acuan, ada, np.array(["a", "a", "b", "b"][:k]), np.arange(k) * 86400.0), suhu
+
+
+class TesFilter(unittest.TestCase):
+    def test_ma_shrink_sama_dengan_rata_rata_data_yang_ada(self):
+        x = ACAK.normal(size=(30, 2))
+        harap = np.array([x[max(0, i - 3):i + 4].mean(axis=0) for i in range(30)])
+        np.testing.assert_allclose(filters.moving_average(x, 7, "shrink"), harap, atol=1e-12)
+
+    def test_perpanjangan_tepi(self):
+        x = np.array([[1.0], [2.0], [4.0], [8.0]])
+        self.assertEqual(filters.perpanjang(x, 2, "even").ravel().tolist(), [4, 2, 1, 2, 4, 8, 4, 2])
+        self.assertEqual(filters.perpanjang(x, 2, "odd").ravel().tolist(), [-2, 0, 1, 2, 4, 8, 12, 14])
+        self.assertEqual(filters.perpanjang(x, 2, "replicate").ravel().tolist(), [1, 1, 1, 2, 4, 8, 8, 8])
+
+    def test_sinyal_konstan_tidak_berubah(self):
+        x = np.full((150, 1), 21.5)
+        for tepi in filters.TEPI:
+            for k in filters.keluarga_filter(150).values():
+                for p in (k.parameter[0], k.parameter[-1]):
+                    np.testing.assert_allclose(k.terapkan(x, p, tepi), x, atol=1e-6, err_msg=f"{k.nama} {p} {tepi}")
+
+    def test_butterworth_sama_dengan_scipy(self):
+        x = ACAK.normal(size=(300, 1))
+        nu_c = filters.cutoff_butterworth(0.02, 2)
+        harap = sosfiltfilt(butter(2, nu_c, fs=1.0, output="sos"), x, axis=0)  # bawaan SciPy: odd, 9 sampel
+        np.testing.assert_allclose(filters.butterworth(x, 0.02, "odd", pad=9), harap)
+
+    def test_bandwidth_efektif(self):
+        """Respons impuls di tengah sinyal panjang harus bernilai 1/sqrt(2) pada nu3 yang dinyatakan."""
+        n = 4001
+        impuls = np.zeros((n, 1))
+        impuls[n // 2] = 1
+        for orde in (1, 2, 4):
+            for k in filters.keluarga_filter(n, orde).values():
+                for i in (0, len(k.parameter) // 2):
+                    h = k.terapkan(impuls, k.parameter[i], "even").ravel()
+                    besar = abs(np.sum(h * np.exp(-2j * np.pi * k.nu3[i] * np.arange(n))))
+                    self.assertAlmostEqual(besar, 2 ** -0.5, places=5, msg=f"{k.nama} orde {orde}")
+
+    def test_whittaker_sama_dengan_solusi_penuh_dan_kalman_rts(self):
+        n, nu = 60, 0.03
+        x = ACAK.normal(size=n).cumsum()
+        lam = filters.lambda_whittaker(nu)
+        d = np.diff(np.eye(n), 2, axis=0)
+        penuh = np.linalg.solve(np.eye(n) + lam * d.T @ d, x)
+        hasil = filters.whittaker(x[:, None], nu).ravel()
+        np.testing.assert_allclose(hasil, penuh, atol=1e-8)
+        # Kalman smoother: x_t = 2 x_(t-1) - x_(t-2) + w, var(w) = 1/lam, noise ukur = 1, awal difus
+        f, q, h = np.array([[2.0, -1.0], [1.0, 0.0]]), np.diag([1 / lam, 0.0]), np.array([1.0, 0.0])
+        m, p, maju = np.zeros(2), np.eye(2) * 1e7, []
+        for t, y in enumerate(x):
+            if t:
+                m, p = f @ m, f @ p @ f.T + q
+            prediksi = (m, p)
+            g = p @ h / (h @ p @ h + 1)
+            m, p = m + g * (y - h @ m), p - np.outer(g, h @ p)
+            maju.append((m, p, *prediksi))
+        halus = [maju[-1][0]]
+        for t in range(n - 2, -1, -1):
+            c = maju[t][1] @ f.T @ np.linalg.inv(maju[t + 1][3])
+            halus.append(maju[t][0] + c @ (halus[-1] - maju[t + 1][2]))
+        np.testing.assert_allclose(hasil, np.array(halus)[::-1, 0], atol=1e-3)
+
+
+class TesRisiko(unittest.TestCase):
+    def test_mse_eksak_sama_dengan_monte_carlo(self):
+        j, _ = jendela_buatan()
+        sigma, ulangan = 0.4, 3000
+        for phi in (0.0, 0.7):
+            akar = np.eye(j.n) if phi == 0 else risk.akar_kovarians_ar1(j.n, phi)
+            for nama, p in (("MA", 15), ("Savitzky-Golay", 23), ("Butterworth", 0.02), ("Whittaker", 0.02)):
+                for tepi in ("shrink", "odd"):
+                    k = filters.keluarga_filter(j.n)[nama]
+                    k = filters.Keluarga(nama, (p,), (0.02,), k.terapkan)
+                    eksak = risk.risiko(k, j, tepi, phi=phi)["seluruh"].mse(sigma)[0, 0]
+                    y = j.acuan[:, :1] + sigma * akar @ ACAK.normal(size=(j.n, ulangan))
+                    galat = ((k.terapkan(y, p, tepi) - j.acuan[:, :1]) ** 2)[j.ada[:, 0]].mean(axis=0)
+                    self.assertLess(abs(galat.mean() - eksak), 4 * galat.std() / ulangan ** 0.5, f"{nama} {tepi} phi={phi}")
+
+    def test_kovarians_ar1(self):
+        akar = risk.akar_kovarians_ar1(40, 0.8)
+        np.testing.assert_allclose(akar @ akar.T, 0.8 ** np.abs(np.subtract.outer(np.arange(40), np.arange(40))), atol=1e-12)
+
+    def test_sure_tak_bias_dengan_sampel_hilang(self):
+        """Rata-rata SURE harus sama dengan MSE terhadap suhu sebenarnya, yang tidak dilihat SURE."""
+        _, suhu = jendela_buatan(k=1)
+        n, sigma, ulangan = len(suhu), 0.2, 4000
+        ada = ACAK.random(n) > 0.3
+        ada[[0, -1]] = True
+        letak = np.flatnonzero(ada)
+        y = suhu + sigma * ACAK.normal(size=(n, ulangan))
+        isi = np.column_stack([np.interp(np.arange(n), letak, y[letak, j]) for j in range(ulangan)])
+        j = data.Jendela("x", 30.0, isi, np.repeat(ada[:, None], ulangan, axis=1), np.zeros(ulangan), np.zeros(ulangan))
+        for nama, p in (("MA", 11), ("Butterworth", 0.03)):
+            k = filters.Keluarga(nama, (p,), (0.03,), filters.keluarga_filter(n)[nama].terapkan)
+            sure = risk.sure_noise_asli(k, j, "even", np.full(ulangan, sigma))[0]
+            nyata = ((k.terapkan(isi, p, "even") - suhu) ** 2)[ada].mean(axis=0)
+            beda = sure - nyata
+            self.assertLess(abs(beda.mean()), 4 * beda.std() / ulangan ** 0.5, nama)
+
+
+class TesNoise(unittest.TestCase):
+    def test_penaksir_menemukan_sigma(self):
+        t = np.arange(20000)
+        x = 20 + np.sin(2 * np.pi * t / 1500) + ACAK.normal(scale=0.05, size=len(t))
+        x[ACAK.random(len(t)) < 0.1] = np.nan
+        for nilai in (noise.selisih_rms([x], 2), noise.selisih_rms([x], 3), noise.noise_tenang([x])):
+            self.assertAlmostEqual(nilai, 0.05, delta=0.002)
+        self.assertAlmostEqual(noise.autokorelasi_selisih([x]), -0.5, delta=0.03)
+
+    def test_allan_noise_putih_turun_seperti_akar(self):
+        x = ACAK.normal(size=50000)
+        hasil = noise.simpangan_allan([x], (1, 4, 16))
+        np.testing.assert_allclose(hasil, [1, 0.5, 0.25], rtol=0.06)
+
+    def test_sisa_rata_rata_ikut_menghitung_perubahan_suhu(self):
+        t = np.arange(3000)
+        self.assertGreater(noise.sisa_rata_rata([0.002 * t], 30.0), 0.01)  # tanpa noise sama sekali
+
+
+class TesData(unittest.TestCase):
+    def test_desimal_cubems(self):
+        asli = np.array([24.84, 24.9, 24.98, 25.07, 25.16, 25.7, 25.74])
+        tertulis = np.array([24.84, 24.9, 24.98, 25.7, 25.16, 25.7, 25.74])
+        hasil, ambigu, ganti = data.perbaiki_desimal(tertulis)
+        np.testing.assert_allclose(hasil, asli)
+        self.assertEqual((ambigu, ganti), (3, 1))
+
+    def test_sesi_memakai_epoch_dan_memisahkan_mulai_ulang(self):
+        baris = {"mote": np.ones(6, int), "epoch": np.array([10, 11, 13, 2, 3, 4]),
+                 "detik": np.array([300.0, 333.0, 388.0, 900.0, 931.0, 959.0]), "suhu": np.array([20.0, 20.1, 20.3, 21.0, 21.1, 21.2])}
+        sesi = data.sesi_intel(baris, 1, 30.0, 0.3)
+        self.assertEqual([len(x) for _, x in sesi], [4, 3])
+        self.assertTrue(np.isnan(sesi[0][1][2]))
+
+    def test_jendela_tidak_tumpang_tindih_dan_mematuhi_larangan(self):
+        x = np.full(1000, 20.0)
+        j = data.susun("x", 30.0, {"1": [(0.0, x)]}, 100, 0.6, 10, {"1": (3000.0, 6000.0)})
+        awal = np.sort(j.mulai_s)
+        self.assertTrue(np.all(np.diff(awal) >= 100 * 30.0))
+        self.assertFalse(np.any((awal < 6000) & (awal + 100 * 30.0 > 3030)))
+
+    def test_lonjakan_tunggal_dibuang_tetapi_langkah_nyata_tidak(self):
+        self.assertTrue(np.isnan(data.buang_lonjakan(np.array([21.1, 21.2, 24.7, 21.2, 21.1]), 0.3)[2]))
+        self.assertTrue(np.isfinite(data.buang_lonjakan(np.array([21.0, 21.0, 22.0, 22.0]), 0.3)).all())
+
+
+class TesStatistik(unittest.TestCase):
+    def test_holm(self):
+        np.testing.assert_allclose(stats.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
+
+    def test_parameter_dari_sensor_lain(self):
+        rmse = np.array([[1.0, 5.0, 5.0], [2.0, 2.0, 2.0]])
+        self.assertEqual(stats.parameter_dari_sensor_lain(rmse).tolist(), [1, 1, 1])
+        self.assertEqual(stats.parameter_dari_sensor_lain(rmse[::-1]).tolist(), [0, 0, 0])
+
+    def test_pemilihan_sure_mendekati_oracle(self):
+        j, _ = jendela_buatan(n=400, hilang=0.0)
+        k = filters.keluarga_filter(400)["MA"]
+        h = pilih.uji_pemilihan(k, j, "even", [0.3], 20, 1)[0.3]
+        self.assertGreaterEqual(h["SURE"].mean(), h["Terbaik (oracle)"].mean())
+        self.assertLess(h["SURE"].mean(), 1.25 * h["Terbaik (oracle)"].mean())
+
+
+if __name__ == "__main__":
+    unittest.main()
