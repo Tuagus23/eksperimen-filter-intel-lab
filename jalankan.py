@@ -28,14 +28,16 @@ from eksfilter import data, eksperimen
 
 AKAR = Path(__file__).resolve().parent
 CFG = json.loads((AKAR / "config.json").read_text(encoding="utf-8"))
-URUTAN = ("e4", "e6", "e5", "e2", "e3", "e3b", "e1")  # yang terlama lebih dulu
+URUTAN = ("e4", "e6", "e5", "e7", "e2", "e3", "e3b", "e1")  # yang terlama lebih dulu
 
 
 @lru_cache(maxsize=None)
 def muat(dataset: str) -> tuple[eksperimen.Kasus, dict]:
     if dataset == "intel":
         jendela, sesi = data.jendela_intel(CFG, AKAR)
-        tambahan = {"periode_epoch": data.periksa_periode(data.baca_intel(CFG["intel"], AKAR), CFG["intel"]["periode_s"])}
+        baris = data.baca_intel(CFG["intel"], AKAR)
+        tambahan = {"penyaringan": dict(zip(("baris_terbaca", "baris_jenuh", "baris_jenuh_lolos_ambang_tegangan", "baris_sah"), baris["hitungan"].tolist())),
+                    "periode_epoch": data.periksa_periode(baris, CFG["intel"]["periode_s"])}
     else:
         jendela, sesi, perbaikan = data.jendela_cubems(CFG, AKAR)
         tambahan = {"perbaikan_desimal": perbaikan}

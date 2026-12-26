@@ -1,4 +1,4 @@
-"""Eksperimen E1-E6. Setiap fungsi menerima `Kasus` (satu dataset) dan mengembalikan tabel serta angka ringkas."""
+"""Eksperimen E1-E7. Setiap fungsi menerima `Kasus` (satu dataset) dan mengembalikan tabel serta angka ringkas."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from functools import cached_property
 import numpy as np
 import pandas as pd
 
-from . import noise, risk, stats
+from . import noise, risk, stats, teori
 from .data import Jendela
 from .filters import TEPI, Keluarga, butterworth, keluarga_filter, moving_average, nu3_ma, whittaker
 from .pilih import uji_pemilihan
@@ -333,4 +333,35 @@ def e6_ketahanan(k: Kasus) -> dict:
     return {"angka": {"selisih_min_persen": float(tabel["selisih_median_persen"].min()), "selisih_maks_persen": float(tabel["selisih_median_persen"].max())}, "tabel": {"e6_ketahanan": tabel}}
 
 
-SEMUA = {"e1": e1_noise, "e2": e2_noise_asli, "e3": e3_sapuan, "e3b": e3b_salah_sigma, "e4": e4_tepi, "e5": e5_pemilihan, "e6": e6_ketahanan}
+# ---------------------------------------------------------------- E7. Mengapa hasilnya begitu? (analisis tambahan, di luar protokol)
+
+def e7_teori(k: Kasus) -> dict:
+    """Bandingkan keunggulan terukur di bagian tengah sinyal dengan prediksi yang hanya memakai kemiringan spektrum."""
+    j = k.jendela
+    tengah = {"tengah": risk.bagian_waktu(j.n, k.ujung)["tengah"]}
+    kel = {"MA": k.keluarga["MA"], "Savitzky-Golay": k.keluarga["Savitzky-Golay"], "Butterworth orde 2": k.keluarga["Butterworth"],
+           **{f"Butterworth orde {o}": keluarga_filter(j.n, o)["Butterworth"] for o in (1, 4)}}
+    mse = {nama: risk.risiko(f, j, k.tepi, tengah)["tengah"] for nama, f in kel.items()}
+    frekuensi, daya = teori.spektrum(j)
+    umum = teori.kemiringan(frekuensi, daya, 1 / 7200, 1 / 600)  # periode 10 menit sampai 2 jam
+    baris = []
+    for s in k.sigma:
+        rmse = {nama: stats.rmse_sensor(r.mse(s), j.sensor)[0] for nama, r in mse.items()}
+        terbaik = {nama: stats.ambil(r, stats.parameter_dari_sensor_lain(r)) for nama, r in rmse.items()}
+        pusat = k.hz(kel["Butterworth orde 2"].nu3[int(rmse["Butterworth orde 2"].mean(axis=1).argmin())])
+        p = float(np.median(teori.kemiringan(frekuensi, daya, pusat / 3, min(3 * pusat, 0.45 / j.periode_s))))
+        for nama in kel:
+            if nama != "MA":
+                baris.append({"sigma": s, "filter": nama, "f3db_hz": pusat, "p_lokal": p, "prediksi_persen": teori.keunggulan(nama, p),
+                              "terukur_persen": float(np.median(100 * (1 - terbaik[nama] / terbaik["MA"])))})
+    tabel = pd.DataFrame(baris)
+    galat = (tabel["prediksi_persen"] - tabel["terukur_persen"]).abs()
+    pangkat = e3_sapuan(k)["angka"]["eksponen_jendela_ma"]
+    return {"angka": {"p_spektrum": _kuartil(umum), "p_dari_pangkat_jendela": {"median": 2 / pangkat["median"], "q1": 2 / pangkat["q3"], "q3": 2 / pangkat["q1"]},
+                      "galat_mutlak_rata2_poin_persen": float(galat.mean()), "jumlah_perbandingan": len(tabel),
+                      "tanda_sama": int((np.sign(tabel["prediksi_persen"]) == np.sign(tabel["terukur_persen"])).sum())},
+            "tabel": {"e7_teori": tabel, "e7_spektrum": pd.DataFrame({"frekuensi_hz": frekuensi[1:-1], "median": np.median(daya, axis=1)[1:-1],
+                                                                    "q1": np.quantile(daya, 0.25, axis=1)[1:-1], "q3": np.quantile(daya, 0.75, axis=1)[1:-1]})}}
+
+
+SEMUA = {"e1": e1_noise, "e2": e2_noise_asli, "e3": e3_sapuan, "e3b": e3b_salah_sigma, "e4": e4_tepi, "e5": e5_pemilihan, "e6": e6_ketahanan, "e7": e7_teori}

@@ -22,6 +22,7 @@
   "sigma_c": [0.05, 0.1, 0.2, 0.5, 1.0, 2.0],
   "sigma_proyek_lama_c": 0.5,
   "tepi_utama": "even",
+  "bahasa_gambar": "id",
   "ujung_menit": 30,
   "bootstrap": 5000,
   "ulangan_pemilihan": 10,

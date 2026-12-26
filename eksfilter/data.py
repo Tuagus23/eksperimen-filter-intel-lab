@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 HARI_AWAL_INTEL = date(2004, 2, 28)
+SUHU_JENUH_C = 100.0       # di atas ini bacaan pasti rusak; nilai jenuh ADC-nya 122,153 °C
 TOLERANSI_JITTER_S = 25.0  # beda waktu terima terhadap epoch; lebih dari ini berarti mote mulai ulang
 
 # Figshare 10.6084/m9.figshare.11726517.v6: nama berkas -> (id unduhan, MD5)
@@ -56,14 +57,14 @@ class Jendela:
 # ---------------------------------------------------------------- Intel Lab
 
 def baca_intel(cfg: dict, akar: Path) -> dict[str, np.ndarray]:
-    """Baris suhu yang sah: mote, epoch, detik, suhu. Hasil parsing disimpan di data/intel.npz."""
+    """Baris suhu yang sah: mote, epoch, detik, suhu, dan `hitungan` baris per tahap penyaringan. Disimpan di data/intel.npz."""
     berkas = akar / cfg["berkas"]
     cache = berkas.with_name("intel.npz")
-    kunci = f"{cfg['sha256']}|{cfg['tegangan_min_v']}|{cfg['suhu_c']}"
+    kunci = f"v2|{cfg['sha256']}|{cfg['tegangan_min_v']}|{cfg['suhu_c']}"
     if cache.exists():
         with np.load(cache) as z:
             if str(z["kunci"]) == kunci:
-                return {k: z[k] for k in ("mote", "epoch", "detik", "suhu")}
+                return {k: z[k] for k in ("mote", "epoch", "detik", "suhu", "hitungan")}
     if not berkas.is_file():
         raise FileNotFoundError(f"Dataset tidak ditemukan: {berkas}. Salin data.txt.gz dari proyek lama ke folder data/.")
     if hashlib.sha256(berkas.read_bytes()).hexdigest() != cfg["sha256"]:
@@ -72,13 +73,20 @@ def baca_intel(cfg: dict, akar: Path) -> dict[str, np.ndarray]:
     bawah, atas = cfg["suhu_c"]
     kolom: list[tuple[int, int, float, float]] = []
     hari0 = HARI_AWAL_INTEL.toordinal()
+    terbaca = jenuh = jenuh_lolos = 0
     with gzip.open(berkas, "rt", encoding="utf-8", errors="replace") as sumber:
         for baris in sumber:
             bagian = baris.rstrip("\r\n").split(" ")  # kolom kosong tetap terhitung
             try:
                 epoch, mote = int(bagian[2]), int(bagian[3])
                 suhu, tegangan = float(bagian[4]), float(bagian[7])
-                if not (1 <= mote <= 54 and bawah < suhu < atas and tegangan >= cfg["tegangan_min_v"]):
+                if not 1 <= mote <= 54:
+                    continue
+                cukup = tegangan >= cfg["tegangan_min_v"]
+                terbaca += 1
+                jenuh += suhu > SUHU_JENUH_C
+                jenuh_lolos += suhu > SUHU_JENUH_C and cukup
+                if not (cukup and bawah < suhu < atas):
                     continue
                 jam, menit, detik = bagian[1].split(":")
                 hari = date.fromisoformat(bagian[0]).toordinal() - hari0
@@ -86,7 +94,8 @@ def baca_intel(cfg: dict, akar: Path) -> dict[str, np.ndarray]:
                 continue
             kolom.append((mote, epoch, hari * 86400 + int(jam) * 3600 + int(menit) * 60 + float(detik), suhu))
     mote, epoch, detik, suhu = (np.array(k) for k in zip(*kolom))
-    hasil = {"mote": mote.astype(np.int16), "epoch": epoch.astype(np.int64), "detik": detik, "suhu": suhu}
+    hasil = {"mote": mote.astype(np.int16), "epoch": epoch.astype(np.int64), "detik": detik, "suhu": suhu,
+             "hitungan": np.array([terbaca, jenuh, jenuh_lolos, len(kolom)])}
     np.savez_compressed(cache, kunci=kunci, **hasil)
     return hasil
 

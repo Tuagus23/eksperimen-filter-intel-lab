@@ -4,6 +4,12 @@
     "jumlah_jendela": 1714,
     "jumlah_sensor": 50,
     "kelengkapan_rata2": 0.7474547841306884,
+    "penyaringan": {
+      "baris_terbaca": 2302918,
+      "baris_jenuh": 383441,
+      "baris_jenuh_lolos_ambang_tegangan": 1,
+      "baris_sah": 1677678
+    },
     "periode_epoch": {
       "jumlah_sesi": 329,
       "detik_per_epoch_median": 30.000912395976687,
@@ -282,6 +288,24 @@
     "e6": {
       "selisih_min_persen": -1.0082676488355506,
       "selisih_maks_persen": 4.701244328484217
+    },
+    "e7": {
+      "p_spektrum": {
+        "median": 2.733189586112444,
+        "q1": 2.5458106386278496,
+        "q3": 3.0045594908883717,
+        "min": 1.3706376032143885,
+        "maks": 3.3336832319270635,
+        "jumlah": 50
+      },
+      "p_dari_pangkat_jendela": {
+        "median": 2.826126900779897,
+        "q1": 2.645081051093655,
+        "q3": 2.935306446244115
+      },
+      "galat_mutlak_rata2_poin_persen": 0.5532823043242985,
+      "jumlah_perbandingan": 24,
+      "tanda_sama": 23
     }
   },
   "lingkungan": {
@@ -569,6 +593,24 @@
     "e6": {
       "selisih_min_persen": -1.6027404392493214,
       "selisih_maks_persen": 5.923541116573647
+    },
+    "e7": {
+      "p_spektrum": {
+        "median": 4.0464152207878445,
+        "q1": 3.8500688512047474,
+        "q3": 4.167778069464903,
+        "min": 3.5667129846834675,
+        "maks": 4.297381451636396,
+        "jumlah": 23
+      },
+      "p_dari_pangkat_jendela": {
+        "median": 3.6562521595690867,
+        "q1": 3.472297861797609,
+        "q3": 3.7352686709783436
+      },
+      "galat_mutlak_rata2_poin_persen": 1.9427206645867905,
+      "jumlah_perbandingan": 24,
+      "tanda_sama": 19
     }
   }
 }

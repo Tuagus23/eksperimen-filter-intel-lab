@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
 
-from eksfilter import data, filters, noise, pilih, risk, stats
+from eksfilter import data, filters, noise, pilih, risk, stats, teori
 
 ACAK = np.random.default_rng(3)
 
@@ -116,6 +116,30 @@ class TesRisiko(unittest.TestCase):
             nyata = ((k.terapkan(isi, p, "even") - suhu) ** 2)[ada].mean(axis=0)
             beda = sure - nyata
             self.assertLess(abs(beda.mean()), 4 * beda.std() / ulangan ** 0.5, nama)
+
+
+class TesTeori(unittest.TestCase):
+    def test_prediksi_sama_dengan_hitungan_diskret_untuk_random_walk(self):
+        """p = 2 (random walk) dan p = 4 (random walk terintegrasi): kovariansnya diketahui, jadi MSE diskretnya eksak."""
+        n = 500
+        akar = {2: np.tril(np.ones((n, n)))}
+        akar[4] = np.cumsum(akar[2], axis=0)
+        grid = {"MA": range(31, 63, 2), "Savitzky-Golay": range(75, 143, 4)}  # minimum ada di dalam rentang ini
+        for p, sigma in ((2, 12.0), (4, 200.0)):
+            kecil = {}
+            for nama in teori.FILTER:
+                keluarga, _, orde = nama.partition(" orde ")
+                k = filters.keluarga_filter(n, int(orde or 2))[keluarga]
+                kecil[nama] = min(((k.terapkan(akar[p], q, "even") - akar[p])[n // 2] ** 2).sum() + sigma ** 2 * (k.terapkan(np.eye(n), q, "even")[n // 2] ** 2).sum()
+                                  for q in grid.get(nama, np.geomspace(0.006, 0.016, 20)))
+            for nama in teori.FILTER:
+                diskret = 100 * (1 - (kecil[nama] / kecil["MA"]) ** 0.5)
+                self.assertAlmostEqual(teori.keunggulan(nama, p), diskret, delta=0.15, msg=f"{nama}, p = {p}")
+
+    def test_kemiringan_spektrum_random_walk(self):
+        x = np.cumsum(ACAK.normal(size=(720, 400)), axis=0)
+        j = data.Jendela("x", 30.0, x, np.ones_like(x, bool), np.repeat(["a", "b"], 200), np.zeros(400))
+        np.testing.assert_allclose(teori.kemiringan(*teori.spektrum(j), 1 / 7200, 1 / 600), 2.0, atol=0.2)
 
 
 class TesNoise(unittest.TestCase):
