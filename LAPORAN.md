@@ -4,7 +4,7 @@
 
 ## Jawaban singkat
 
-1. **Noise sensornya sangat kecil.** Mediannya 0,008 °C di Intel Lab dan 0,003 °C di CU-BEMS, setara resolusi ADC. Paper terdahulu umumnya memakai 0,2–10 °C.
+1. **Noise sensornya sangat kecil.** Mediannya 0,008 °C di Intel Lab dan 0,003 °C di CU-BEMS, setara resolusi ADC. Paper terdahulu yang menambahkan noise ukur ke data ini umumnya memakai 0,2–8 °C.
 2. **Pada data asli, menghaluskan lebih banyak merusak.** 34 dari 50 mote paling baik tanpa Moving Average (MA). Jendela yang dipilih untuk noise 0,5 °C memberi galat 8 kali noise sensornya.
 3. **Cara mengisi ujung sinyal bisa membalik pemenang.** Dengan pengaturan proyek lama, MA tampak 1,1% lebih baik. Setelah tepi disamakan, Butterworth 4,1% lebih baik di semua 50 mote.
 4. **Jenis filter paling kecil pengaruhnya.** Parameter yang dipilih per jendela memberi perbaikan jauh lebih besar daripada mengganti MA dengan Butterworth.
@@ -33,7 +33,7 @@ Kenaikan RMSE akibat tiap keputusan, pada noise 0,5 °C kecuali baris pertama:
 
 ![Noise terukur dan simpangan Allan](gambar/gambar1_noise.png)
 
-*Gambar 1. (a) Noise tiap sensor dibandingkan angka di paper terdahulu. Satuan pada Yang dkk. tidak disebutkan di papernya. (b) Simpangan Allan; garis putus-putus menunjukkan bentuk yang diharapkan jika noise 0,5 °C memang ada.*
+*Gambar 1. (a) Noise tiap sensor dibandingkan angka di paper terdahulu. He dkk. dan Safaei dkk. memakainya sebagai data rusak atau outlier buatan, bukan noise sensor. Satuan pada Yang dkk. tidak disebutkan di papernya. (b) Simpangan Allan; garis putus-putus menunjukkan bentuk yang diharapkan jika noise 0,5 °C memang ada.*
 
 | Penaksir, median (min–maks) antarsensor | Intel Lab | CU-BEMS |
 |---|---:|---:|
@@ -55,12 +55,12 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 
 | σ (°C) | MA terbaik (menit) | RMSE MA | RMSE Butterworth | Selisih, Intel Lab | Mote | Selisih, CU-BEMS | Sensor |
 |---:|---:|---:|---:|---|---:|---|---:|
-| 0,05 | 2,5 | 0,028 | 0,027 | +4,7% (4,5 sampai 5,0) | 50/50 | +7,0% (6,1 sampai 8,9) | 23/23 |
-| 0,1 | 4,5 | 0,043 | 0,041 | +4,4% (4,2 sampai 4,6) | 50/50 | +5,6% (5,2 sampai 6,0) | 23/23 |
-| 0,2 | 7,5 | 0,067 | 0,064 | +4,3% (4,2 sampai 4,4) | 50/50 | +4,8% (4,4 sampai 5,5) | 23/23 |
-| 0,5 | 13,5 | 0,122 | 0,117 | +4,1% (4,0 sampai 4,2) | 50/50 | +5,5% (4,7 sampai 5,7) | 23/23 |
-| 1 | 20,5 | 0,192 | 0,183 | +4,9% (4,0 sampai 5,7) | 50/50 | +4,3% (4,0 sampai 4,7) | 23/23 |
-| 2 | 42,5 | 0,299 | 0,284 | +4,5% (3,9 sampai 5,0) | 50/50 | +4,1% (3,9 sampai 4,3) | 23/23 |
+| 0,05 | 2,5 | 0,028 | 0,027 | +4,7% (4,5–5,0) | 50/50 | +7,0% (6,1–8,9) | 23/23 |
+| 0,1 | 4,5 | 0,043 | 0,041 | +4,4% (4,2–4,6) | 50/50 | +5,6% (5,2–6,0) | 23/23 |
+| 0,2 | 7,5 | 0,067 | 0,064 | +4,3% (4,2–4,4) | 50/50 | +4,8% (4,4–5,5) | 23/23 |
+| 0,5 | 13,5 | 0,122 | 0,117 | +4,1% (4,0–4,2) | 50/50 | +5,5% (4,7–5,7) | 23/23 |
+| 1 | 20,5 | 0,192 | 0,183 | +4,9% (4,0–5,7) | 50/50 | +4,3% (4,0–4,7) | 23/23 |
+| 2 | 42,5 | 0,299 | 0,284 | +4,5% (3,9–5,0) | 50/50 | +4,1% (3,9–4,3) | 23/23 |
 
 - **Pada noise asli**, MA 3 sampel sudah memperbesar galat 1,2 kali, MA 41 sampel 12 kali, dan rata-rata bergerak 1 jam 28 kali. Jika noise ternyata setinggi batas atas (0,014 °C), MA 3 sampel membantu, tetapi MA 41 sampel tetap 7 kali lebih buruk daripada data mentah.
 - **Bandwidth −3 dB disamakan:** selisihnya tetap 4,0–4,4% di Intel Lab.
@@ -108,14 +108,14 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 
 ## Temuan tentang dataset
 
-- **Intel Lab disampel tiap 30,00 detik, bukan 31 detik.** Terukur pada 329 sesi rekaman (29,999–30,005 detik per epoch). Kolom `epoch` juga lebih akurat daripada timestamp sebagai penunjuk waktu.
+- **Intel Lab disampel tiap 30,00 detik, bukan 31 detik seperti di dokumentasinya.** Terukur pada 329 sesi rekaman (29,999–30,005 detik per epoch). Kolom `epoch` juga lebih akurat daripada timestamp sebagai penunjuk waktu.
 - **CU-BEMS kehilangan nol di depan desimal.** Nilai `25,07` tersimpan sebagai `25,7`. Ini mengenai 8,8% nilai suhu pada berkas 2018 lantai 2–7 dan menimbulkan lonjakan palsu sampai 0,8 °C.
 
 ## Yang boleh dan tidak boleh diklaim
 
-**Boleh, sejauh penelusuran literatur kita:** ukuran noise per sensor yang dipisahkan dari perubahan suhu; kerugian akibat salah menetapkan noise; bukti bahwa kebijakan tepi membalik peringkat MA dan Butterworth pada suhu WSN; perbandingan aturan pemilihan parameter pada suhu WSN; dua cacat dataset di atas.
+**Boleh, sejauh penelusuran literatur kita:** ukuran noise per sensor yang dipisahkan dari perubahan suhu; kerugian akibat salah menetapkan noise; bukti bahwa kebijakan tepi membalik peringkat MA dan Butterworth pada suhu WSN; perbandingan aturan pemilihan parameter pada suhu WSN; cacat desimal CU-BEMS.
 
-**Jangan:** efek tepi sebagai konsep, perbandingan MA dan Butterworth secara umum, atau pemakaian SURE untuk memilih jendela ([Krishnan & Seelamantula, 2013](https://doi.org/10.1109/tsp.2012.2225055)). Dua cacat dataset juga perlu dicek sekali lagi di literatur sebelum ditulis sebagai temuan baru.
+**Jangan:** efek tepi sebagai konsep, perbandingan MA dan Butterworth secara umum, atau pemakaian SURE untuk memilih jendela ([Krishnan & Seelamantula, 2013](https://doi.org/10.1109/tsp.2012.2225055)). Periode 30 detik juga jangan, karena frasa "every 30 seconds" sudah muncul di beberapa paper yang memakai Intel Lab; yang bisa dilaporkan adalah hasil ukurnya.
 
 ## Batasan
 
@@ -125,7 +125,9 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 - **Sensor dalam satu gedung saling berkaitan.** Selang kepercayaan sudah mencakup bootstrap hari, tetapi generalisasi ke gedung lain baru didukung dua gedung.
 - **Arah H1–H4 sudah terlihat di uji awal.** Uji utama memakai jendela lain, jadi ini konfirmasi, bukan penemuan independen.
 
-**Penyimpangan dari protokol:** pada tabel kerugian salah noise (Gambar 2b), satu parameter dipakai untuk semua sensor karena itulah praktik yang ditiru. Versi awal E4 dan E6 juga memakai satu parameter; ini saya perbaiki agar sesuai protokol, dan arah hasilnya tidak berubah.
+**Penyimpangan dari protokol:** pada tabel kerugian salah noise (Gambar 2b), satu parameter dipakai untuk semua sensor karena itulah praktik yang ditiru. Versi awal E4 dan E6 juga memakai satu parameter. Keduanya sudah diperbaiki agar sesuai protokol, dan arah hasilnya tidak berubah.
+
+**Bantuan AI:** kode, analisis, dan laporan ini dikerjakan dengan bantuan AI. Periksa kembali sebelum dikutip, dan cantumkan penggunaan AI sesuai aturan jurnal tujuan.
 
 ## Langkah berikutnya
 
