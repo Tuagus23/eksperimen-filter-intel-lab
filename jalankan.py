@@ -73,8 +73,10 @@ def main() -> None:
     for d in dataset:  # dimuat dulu di sini supaya cache data dibuat satu kali
         kasus, tambahan = muat(d)
         j = kasus.jendela
+        per_sensor = np.unique(j.sensor, return_counts=True)[1]
         ringkasan[d] = {"jumlah_jendela": int(j.acuan.shape[1]), "jumlah_sensor": len(set(j.sensor)), "sampel_per_jendela": j.n, "periode_s": j.periode_s,
-                        "kelengkapan_rata2": float(j.ada.mean()), "jumlah_hari": len(set((j.mulai_s // 86400).astype(int))), **tambahan}
+                        "kelengkapan_rata2": float(j.ada.mean()), "jumlah_hari": len(set((j.mulai_s // 86400).astype(int))),
+                        "jendela_per_sensor": {"median": float(np.median(per_sensor)), "min": int(per_sensor.min()), "maks": int(per_sensor.max())}, **tambahan}
     with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as kolam:
         tugas = [kolam.submit(kerjakan, d, nama) for nama in URUTAN for d in dataset]
         for selesai in as_completed(tugas):

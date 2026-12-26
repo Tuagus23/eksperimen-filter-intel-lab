@@ -207,18 +207,23 @@ def baca_cubems(folder: Path) -> tuple[dict[str, np.ndarray], dict[str, float]]:
     if cache.exists():
         with np.load(cache) as z:
             isi = {k: z[k] for k in z.files}
-        return {k: v for k, v in isi.items() if not k.startswith("_")}, {k[1:]: float(v) for k, v in isi.items() if k.startswith("_")}
-    deret, nilai, ambigu, ganti = {}, 0, 0, 0
+        if "_pecahan_01_sampai_09" in isi:
+            return {k: v for k, v in isi.items() if not k.startswith("_")}, {k[1:]: float(v) for k, v in isi.items() if k.startswith("_")}
+    deret, nilai, ambigu, ganti, pecahan = {}, 0, 0, 0, np.zeros(100, int)
     for nama in CUBEMS_2018:
         tabel = pd.read_csv(folder / nama, usecols=lambda k: k.endswith("(degC)"))
         for kolom in tabel:
             x = tabel[kolom].to_numpy(float)
             if np.isfinite(x).mean() < 0.01:
                 continue
+            pecahan += np.bincount((np.round(x[np.isfinite(x)] * 100) % 100).astype(int), minlength=100)
             x, a, g = perbaiki_desimal(x)
             nilai, ambigu, ganti = nilai + int(np.isfinite(x).sum()), ambigu + a, ganti + g
             deret[f"L{nama[9]}{kolom.split('_')[0]}"] = x
-    ringkas = {"jumlah_nilai": nilai, "nilai_ambigu": ambigu, "nilai_diperbaiki": ganti}
+    puluhan = np.arange(10, 100, 10)
+    lain = np.setdiff1d(np.arange(10, 100), puluhan)
+    ringkas = {"jumlah_nilai": nilai, "nilai_ambigu": ambigu, "nilai_diperbaiki": ganti, "pecahan_01_sampai_09": int(pecahan[1:10].sum()),
+               "rasio_pecahan_puluhan_terhadap_lain": pecahan[puluhan].mean() / pecahan[lain].mean()}
     np.savez_compressed(cache, **deret, **{f"_{k}": v for k, v in ringkas.items()})
     return deret, {k: float(v) for k, v in ringkas.items()}
 

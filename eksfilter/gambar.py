@@ -173,7 +173,7 @@ def gambar_parameter(akar: Path, hasil: dict[str, Path], ringkas: dict) -> None:
         asli = ringkas[d]["e1"]["tenang"]["median"]
         jendela = ringkas[d]["e2"]["tenang"]["jendela_ma_terbaik"]["median"]
         kiri.scatter([asli], [jendela * menit], s=42, facecolor="white", edgecolor=warna, linewidth=1.6, zorder=4)
-    kiri.annotate(_t("pada derau terukur\n(lingkaran kosong),\ntanpa MA paling baik"), xy=(0.0083, 0.5), xytext=(0.0034, 2.6), fontsize=7.5, color=TINTA2, arrowprops={"arrowstyle": "-", "color": ABU, "linewidth": 0.8, "shrinkB": 5})
+    kiri.annotate(_t("pada derau terukur\n(lingkaran kosong),\ntanpa MA paling baik"), xy=(0.0083, 0.55), xytext=(0.0026, 9), fontsize=7.5, color=TINTA2, arrowprops={"arrowstyle": "-", "color": ABU, "linewidth": 0.8, "shrinkB": 5})
     _sumbu_log(kiri, "x", [0.003, 0.01, 0.03, 0.1, 0.3, 1, 2])
     _sumbu_log(kiri, "y", [0.5, 1, 2, 5, 10, 20, 50])
     kiri.set_xlim(0.0022, 2.6)

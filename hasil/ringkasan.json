@@ -1,5 +1,10 @@
 {
   "intel": {
+    "jendela_per_sensor": {
+      "median": 36.0,
+      "min": 1,
+      "maks": 66
+    },
     "jumlah_hari": 22,
     "jumlah_jendela": 1714,
     "jumlah_sensor": 50,
@@ -325,6 +330,11 @@
     "scipy": "1.18.1"
   },
   "cubems": {
+    "jendela_per_sensor": {
+      "median": 248.0,
+      "min": 179,
+      "maks": 285
+    },
     "jumlah_hari": 76,
     "jumlah_jendela": 5433,
     "jumlah_sensor": 23,
@@ -332,7 +342,9 @@
     "perbaikan_desimal": {
       "jumlah_nilai": 2309172.0,
       "nilai_ambigu": 415304.0,
-      "nilai_diperbaiki": 203263.0
+      "nilai_diperbaiki": 203263.0,
+      "pecahan_01_sampai_09": 0.0,
+      "rasio_pecahan_puluhan_terhadap_lain": 1.9970923103309541
     },
     "periode_s": 60.0,
     "sampel_per_jendela": 360,

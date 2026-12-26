@@ -34,6 +34,13 @@ Untuk menjalankan tes:
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
+## Naskah paper
+
+`naskah/naskah.docx` siap disunting di Word. Bagian bertanda kuning harus Anda lengkapi. Dua skrip di `naskah/sumber/` bersifat opsional:
+
+- `periksa_angka.py` mencocokkan angka di `naskah.md` dengan `hasil/`.
+- `bangun.py --timpa` menulis ulang `naskah.docx` dari `naskah.md`, sehingga **suntingan Anda di Word akan hilang**. Perlu [pandoc](https://pandoc.org) dan paket `python-docx`.
+
 ## Isi folder
 
 | Bagian | Isi |
