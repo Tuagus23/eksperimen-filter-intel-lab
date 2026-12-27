@@ -36,7 +36,9 @@ Untuk menjalankan tes:
 
 ## Naskah paper
 
-`naskah/naskah.docx` berisi paper lengkap dalam format umum (A4, belum mengikuti templat jurnal): pendahuluan sampai kesimpulan, 11 tabel, 8 gambar, nomenklatur, dan empat lampiran. Berkas ini siap disunting di Word. Bagian bertanda kuning harus Anda lengkapi. Draf yang sempat disesuaikan ke jurnal JOKI ITB tersimpan di cabang Git `joki`. Dua skrip di `naskah/sumber/` bersifat opsional:
+`naskah/naskah.docx` berisi paper lengkap dalam format umum (A4, belum mengikuti templat jurnal): pendahuluan sampai kesimpulan, 11 tabel, 8 gambar, nomenklatur, dan empat lampiran. Berkas ini siap disunting di Word. Bagian bertanda kuning harus Anda lengkapi. Draf yang sempat disesuaikan ke jurnal JOKI ITB tersimpan di cabang Git `joki`.
+
+`naskah/juliet/manuscript.docx` adalah versi bahasa Inggris yang dipadatkan untuk jurnal JuLIET (UGM, SINTA 2) dan ditulis di dalam templat resminya. Sumbernya `manuscript.md`; `gambar_kolom.py` membuat gambarnya, `periksa_angka_en.py` mencocokkan angkanya, dan `bangun_juliet.py --timpa` menulis ulang berkas Word-nya. Dua skrip di `naskah/sumber/` bersifat opsional:
 
 - `periksa_angka.py` mencocokkan angka di `naskah.md` dengan `hasil/`.
 - `bangun.py --timpa` menulis ulang `naskah.docx` dari `naskah.md`, sehingga **suntingan Anda di Word akan hilang**. Perlu [pandoc](https://pandoc.org) dan paket `python-docx`.
@@ -45,7 +47,7 @@ Untuk menjalankan tes:
 
 | Bagian | Isi |
 |---|---|
-| `naskah/` | naskah paper (`naskah.docx`, `naskah.pdf`) dan sumbernya di `naskah/sumber/` |
+| `naskah/` | naskah paper (`naskah.docx`, `naskah.pdf`), sumbernya di `naskah/sumber/`, dan versi JuLIET di `naskah/juliet/` |
 | `LAPORAN.md`, `LAPORAN.pdf` | hasil dan artinya |
 | `PROTOKOL.md` | pertanyaan, aturan, dan hipotesis yang ditulis sebelum hasil dihitung |
 | `config.json` | semua pengaturan eksperimen |
