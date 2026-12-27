@@ -62,6 +62,7 @@ Untuk menjalankan tes:
 | `hasil/` | tabel CSV per dataset dan `ringkasan.json` |
 | `gambar/` | delapan gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
 | `literatur/` | matriks 48 paper dari proyek lama dan `referensi.bib` |
+| `crosscheck/` | enam berkas Excel untuk memeriksa sendiri kelima temuan (`cek_1` sampai `cek_5`) dan bukti tiap rujukan (`cek_6`) |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
 | `tests/` | 31 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
 
