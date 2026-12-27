@@ -105,11 +105,16 @@ def bagian_derau_acuan(keluarga: Keluarga, jendela: Jendela, tepi: str) -> np.nd
     return np.array(hasil)
 
 
-def profil_ujung(keluarga: Keluarga, parameter, jendela: Jendela, tepi: str, sigma: float, panjang: int) -> np.ndarray:
-    """RMSE harapan menurut jarak dari ujung (0 = sampel paling ujung), rata-rata kedua ujung dan semua jendela."""
+def mse_waktu(keluarga: Keluarga, parameter, jendela: Jendela, tepi: str, sigma: float) -> np.ndarray:
+    """MSE harapan di tiap posisi dalam rekaman, rata-rata semua jendela."""
     galat2 = (keluarga.terapkan(jendela.acuan, parameter, tepi) - jendela.acuan) ** 2
     gain = (keluarga.terapkan(np.eye(jendela.n), parameter, tepi) ** 2).sum(axis=1)
-    mse = np.ma.masked_array(galat2, ~jendela.ada).mean(axis=1).filled(np.nan) + sigma ** 2 * gain
+    return np.ma.masked_array(galat2, ~jendela.ada).mean(axis=1).filled(np.nan) + sigma ** 2 * gain
+
+
+def profil_ujung(keluarga: Keluarga, parameter, jendela: Jendela, tepi: str, sigma: float, panjang: int) -> np.ndarray:
+    """RMSE harapan menurut jarak dari ujung (0 = sampel paling ujung), kedua ujung digabung."""
+    mse = mse_waktu(keluarga, parameter, jendela, tepi, sigma)
     return np.sqrt((mse[:panjang] + mse[::-1][:panjang]) / 2)
 
 

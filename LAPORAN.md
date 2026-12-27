@@ -81,7 +81,8 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 
 - **Pemenangnya bergantung pada kombinasi tepi.** Selisihnya bergerak dari −6% sampai +13% di Intel Lab, padahal filternya sama.
 - **Bawaan SciPy menghasilkan kesimpulan yang salah.** MA tampak 3,3% lebih baik di Intel Lab dan 6,4% di CU-BEMS pada noise 0,5 °C, lalu 28% dan 31% pada noise 2 °C.
-- ***Odd* paling buruk untuk data noisy.** Jika perpanjangannya cukup panjang, keluaran di ujung sama persis dengan sampel terakhir yang noisy. Bawaan `filtfilt` di SciPy (*odd*, 9 sampel) lebih ringan, tetapi RMSE-nya masih 7% di atas *even*.
+- ***Odd* paling buruk untuk data noisy.** Jika perpanjangannya cukup panjang, keluaran di ujung sama persis dengan sampel terakhir yang noisy. Bawaan `filtfilt` di SciPy (*odd*, 9 sampel) lebih ringan, tetapi RMSE-nya masih 7% di atas *even*. Ujung awalnya lebih parah daripada ujung akhirnya: 0,51 lawan 0,34 °C pada noise 0,5 °C.
+- **Penyebabnya memang ujung.** Jika 30 menit di tiap ujung tidak dinilai, Butterworth kembali unggul 4,4% di Intel Lab dan 4,9% di CU-BEMS dengan bawaan SciPy. Pembalikannya juga tetap muncul jika noise hanya ada pada bacaan asli: MA tampak 1,6% dan 8,0% lebih baik pada noise 0,5 °C.
 - ***Even* dan *shrink* hampir setara** dan mendekati Kalman smoother.
 - **Makin pendek sinyalnya, makin besar distorsinya:**
 

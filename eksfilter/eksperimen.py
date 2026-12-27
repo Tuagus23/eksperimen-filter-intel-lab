@@ -211,10 +211,14 @@ def e3b_salah_sigma(k: Kasus) -> dict:
 
 # ---------------------------------------------------------------- E4. Seberapa besar pengaruh kebijakan tepi?
 
+def _butterworth_bawaan(kel: Keluarga) -> Keluarga:
+    """Butterworth dengan pengaturan ujung bawaan `sosfiltfilt`: odd, 9 sampel."""
+    return Keluarga("Butterworth", kel.parameter, kel.nu3, lambda x, v, tepi: butterworth(x, v, "odd", pad=9))
+
+
 def e4_tepi(k: Kasus) -> dict:
     j, b, seed, lama = k.jendela, k.cfg["bootstrap"], k.cfg["seed"], k.cfg["sigma_proyek_lama_c"]
-    bawaan = Keluarga("Butterworth", k.keluarga["Butterworth"].parameter, k.keluarga["Butterworth"].nu3,
-                      lambda x, v, tepi: butterworth(x, v, "odd", pad=9))
+    bawaan = _butterworth_bawaan(k.keluarga["Butterworth"])
     risiko_ma = {t: risk.risiko(k.keluarga["MA"], j, t)["seluruh"] for t in TEPI}
     risiko_bw = {t: risk.risiko(k.keluarga["Butterworth"], j, t)["seluruh"] for t in TEPI}
     risiko_bw["odd, 9 sampel"] = risk.risiko(bawaan, j, "odd")["seluruh"]
@@ -242,6 +246,8 @@ def e4_tepi(k: Kasus) -> dict:
             profil[f"{nama} {t}"] = risk.profil_ujung(kel, p, j, t, lama, k.ujung)
         if nama == "Butterworth":
             profil["Butterworth odd, 9 sampel"] = risk.profil_ujung(bawaan, p, j, "odd", lama, k.ujung)
+            # odd yang pendek memperlakukan kedua ujung berbeda, jadi sampel pertama dan terakhir juga dilaporkan terpisah
+            dua_ujung = {n: dict(zip(("awal", "akhir"), np.sqrt(risk.mse_waktu(f, p, j, t, lama)[[0, -1]]).tolist())) for n, f, t in (("bawaan_scipy", bawaan, "odd"), ("even", kel, "even"))}
     nu = k.keluarga["Whittaker"].parameter[k.rmse("Whittaker", lama).mean(axis=1).argmin()]
     profil["Whittaker"] = risk.profil_ujung(k.keluarga["Whittaker"], nu, j, "alami", lama, k.ujung)
 
@@ -251,14 +257,18 @@ def e4_tepi(k: Kasus) -> dict:
         potongan = j.potong(j.n // bagi)
         potongan = potongan.pilih(potongan.ada[[0, -1]].all(axis=0) & (potongan.ada.mean(axis=0) >= k.cfg["kelengkapan_min"]))
         kel = keluarga_filter(potongan.n)
-        kel_bawaan = Keluarga("Butterworth", kel["Butterworth"].parameter, kel["Butterworth"].nu3, bawaan.terapkan)
+        kel_bawaan = _butterworth_bawaan(kel["Butterworth"])
         for nama, ta, bw, tb in (("pipeline lama", "replicate", kel_bawaan, "odd"), ("bawaan SciPy", "reflect", kel_bawaan, "odd"), ("keduanya even", "even", kel["Butterworth"], "even")):
             ra, rb = (_silang(risk.risiko(f, potongan, t)["seluruh"].mse(lama), potongan.sensor)[0] for f, t in ((kel["MA"], ta), (bw, tb)))
             panjang.append({"jam": k.menit(potongan.n) / 60, "kebijakan": nama, **stats.bandingkan(ra, rb, potongan.sensor, potongan.mulai_s, b, seed)})
 
     m = matriks.set_index(["tepi_ma", "tepi_butterworth"])
     angka = {"pipeline_lama": m.loc[("replicate", "odd, 9 sampel")].to_dict(), "bawaan_scipy": m.loc[("reflect", "odd, 9 sampel")].to_dict(),
-             "sama": {t: m.loc[(t, t)].to_dict() for t in TEPI}}
+             "sama": {t: m.loc[(t, t)].to_dict() for t in TEPI}, "sampel_pertama_dan_terakhir": dua_ujung}
+    # pengaturan bawaan yang sama, tetapi galat di dekat ujung tidak dinilai
+    tengah = {"tengah": risk.bagian_waktu(j.n, k.ujung)["tengah"]}
+    ra, rb = (_silang(risk.risiko(f, j, t, tengah)["tengah"].mse(lama), j.sensor)[0] for f, t in ((k.keluarga["MA"], "reflect"), (bawaan, "odd")))
+    angka["bawaan_scipy_tanpa_ujung"] = stats.bandingkan(ra, rb, j.sensor, j.mulai_s, b, seed)
     return {"angka": angka, "tabel": {"e4_matriks_tepi": matriks, "e4_per_sigma": per_sigma, "e4_profil_ujung": pd.DataFrame(profil), "e4_panjang_sinyal": pd.DataFrame(panjang)}}
 
 
@@ -316,6 +326,11 @@ def e6_ketahanan(k: Kasus) -> dict:
     r = {nama: risk.gain_bacaan_asli(k.keluarga[nama], j, k.tepi) for nama in ("MA", "Butterworth")}
     for s in k.sigma:
         catat("noise hanya pada bacaan asli", s, *(k.risiko_utama[nama]["seluruh"].bias2 + s ** 2 * r[nama] for nama in ("MA", "Butterworth")), j, k.keluarga)
+    bawaan = ((k.keluarga["MA"], "reflect"), (_butterworth_bawaan(k.keluarga["Butterworth"]), "odd"))
+    bias2 = [risk.risiko(f, j, tepi)["seluruh"].bias2 for f, tepi in bawaan]
+    gain = [risk.gain_bacaan_asli(f, j, tepi) for f, tepi in bawaan]
+    for s in k.sigma:
+        catat("bawaan SciPy, noise hanya pada bacaan asli", s, *(x + s ** 2 * y for x, y in zip(bias2, gain)), j, k.keluarga)
     lengkap = j.pilih(j.ada.mean(axis=0) >= 0.8)
     r = {nama: risk.risiko(k.keluarga[nama], lengkap, k.tepi)["seluruh"] for nama in ("MA", "Butterworth")}
     for s in (0.1, 0.5):

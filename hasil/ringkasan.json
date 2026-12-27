@@ -252,6 +252,26 @@
           "p": 1.7763568394002505e-15,
           "p_holm": 4.440892098500626e-14
         }
+      },
+      "sampel_pertama_dan_terakhir": {
+        "bawaan_scipy": {
+          "awal": 0.5060926150274524,
+          "akhir": 0.33520622515870385
+        },
+        "even": {
+          "awal": 0.19739372871675212,
+          "akhir": 0.24441567589646193
+        }
+      },
+      "bawaan_scipy_tanpa_ujung": {
+        "rmse_a": 0.11844007171394556,
+        "rmse_b": 0.11338190769020354,
+        "selisih_median_persen": 4.4372808381332245,
+        "ci_bawah": 3.9923258892892552,
+        "ci_atas": 4.864771283280707,
+        "sensor_b_lebih_baik": 50,
+        "jumlah_sensor": 50,
+        "p": 1.7763568394002505e-15
       }
     },
     "e5": {
@@ -302,7 +322,7 @@
       "jumlah_jendela": 442
     },
     "e6": {
-      "selisih_min_persen": -1.0082676488355506,
+      "selisih_min_persen": -24.40605335762681,
       "selisih_maks_persen": 4.705363119055791
     },
     "e7": {
@@ -656,6 +676,26 @@
           "p": 2.384185791015625e-07,
           "p_holm": 5.9604644775390625e-06
         }
+      },
+      "sampel_pertama_dan_terakhir": {
+        "bawaan_scipy": {
+          "awal": 0.5013463760672965,
+          "akhir": 0.4096200751165895
+        },
+        "even": {
+          "awal": 0.214537244775664,
+          "akhir": 0.21343971241781662
+        }
+      },
+      "bawaan_scipy_tanpa_ujung": {
+        "rmse_a": 0.12772914556842505,
+        "rmse_b": 0.12153827064866866,
+        "selisih_median_persen": 4.912156964381323,
+        "ci_bawah": 4.6740418294590125,
+        "ci_atas": 5.297439287425597,
+        "sensor_b_lebih_baik": 23,
+        "jumlah_sensor": 23,
+        "p": 2.384185791015625e-07
       }
     },
     "e5": {
@@ -706,7 +746,7 @@
       "jumlah_jendela": 230
     },
     "e6": {
-      "selisih_min_persen": -1.6027404392493214,
+      "selisih_min_persen": -29.79044933432074,
       "selisih_maks_persen": 7.002861946309418
     },
     "e7": {

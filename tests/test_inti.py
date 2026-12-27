@@ -150,6 +150,18 @@ class TesRisiko(unittest.TestCase):
         akar = risk.akar_kovarians_ar1(40, 0.8)
         np.testing.assert_allclose(akar @ akar.T, 0.8 ** np.abs(np.subtract.outer(np.arange(40), np.arange(40))), atol=1e-12)
 
+    def test_mse_waktu_membedakan_ujung_awal_dan_akhir(self):
+        nol = data.Jendela("nol", 30.0, np.zeros((300, 1)), np.ones((300, 1), bool), np.array(["a"]), np.zeros(1))
+        kel = eksperimen._butterworth_bawaan(filters.keluarga_filter(300)["Butterworth"])
+        p = kel.parameter[kel.indeks_terdekat(0.0164)]
+        sos = butter(2, filters.cutoff_butterworth(p, 2), fs=1.0, output="sos")
+        keluaran = sosfiltfilt(sos, ACAK.normal(size=(300, 40000)), axis=0)  # pengaturan bawaan SciPy
+        simulasi = keluaran[[0, -1]].std(axis=1)
+        hitung = np.sqrt(risk.mse_waktu(kel, p, nol, "odd", 1.0)[[0, -1]])
+        np.testing.assert_allclose(hitung, simulasi, rtol=0.02)
+        self.assertGreater(hitung[0], 1.4 * hitung[1])
+        self.assertAlmostEqual(risk.profil_ujung(kel, p, nol, "odd", 1.0, 5)[0], np.sqrt((hitung ** 2).mean()))
+
     def test_gain_bacaan_asli_sama_dengan_perkalian_matriks(self):
         j, _ = jendela_buatan(n=120, hilang=0.4)
         for nama in ("MA", "Butterworth"):

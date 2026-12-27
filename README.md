@@ -63,7 +63,7 @@ Untuk menjalankan tes:
 | `gambar/` | delapan gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
 | `literatur/` | matriks 48 paper dari proyek lama dan `referensi.bib` |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
-| `tests/` | 28 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
+| `tests/` | 29 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
 
 ## Eksperimen dan berkas hasilnya
 
