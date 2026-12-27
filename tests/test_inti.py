@@ -150,6 +150,20 @@ class TesRisiko(unittest.TestCase):
         akar = risk.akar_kovarians_ar1(40, 0.8)
         np.testing.assert_allclose(akar @ akar.T, 0.8 ** np.abs(np.subtract.outer(np.arange(40), np.arange(40))), atol=1e-12)
 
+    def test_gain_bacaan_asli_sama_dengan_perkalian_matriks(self):
+        j, _ = jendela_buatan(n=120, hilang=0.4)
+        for nama in ("MA", "Butterworth"):
+            kel = filters.keluarga_filter(120)[nama]
+            hitung = risk.gain_bacaan_asli(kel, j, "even")
+            for i in (0, 5, len(kel.parameter) - 1):
+                h = kel.terapkan(np.eye(120), kel.parameter[i], "even")
+                for m in range(j.ada.shape[1]):
+                    ada = np.flatnonzero(j.ada[:, m])
+                    w = np.column_stack([np.interp(np.arange(120), ada, e) for e in np.eye(len(ada))])
+                    self.assertAlmostEqual(hitung[i, m], ((h @ w)[ada] ** 2).sum(axis=1).mean(), places=12)
+            lengkap = data.Jendela(j.nama, j.periode_s, j.acuan, np.ones_like(j.ada), j.sensor, j.mulai_s)
+            np.testing.assert_allclose(risk.gain_bacaan_asli(kel, lengkap, "even"), risk.risiko(kel, lengkap, "even")["seluruh"].gain, atol=1e-12)
+
     def test_sure_tak_bias_dengan_sampel_hilang(self):
         """Rata-rata SURE harus sama dengan MSE terhadap suhu sebenarnya, yang tidak dilihat SURE."""
         _, suhu = jendela_buatan(k=1)

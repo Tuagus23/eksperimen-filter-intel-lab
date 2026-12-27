@@ -313,6 +313,9 @@ def e6_ketahanan(k: Kasus) -> dict:
     r = {nama: risk.bagian_derau_acuan(k.keluarga[nama], j, k.tepi) * derau_acuan for nama in ("MA", "Butterworth")}
     for s in (0.05, 0.1, 0.5):
         catat("derau acuan dikurangkan", s, *(k.risiko_utama[nama]["seluruh"].mse(s) - r[nama] for nama in ("MA", "Butterworth")), j, k.keluarga)
+    r = {nama: risk.gain_bacaan_asli(k.keluarga[nama], j, k.tepi) for nama in ("MA", "Butterworth")}
+    for s in k.sigma:
+        catat("noise hanya pada bacaan asli", s, *(k.risiko_utama[nama]["seluruh"].bias2 + s ** 2 * r[nama] for nama in ("MA", "Butterworth")), j, k.keluarga)
     lengkap = j.pilih(j.ada.mean(axis=0) >= 0.8)
     r = {nama: risk.risiko(k.keluarga[nama], lengkap, k.tepi)["seluruh"] for nama in ("MA", "Butterworth")}
     for s in (0.1, 0.5):

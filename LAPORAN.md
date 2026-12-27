@@ -120,6 +120,7 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 - **Noise berkorelasi kuat.** Pada AR(1) dengan φ = 0,9 dan σ 0,1 °C, MA justru 1% lebih baik di kedua dataset.
 - **Orde Butterworth.** Orde 4 hanya unggul 0,3–1,1% di Intel Lab. Orde 1 kalah 1,6% di CU-BEMS pada σ 0,1 °C.
 - **Tetap berlaku** pada pembulatan 0,1 dan 1 °C, pada kelengkapan data minimal 80%, dan setelah noise milik sinyal acuan dikurangkan dari galat.
+- **Bacaan yang hilang.** Noise buatan diberikan di semua titik, termasuk titik hasil interpolasi, jadi uji utamanya menirukan rekaman lengkap. Jika noise hanya ada pada bacaan asli, Butterworth tetap unggul, tetapi keunggulannya mengecil menjadi 3,1–4,1% di Intel Lab dan 4,0–6,8% di CU-BEMS.
 
 ## Temuan tentang dataset
 

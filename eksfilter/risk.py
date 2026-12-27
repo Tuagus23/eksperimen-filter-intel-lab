@@ -57,6 +57,41 @@ def risiko(keluarga: Keluarga, jendela: Jendela, tepi: str, bagian: dict[str, np
     return {k: Risiko(np.array(bias2[k]), np.array(gain[k])) for k in bagian}
 
 
+def _interpolasi(ada: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Letak bacaan asli di kiri dan kanan tiap titik, dan bobot bacaan kanan pada interpolasi linear (0 di titik asli)."""
+    n = ada.shape[0]
+    baris = np.arange(n)[:, None]
+    kiri = np.maximum.accumulate(np.where(ada, baris, 0), axis=0)
+    kanan = np.minimum.accumulate(np.where(ada, baris, n - 1)[::-1], axis=0)[::-1]
+    return kiri, kanan, np.where(ada, 0.0, (baris - kiri) / np.maximum(kanan - kiri, 1))
+
+
+def gain_bacaan_asli(keluarga: Keluarga, jendela: Jendela, tepi: str) -> np.ndarray:
+    """Gain noise jika noise hanya ada pada bacaan asli dan celahnya diisi dari bacaan yang bernoise. Hasil: [parameter, jendela].
+
+    Dengan W = interpolasi, noise masukan filter berkovarians C = W W'. C hanya berisi untuk dua titik yang berbagi bacaan asli,
+    paling jauh di dua celah yang bersebelahan, jadi rata-rata diagonal H C H' cukup dijumlahkan per diagonal C.
+    """
+    n = jendela.n
+    kiri, kanan, b_kanan = _interpolasi(jendela.ada)
+    b_kiri = 1 - b_kanan
+    diagonal = []
+    for d in range(max(2 * int((kanan - kiri).max()) - 1, 1)):
+        i, j = slice(0, n - d), slice(d, n)  # pasangan titik berjarak d; tiap pasangan bisa berbagi bacaan kiri, kanan, atau keduanya
+        c = ((kiri[i] == kiri[j]) * b_kiri[i] * b_kiri[j] + (kanan[i] == kanan[j]) * b_kanan[i] * b_kanan[j]
+             + (kiri[i] == kanan[j]) * b_kiri[i] * b_kanan[j] + (kanan[i] == kiri[j]) * b_kanan[i] * b_kiri[j])
+        berisi = np.flatnonzero(c.any(axis=0))
+        diagonal.append((d, berisi, c[:, berisi]))
+    bobot = (jendela.ada / jendela.ada.sum(axis=0)).T
+    hasil = []
+    for p in keluarga.parameter:
+        h, gain = keluarga.terapkan(np.eye(n), p, tepi), np.zeros(len(bobot))
+        for d, berisi, c in diagonal:
+            gain[berisi] += (1 if d == 0 else 2) * np.einsum("ij,ji->i", bobot[berisi] @ (h[:, :n - d] * h[:, d:]), c)
+        hasil.append(gain)
+    return np.array(hasil)
+
+
 def bagian_derau_acuan(keluarga: Keluarga, jendela: Jendela, tepi: str) -> np.ndarray:
     """Bagian bias2 yang berasal dari derau putih milik acuan sendiri, per satuan varians derau itu: rata-rata 1 - 2 H_ii + sum_j H_ij^2.
 
@@ -86,14 +121,9 @@ def sure_noise_asli(keluarga: Keluarga, jendela: Jendela, tepi: str, sigma: np.n
     Sampel hilang diisi interpolasi sebelum difilter, jadi pemulus efektifnya S = H W, dengan W = interpolasi.
     `sigma` = simpangan baku noise tiap jendela. Hasil: [parameter, jendela].
     """
-    n, k = jendela.acuan.shape
+    n = jendela.n
     baris = np.arange(n)[:, None]
-    # tetangga asli di kiri dan kanan tiap titik grid, beserta bobot interpolasinya
-    letak = np.where(jendela.ada, baris, 0)
-    kiri = np.maximum.accumulate(letak, axis=0)
-    kanan = np.minimum.accumulate(np.where(jendela.ada, baris, n - 1)[::-1], axis=0)[::-1]
-    lebar = np.maximum(kanan - kiri, 1)
-    bobot_kanan = np.where(jendela.ada, 0.0, (baris - kiri) / lebar)
+    kiri, kanan, bobot_kanan = _interpolasi(jendela.ada)
     bobot_kiri = 1.0 - bobot_kanan
     jumlah = jendela.ada.sum(axis=0)
     hasil = []
