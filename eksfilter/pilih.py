@@ -7,6 +7,7 @@ import numpy as np
 from .data import Jendela
 from .filters import Keluarga, moving_average
 from .noise import noise_tenang_kolom
+from .risk import interpolasi, jejak_bacaan_asli
 
 
 def jendela_allan(y: np.ndarray, calon: tuple[int, ...]) -> np.ndarray:
@@ -79,3 +80,36 @@ def uji_pemilihan(keluarga: Keluarga, jendela: Jendela, tepi: str, sigma_c: list
                 hasil[s].setdefault(aturan, []).append(rugi[i, kolom])
             hasil[s].setdefault("semua", []).append(rugi)
     return {s: {k: np.array(v) for k, v in h.items()} for s, h in hasil.items()}
+
+
+def uji_gcv_bercelah(keluarga: Keluarga, jendela: Jendela, tepi: str, sigma_c: list[float], ulangan: int, seed: int) -> dict:
+    """Seperti uji_pemilihan, tetapi noise hanya ada pada bacaan asli dan celahnya diisi dari bacaan yang bernoise.
+
+    "GCV" menghitung sisa dan jejak pada bacaan asli saja. "GCV, celah dianggap data" menghitungnya pada semua titik,
+    seperti yang terjadi jika rekaman hasil interpolasi diperlakukan sebagai rekaman lengkap.
+    """
+    r, n = jendela.acuan, jendela.n
+    celah = kiri, kanan, b_kanan = interpolasi(jendela.ada)
+    bobot = {"asli": jendela.ada / jendela.ada.sum(axis=0), "semua": np.full(r.shape, 1 / n)}
+    f_r = [keluarga.terapkan(r, p, tepi) for p in keluarga.parameter]
+    h = [keluarga.terapkan(np.eye(n), p, tepi) for p in keluarga.parameter]
+    jejak = {"asli": np.array([jejak_bacaan_asli(x, jendela.ada, celah) for x in h]), "semua": np.array([np.trace(x) / n for x in h])[:, None]}
+    acak, kolom = np.random.default_rng(seed), np.arange(r.shape[1])
+    hasil = {s: {} for s in sigma_c}
+    for _ in range(ulangan):
+        noise = acak.normal(size=r.shape)
+        noise = np.take_along_axis(noise, kiri, axis=0) * (1 - b_kanan) + np.take_along_axis(noise, kanan, axis=0) * b_kanan
+        suku = {k: [] for k in ("rugi", "asli", "semua")}  # tiap suku: koefisien 1, sigma, sigma^2
+        for p, fr in zip(keluarga.parameter, f_r):
+            fn = keluarga.terapkan(noise, p, tepi)
+            for k, u, v, b in (("rugi", fr - r, fn, "asli"), ("asli", r - fr, noise - fn, "asli"), ("semua", r - fr, noise - fn, "semua")):
+                suku[k].append([(u ** 2 * bobot[b]).sum(axis=0), 2 * (u * v * bobot[b]).sum(axis=0), (v ** 2 * bobot[b]).sum(axis=0)])
+        suku = {k: np.array(v) for k, v in suku.items()}
+        for s in sigma_c:
+            rugi, sisa, sisa_semua = (np.tensordot(suku[k], [1, s, s ** 2], axes=(1, 0)) for k in ("rugi", "asli", "semua"))
+            pilihan = {"Terbaik (oracle)": rugi.argmin(axis=0), "GCV": (sisa / (1 - jejak["asli"]) ** 2).argmin(axis=0),
+                       "GCV, celah dianggap data": (sisa_semua / (1 - jejak["semua"]) ** 2).argmin(axis=0)}
+            for aturan, i in pilihan.items():
+                hasil[s].setdefault(aturan, []).append(rugi[i, kolom])
+            hasil[s].setdefault("semua", []).append(rugi)
+    return {s: {k: np.array(v) for k, v in x.items()} for s, x in hasil.items()}

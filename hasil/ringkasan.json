@@ -319,7 +319,33 @@
         "min": 2.0875934279814823,
         "maks": 8.849444320503398
       },
-      "jumlah_jendela": 442
+      "jumlah_jendela": 442,
+      "bercelah": {
+        "Butterworth | Dari sensor lain (sigma diketahui)": {
+          "min": 18.414772930447363,
+          "maks": 26.807299287315356
+        },
+        "Butterworth | GCV": {
+          "min": 1.8958487033721272,
+          "maks": 8.598921720083974
+        },
+        "Butterworth | GCV, celah dianggap data": {
+          "min": 20.71066728111758,
+          "maks": 271.00903976185907
+        },
+        "MA | Dari sensor lain (sigma diketahui)": {
+          "min": 18.427326493843466,
+          "maks": 27.27962219907195
+        },
+        "MA | GCV": {
+          "min": 2.6623247972296538,
+          "maks": 12.139034359255573
+        },
+        "MA | GCV, celah dianggap data": {
+          "min": 18.710526918499237,
+          "maks": 264.3849978975873
+        }
+      }
     },
     "e6": {
       "selisih_min_persen": -24.40605335762681,
@@ -743,7 +769,33 @@
         "min": 3.0816215266998404,
         "maks": 16.44416519686638
       },
-      "jumlah_jendela": 230
+      "jumlah_jendela": 230,
+      "bercelah": {
+        "Butterworth | Dari sensor lain (sigma diketahui)": {
+          "min": 24.913309470654752,
+          "maks": 31.166872416703573
+        },
+        "Butterworth | GCV": {
+          "min": 2.321148572148801,
+          "maks": 11.841354665508241
+        },
+        "Butterworth | GCV, celah dianggap data": {
+          "min": 2.6990358700115014,
+          "maks": 17.47374940342641
+        },
+        "MA | Dari sensor lain (sigma diketahui)": {
+          "min": 24.66684788718092,
+          "maks": 30.83605247710981
+        },
+        "MA | GCV": {
+          "min": 3.226460980977519,
+          "maks": 18.117227797822324
+        },
+        "MA | GCV, celah dianggap data": {
+          "min": 3.2816082001521973,
+          "maks": 22.432846258579154
+        }
+      }
     },
     "e6": {
       "selisih_min_persen": -29.79044933432074,

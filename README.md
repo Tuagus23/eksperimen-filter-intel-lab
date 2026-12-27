@@ -63,7 +63,7 @@ Untuk menjalankan tes:
 | `gambar/` | delapan gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
 | `literatur/` | matriks 48 paper dari proyek lama dan `referensi.bib` |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
-| `tests/` | 29 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
+| `tests/` | 31 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
 
 ## Eksperimen dan berkas hasilnya
 
@@ -74,7 +74,7 @@ Untuk menjalankan tes:
 | E3 | Parameter mana yang terbaik, dan filter mana yang unggul? | `e3_terbaik`, `e3_perbandingan`, `e3_bandwidth_sama` |
 | E3b | Berapa kerugian jika noise salah ditetapkan? | `e3b_salah_sigma` |
 | E4 | Seberapa besar pengaruh ujung sinyal? | `e4_matriks_tepi`, `e4_per_sigma`, `e4_profil_ujung`, `e4_panjang_sinyal` |
-| E5 | Bisakah parameter dipilih tanpa ground truth? | `e5_pemilihan` |
+| E5 | Bisakah parameter dipilih tanpa ground truth? | `e5_pemilihan`, `e5_bercelah` |
 | E6 | Apakah kesimpulan tahan terhadap asumsi? | `e6_ketahanan` |
 | E7 | Mengapa selisih antarfilter sebesar itu? (di luar protokol) | `e7_teori`, `e7_spektrum` |
 | E8 | Apakah hasil di malam dan siang hari berbeda? (di luar protokol) | `e8_per_jam`, `e8_malam_siang` |

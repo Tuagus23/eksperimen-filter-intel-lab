@@ -11,7 +11,7 @@ import pandas as pd
 from . import noise, risk, stats, teori
 from .data import HARI_AWAL, Jendela
 from .filters import TEPI, Keluarga, butterworth, keluarga_filter, moving_average, nu3_ma, whittaker
-from .pilih import uji_pemilihan
+from .pilih import uji_gcv_bercelah, uji_pemilihan
 
 MIN_SAMPEL_NOISE = 1000   # sensor dengan data lebih sedikit tidak ditaksir noise-nya
 NU3_SUHU_SEMU = 0.05      # suhu semu untuk kalibrasi penaksir: perubahan lebih cepat dari ~20 sampel dihaluskan
@@ -282,25 +282,29 @@ def _subset(j: Jendela, per_sensor: int, seed: int) -> Jendela:
 
 def e5_pemilihan(k: Kasus) -> dict:
     j = _subset(k.jendela, k.cfg["jendela_per_sensor_pemilihan"], k.cfg["seed"])
-    baris = []
-    for nama in ("MA", "Butterworth", "Whittaker"):
-        kel = k.keluarga[nama]
-        uji = uji_pemilihan(kel, j, k.tepi, k.sigma, k.cfg["ulangan_pemilihan"], k.cfg["seed"])
-        for s, h in uji.items():
+
+    def uji(nama: str, cara) -> list[dict]:
+        kel, baris = k.keluarga[nama], []
+        for s, h in cara(kel, j, k.tepi, k.sigma, k.cfg["ulangan_pemilihan"], k.cfg["seed"]).items():
             rmse = {a: stats.rmse_sensor(v.mean(axis=0), j.sensor)[0] for a, v in h.items() if a != "semua"}
             per_parameter, _ = stats.rmse_sensor(h["semua"].mean(axis=0), j.sensor)
             rmse["Dari sensor lain (sigma diketahui)"] = stats.ambil(per_parameter, stats.parameter_dari_sensor_lain(per_parameter))
-            if nama == "MA":
+            if nama == "MA" and cara is uji_pemilihan:
                 rmse["MA-41 (proyek lama)"] = per_parameter[kel.parameter.index(41)]
             terbaik = rmse.pop("Terbaik (oracle)")
             for aturan, r in rmse.items():
                 rugi = 100 * (r / terbaik - 1)
                 ci = stats.bootstrap_sensor(rugi, k.cfg["bootstrap"], k.cfg["seed"])
                 baris.append({"filter": nama, "sigma": s, "aturan": aturan, "rmse": r.mean(), "rugi_median_persen": np.median(rugi), "ci_bawah": ci[0], "ci_atas": ci[1], "rugi_p90_persen": np.quantile(rugi, 0.9)})
-    tabel = pd.DataFrame(baris)
-    ringkas = tabel[tabel["aturan"].isin(["SURE", "GCV", "Allan", "Sadeghi", "Dari sensor lain (sigma diketahui)"])].groupby(["filter", "aturan"])["rugi_median_persen"].agg(["min", "max"])
-    return {"angka": {f"{f} | {a}": {"min": float(r["min"]), "maks": float(r["max"])} for (f, a), r in ringkas.iterrows()} | {"jumlah_jendela": j.acuan.shape[1]},
-            "tabel": {"e5_pemilihan": tabel}}
+        return baris
+
+    def ringkas(tabel: pd.DataFrame) -> dict:
+        r = tabel[tabel["aturan"] != "MA-41 (proyek lama)"].groupby(["filter", "aturan"])["rugi_median_persen"].agg(["min", "max"])
+        return {f"{f} | {a}": {"min": float(x["min"]), "maks": float(x["max"])} for (f, a), x in r.iterrows()}
+
+    tabel = pd.DataFrame([x for nama in ("MA", "Butterworth", "Whittaker") for x in uji(nama, uji_pemilihan)])
+    bercelah = pd.DataFrame([x for nama in ("MA", "Butterworth") for x in uji(nama, uji_gcv_bercelah)])  # dari crosscheck, di luar protokol
+    return {"angka": ringkas(tabel) | {"jumlah_jendela": j.acuan.shape[1], "bercelah": ringkas(bercelah)}, "tabel": {"e5_pemilihan": tabel, "e5_bercelah": bercelah}}
 
 
 # ---------------------------------------------------------------- E6. Ketahanan terhadap asumsi

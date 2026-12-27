@@ -280,6 +280,26 @@ class TesStatistik(unittest.TestCase):
         self.assertEqual(stats.parameter_dari_sensor_lain(rmse).tolist(), [1, 1, 1])
         self.assertEqual(stats.parameter_dari_sensor_lain(rmse[::-1]).tolist(), [0, 0, 0])
 
+    def test_gcv_bercelah_harus_dihitung_pada_bacaan_asli(self):
+        j, _ = jendela_buatan(n=360, k=4, hilang=0.35)
+        kel = filters.keluarga_filter(360)["Butterworth"]
+        h = pilih.uji_gcv_bercelah(kel, j, "even", [0.3], 30, 5)[0.3]
+        rugi = {a: np.sqrt(v.mean() / h["Terbaik (oracle)"].mean()) - 1 for a, v in h.items() if a != "semua"}
+        self.assertLess(rugi["GCV"], 0.15)
+        self.assertGreater(rugi["GCV, celah dianggap data"], 0.5)
+        lengkap = data.Jendela(j.nama, j.periode_s, j.acuan, np.ones_like(j.ada), j.sensor, j.mulai_s)
+        a, b = (f(kel, lengkap, "even", [0.3], 3, 5)[0.3] for f in (pilih.uji_gcv_bercelah, pilih.uji_pemilihan))
+        for x, y in (("GCV", "GCV"), ("GCV, celah dianggap data", "GCV"), ("semua", "semua")):
+            np.testing.assert_allclose(a[x], b[y], rtol=1e-9)
+
+    def test_jejak_bacaan_asli_sama_dengan_perkalian_matriks(self):
+        j, _ = jendela_buatan(n=90, hilang=0.4)
+        h = filters.butterworth(np.eye(90), 0.05, "even")
+        for m in range(j.ada.shape[1]):
+            ada = np.flatnonzero(j.ada[:, m])
+            w = np.column_stack([np.interp(np.arange(90), ada, e) for e in np.eye(len(ada))])
+            self.assertAlmostEqual(risk.jejak_bacaan_asli(h, j.ada, risk.interpolasi(j.ada))[m], np.trace((h @ w)[ada]) / len(ada), places=12)
+
     def test_pemilihan_sure_mendekati_oracle(self):
         j, _ = jendela_buatan(n=400, hilang=0.0)
         k = filters.keluarga_filter(400)["MA"]

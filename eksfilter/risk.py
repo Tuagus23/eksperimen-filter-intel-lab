@@ -57,13 +57,20 @@ def risiko(keluarga: Keluarga, jendela: Jendela, tepi: str, bagian: dict[str, np
     return {k: Risiko(np.array(bias2[k]), np.array(gain[k])) for k in bagian}
 
 
-def _interpolasi(ada: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def interpolasi(ada: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Letak bacaan asli di kiri dan kanan tiap titik, dan bobot bacaan kanan pada interpolasi linear (0 di titik asli)."""
     n = ada.shape[0]
     baris = np.arange(n)[:, None]
     kiri = np.maximum.accumulate(np.where(ada, baris, 0), axis=0)
     kanan = np.minimum.accumulate(np.where(ada, baris, n - 1)[::-1], axis=0)[::-1]
     return kiri, kanan, np.where(ada, 0.0, (baris - kiri) / np.maximum(kanan - kiri, 1))
+
+
+def jejak_bacaan_asli(h: np.ndarray, ada: np.ndarray, celah: tuple[np.ndarray, np.ndarray, np.ndarray]) -> np.ndarray:
+    """tr(H W) dibagi jumlah bacaan asli, per jendela. W = interpolasi yang mengisi celah; `celah` = interpolasi(ada)."""
+    kiri, kanan, b_kanan = celah
+    baris = np.arange(len(h))[:, None]
+    return (h[kiri, baris] * (1 - b_kanan) + h[kanan, baris] * b_kanan).sum(axis=0) / ada.sum(axis=0)
 
 
 def gain_bacaan_asli(keluarga: Keluarga, jendela: Jendela, tepi: str) -> np.ndarray:
@@ -73,7 +80,7 @@ def gain_bacaan_asli(keluarga: Keluarga, jendela: Jendela, tepi: str) -> np.ndar
     paling jauh di dua celah yang bersebelahan, jadi rata-rata diagonal H C H' cukup dijumlahkan per diagonal C.
     """
     n = jendela.n
-    kiri, kanan, b_kanan = _interpolasi(jendela.ada)
+    kiri, kanan, b_kanan = interpolasi(jendela.ada)
     b_kiri = 1 - b_kanan
     diagonal = []
     for d in range(max(2 * int((kanan - kiri).max()) - 1, 1)):
@@ -127,14 +134,10 @@ def sure_noise_asli(keluarga: Keluarga, jendela: Jendela, tepi: str, sigma: np.n
     `sigma` = simpangan baku noise tiap jendela. Hasil: [parameter, jendela].
     """
     n = jendela.n
-    baris = np.arange(n)[:, None]
-    kiri, kanan, bobot_kanan = _interpolasi(jendela.ada)
-    bobot_kiri = 1.0 - bobot_kanan
-    jumlah = jendela.ada.sum(axis=0)
+    celah, jumlah = interpolasi(jendela.ada), jendela.ada.sum(axis=0)
     hasil = []
     for p in keluarga.parameter:
         sisa2 = np.where(jendela.ada, (keluarga.terapkan(jendela.acuan, p, tepi) - jendela.acuan) ** 2, 0.0).sum(axis=0) / jumlah
-        h = keluarga.terapkan(np.eye(n), p, tepi)
-        jejak = (h[kiri, baris] * bobot_kiri + h[kanan, baris] * bobot_kanan).sum(axis=0) / jumlah
+        jejak = jejak_bacaan_asli(keluarga.terapkan(np.eye(n), p, tepi), jendela.ada, celah)
         hasil.append(sisa2 + sigma ** 2 * (2 * jejak - 1))
     return np.array(hasil)

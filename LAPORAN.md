@@ -100,6 +100,7 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 *Gambar 5. Kerugian RMSE terhadap pilihan terbaik yang hanya bisa diketahui setelah melihat acuan, Intel Lab.*
 
 - **GCV dan SURE paling dekat dengan pilihan terbaik.** Untuk Butterworth, GCV rugi 1,7–8,1% di Intel Lab dan 2,3–12,1% di CU-BEMS. GCV tidak membutuhkan taksiran noise.
+- **Pada rekaman bercelah, GCV harus dihitung pada bacaan asli saja.** Dengan cara itu ruginya 1,9–8,6% di Intel Lab dan 2,3–11,8% di CU-BEMS (Butterworth). Jika titik hasil interpolasi dianggap data, ruginya di Intel Lab menjadi 21–271%.
 - **Satu parameter untuk semua sensor rugi 18–34%**, walaupun noise-nya diketahui.
 - **Allan variance** (Haeri dkk.) rugi 23–107%. Aturannya dirancang untuk MA kausal, sedangkan di sini MA terpusat.
 - **Rumus Sadeghi & Behnia** baik pada noise kecil (2–4%), tetapi rugi sampai 96% pada noise besar karena suhu nyata tidak semulus asumsinya.
