@@ -322,6 +322,87 @@
       "galat_mutlak_rata2_poin_persen": 0.5532823043242985,
       "jumlah_perbandingan": 24,
       "tanda_sama": 23
+    },
+    "e8": {
+      "noise_malam": {
+        "median": 0.006721013232869426,
+        "q1": 0.006369552270681802,
+        "q3": 0.007090566911297389,
+        "min": 0.005937567624988876,
+        "maks": 0.009950646305941814,
+        "jumlah": 42
+      },
+      "jam_kerja": {
+        "hari_kerja": 0.018692743539050368,
+        "akhir_pekan": 0.008403281153467489
+      },
+      "per_jam": {
+        "min": 0.00654762655816282,
+        "maks": 0.015462553978574428
+      },
+      "korelasi_tambahan_jam_kerja": {
+        "jeda_1": {
+          "median": -0.45831009729064276,
+          "q1": -0.5282046234916364,
+          "q3": -0.40747307883325434,
+          "min": -0.8798901697240868,
+          "maks": -0.14516906726272924,
+          "jumlah": 42
+        },
+        "jeda_2": {
+          "median": 0.0380315853666696,
+          "q1": -0.04169489001584014,
+          "q3": 0.1900208987932958,
+          "min": -0.24720516734157477,
+          "maks": 0.8337165233529665,
+          "jumlah": 42
+        }
+      },
+      "malam": {
+        "jumlah_sensor": 42,
+        "jumlah_rekaman": 407,
+        "jendela_terbaik": {
+          "median": 3.0,
+          "q1": 3.0,
+          "q3": 5.0,
+          "min": 1.0,
+          "maks": 7.0,
+          "jumlah": 42
+        },
+        "sensor_tanpa_ma_terbaik": 1,
+        "rmse_tanpa_ma": 0.006721013232869425,
+        "rmse_terbaik": 0.004402486836360698
+      },
+      "siang": {
+        "jumlah_sensor": 40,
+        "jumlah_rekaman": 415,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 40
+        },
+        "sensor_tanpa_ma_terbaik": 38,
+        "rmse_tanpa_ma": 0.006721013232869426,
+        "rmse_terbaik": 0.006575736070166064
+      },
+      "semua": {
+        "jumlah_sensor": 42,
+        "jumlah_rekaman": 1675,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 42
+        },
+        "sensor_tanpa_ma_terbaik": 37,
+        "rmse_tanpa_ma": 0.006721013232869425,
+        "rmse_terbaik": 0.006548304862837053
+      }
     }
   },
   "lingkungan": {
@@ -645,6 +726,87 @@
       "galat_mutlak_rata2_poin_persen": 1.9427206645867905,
       "jumlah_perbandingan": 24,
       "tanda_sama": 19
+    },
+    "e8": {
+      "noise_malam": {
+        "median": 0.0026724681311453926,
+        "q1": 0.0024998650309549075,
+        "q3": 0.00267246813114563,
+        "min": 0.002314425292376644,
+        "maks": 0.0031337466599876047,
+        "jumlah": 23
+      },
+      "jam_kerja": {
+        "hari_kerja": 0.003895758278303854,
+        "akhir_pekan": 0.0030177994119093866
+      },
+      "per_jam": {
+        "min": 0.002415805522155747,
+        "maks": 0.004278036366075778
+      },
+      "korelasi_tambahan_jam_kerja": {
+        "jeda_1": {
+          "median": -0.043660228660852424,
+          "q1": -0.29175221568356136,
+          "q3": 0.18033433362009454,
+          "min": -0.48939298448069857,
+          "maks": 0.7177828221770439,
+          "jumlah": 22
+        },
+        "jeda_2": {
+          "median": 0.3885673016131519,
+          "q1": 0.3191346986664944,
+          "q3": 0.4797639044305394,
+          "min": 0.18731155551820633,
+          "maks": 0.6743520117530037,
+          "jumlah": 22
+        }
+      },
+      "malam": {
+        "jumlah_sensor": 23,
+        "jumlah_rekaman": 1367,
+        "jendela_terbaik": {
+          "median": 3.0,
+          "q1": 3.0,
+          "q3": 3.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_ma_terbaik": 3,
+        "rmse_tanpa_ma": 0.0026724681311453904,
+        "rmse_terbaik": 0.001893615088859917
+      },
+      "siang": {
+        "jumlah_sensor": 23,
+        "jumlah_rekaman": 1328,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 1.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_ma_terbaik": 23,
+        "rmse_tanpa_ma": 0.0026724681311453904,
+        "rmse_terbaik": 0.0026724681311453904
+      },
+      "semua": {
+        "jumlah_sensor": 23,
+        "jumlah_rekaman": 5433,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 1.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_ma_terbaik": 23,
+        "rmse_tanpa_ma": 0.0026724681311453887,
+        "rmse_terbaik": 0.0026724681311453887
+      }
     }
   }
 }

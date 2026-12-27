@@ -37,7 +37,7 @@ INGGRIS = {
     "Terukur di sini": "Measured here", "Taksiran dari data": "Estimated from the data", "Asumsi paper terdahulu": "Assumed in earlier work",
     "langkah ADC": "ADC step", "Simpangan baku derau (°C)": "Noise standard deviation (°C)", "Besar derau: terukur dan yang dipakai": "Noise level: measured vs. used in earlier work",
     "derau putih": "white noise", "Waktu rata-rata (menit)": "Averaging time (min)", "Simpangan Allan (°C)": "Allan deviation (°C)", "Simpangan Allan hanya naik": "Allan deviation only rises",
-    "pada derau terukur\n(lingkaran kosong),\ntanpa MA paling baik": "at the measured noise\n(open circles), no\naveraging is best", "Jendela MA terbaik (menit)": "Best moving-average window (min)",
+    "pada derau terukur\n(lingkaran kosong),\nmediannya tanpa MA": "at the measured noise\n(open circles), the\nmedian is no averaging", "Jendela MA terbaik (menit)": "Best moving-average window (min)",
     "Jendela terbaik mengikuti besar derau": "The best window follows the noise level", "Derau sebenarnya (°C)": "Actual noise (°C)", "Derau yang diasumsikan (°C)": "Assumed noise (°C)",
     "RMSE relatif terhadap pilihan terbaik": "RMSE relative to the best choice", "Kerugian jika derau salah ditetapkan": "Cost of assuming the wrong noise level",
     "Periode perubahan suhu (menit)": "Period of temperature change (min)", "Rapat spektrum daya (°C²/Hz)": "Power spectral density (°C²/Hz)", "Spektrum suhu": "Temperature spectrum",
@@ -235,7 +235,7 @@ def gambar_parameter(akar: Path, hasil: dict[str, Path], ringkas: dict) -> None:
         asli = ringkas[d]["e1"]["tenang"]["median"]
         jendela = ringkas[d]["e2"]["tenang"]["jendela_ma_terbaik"]["median"]
         kiri.scatter([asli], [jendela * menit], s=42, facecolor="white", edgecolor=warna, linewidth=1.6, zorder=4)
-    kiri.annotate(_t("pada derau terukur\n(lingkaran kosong),\ntanpa MA paling baik"), xy=(0.0083, 0.55), xytext=(0.0026, 9), fontsize=7.5, color=TINTA2, arrowprops={"arrowstyle": "-", "color": ABU, "linewidth": 0.8, "shrinkB": 5})
+    kiri.annotate(_t("pada derau terukur\n(lingkaran kosong),\nmediannya tanpa MA"), xy=(0.0083, 0.55), xytext=(0.0026, 9), fontsize=7.5, color=TINTA2, arrowprops={"arrowstyle": "-", "color": ABU, "linewidth": 0.8, "shrinkB": 5})
     _sumbu_log(kiri, "x", [0.003, 0.01, 0.03, 0.1, 0.3, 1, 2])
     _sumbu_log(kiri, "y", [0.5, 1, 2, 5, 10, 20, 50])
     kiri.set_xlim(0.0022, 2.6)

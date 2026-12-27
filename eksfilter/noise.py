@@ -26,19 +26,44 @@ def _koreksi_median(m: int) -> float:
     return float(np.median((d ** 2).mean(axis=0)) / 6)
 
 
+def varians_blok(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Indeks sampel awal dan varians noise tiap blok 20 selisih orde 2. Blok yang datanya kurang dilewati."""
+    d2 = np.diff(x, 2) ** 2
+    k = len(d2) // BLOK
+    blok = d2[:k * BLOK].reshape(k, BLOK)
+    jumlah = np.isfinite(blok).sum(axis=1)
+    cukup = np.flatnonzero(jumlah >= MIN_PER_BLOK)
+    koreksi = np.array([_koreksi_median(int(m)) for m in jumlah[cukup]])
+    return cukup * BLOK, np.array([np.nanmean(b) for b in blok[cukup]]) / 6 / koreksi
+
+
+def momen_blok(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Rata-rata d[t]·d[t+k], k = 0, 1, 2, tiap blok 20 selisih orde 2 (d). Hasil: indeks awal blok dan larik [blok, k]."""
+    d = np.diff(x, 2)
+    n = max(len(d) - 2, 0) // BLOK * BLOK
+    kali = np.stack([d[:n] * d[k:n + k] for k in range(3)]).reshape(3, -1, BLOK)
+    cukup = np.flatnonzero((np.isfinite(kali).sum(axis=2) >= MIN_PER_BLOK).all(axis=0))
+    return cukup * BLOK, np.nanmean(kali[:, cukup], axis=2).T
+
+
+def korelasi_tambahan(tenang: np.ndarray, gelisah: np.ndarray) -> np.ndarray:
+    """Autokorelasi jeda 1 dan 2 dari bagian selisih orde 2 yang hanya ada di `gelisah`. Masukan: keluaran momen_blok.
+
+    Derau putih memberi -2/3 dan 1/6, jalan acak -1/2 dan 0. Tiap keadaan diwakili blok yang variansnya di persentil 30-70,
+    supaya blok yang suhunya melonjak tidak menentukan hasil.
+    """
+    wakil = []
+    for m in (tenang, gelisah):
+        bawah, atas = np.quantile(m[:, 0], [0.3, 0.7])
+        wakil.append(m[(m[:, 0] >= bawah) & (m[:, 0] <= atas)].mean(axis=0))
+    tambahan = wakil[1] - wakil[0]
+    return tambahan[1:] / tambahan[0]
+
+
 def noise_tenang(deret: list[np.ndarray]) -> float:
     """Median varians lokal (blok 20 selisih orde 2). Tahan terhadap potongan yang suhunya berubah cepat."""
-    lokal = []
-    for x in deret:
-        d2 = np.diff(x, 2) ** 2
-        k = len(d2) // BLOK
-        if k == 0:
-            continue
-        blok = d2[:k * BLOK].reshape(k, BLOK)
-        jumlah = np.isfinite(blok).sum(axis=1)
-        for m in np.unique(jumlah[jumlah >= MIN_PER_BLOK]):
-            lokal.append(np.nanmean(blok[jumlah == m], axis=1) / 6 / _koreksi_median(int(m)))
-    return math.sqrt(np.median(np.concatenate(lokal))) if lokal else math.nan
+    lokal = np.concatenate([varians_blok(x)[1] for x in deret])
+    return math.sqrt(np.median(lokal)) if len(lokal) else math.nan
 
 
 def noise_tenang_kolom(y: np.ndarray) -> np.ndarray:

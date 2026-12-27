@@ -1,11 +1,11 @@
 # Laporan eksperimen
 
-26 Desember 2026. Data: Intel Lab (50 mote, 1.714 jendela 6 jam, 22 hari) dan CU-BEMS (23 sensor, 5.433 jendela 6 jam, 76 hari). Aturan analisisnya ditetapkan lebih dulu di [PROTOKOL.md](PROTOKOL.md).
+26 Desember 2026, diperbarui 27 Desember 2026. Data: Intel Lab (50 mote, 1.714 jendela 6 jam, 22 hari) dan CU-BEMS (23 sensor, 5.433 jendela 6 jam, 76 hari). Aturan analisisnya ditetapkan lebih dulu di [PROTOKOL.md](PROTOKOL.md).
 
 ## Jawaban singkat
 
 1. **Noise sensornya sangat kecil.** Mediannya 0,008 °C di Intel Lab dan 0,003 °C di CU-BEMS, setara resolusi ADC. Paper terdahulu yang menambahkan noise ukur ke data ini umumnya memakai 0,2–8 °C. Di gambar, noise ditulis *derau*.
-2. **Pada data asli, menghaluskan lebih banyak merusak.** 34 dari 50 mote paling baik tanpa Moving Average (MA). Jendela yang dipilih untuk noise 0,5 °C memberi galat 8 kali noise sensornya.
+2. **Pada data asli, menghaluskan lebih banyak merusak.** Moving Average (MA) 3 sampel hanya menurunkan galat Intel Lab 0,002 °C di malam hari dan menaikkannya lebih dari dua kali lipat di siang hari. Jendela yang dipilih untuk noise 0,5 °C memberi galat 8 kali noise sensornya.
 3. **Cara mengisi ujung sinyal bisa membalik pemenang.** Dengan pengaturan proyek lama, MA tampak 1,1% lebih baik; dengan pengaturan bawaan SciPy, 3,3%. Setelah tepi disamakan, Butterworth 4,1% lebih baik di semua 50 mote.
 4. **Jenis filter paling kecil pengaruhnya.** Parameter yang dipilih per jendela memberi perbaikan jauh lebih besar daripada mengganti MA dengan Butterworth.
 
@@ -43,7 +43,8 @@ Kenaikan RMSE akibat tiap keputusan, pada noise 0,5 °C kecuali baris pertama:
 
 - **Penaksir utama** adalah median varians lokal, sehingga tahan terhadap potongan yang suhunya bergejolak. Angka ini sudah memuat galat pembulatan ADC sebesar 0,003 °C.
 - **Cara 45 menit mengukur perubahan suhu, bukan noise.** Pada simulasi tanpa noise sama sekali, cara ini tetap memberi 0,205 °C.
-- **Simpangan Allan terendah ada di satu sampel pada semua 52 mote.** Tidak ada rentang waktu di mana perata-rataan menguntungkan.
+- **Simpangan Allan terendah ada di satu sampel pada semua 52 mote.** Pada data gabungan, perubahan suhu sudah melampaui noise pada jarak satu sampel.
+- **Taksirannya berubah menurut jam.** Di Intel Lab mediannya 0,0065 °C pada pukul 23 dan 0,0155 °C pada pukul 14. Antara pukul 9 dan 18 nilainya 0,019 °C di hari kerja dan 0,008 °C di akhir pekan. Tambahan itu berpola perubahan suhu (korelasi −0,46; derau putih −0,67, jalan acak −0,50), jadi noise alat paling jelas di malam hari: 0,0067 °C.
 
 ## 2. Bagaimana noise mengubah parameter terbaik?
 
@@ -63,6 +64,7 @@ Tepi *even* untuk kedua filter. Selisih positif berarti Butterworth lebih baik; 
 | 2 | 42,5 | 0,299 | 0,284 | +4,5% (3,9–5,0) | 50/50 | +4,1% (3,9–4,3) | 23/23 |
 
 - **Pada noise asli**, MA 3 sampel sudah memperbesar galat 1,2 kali, MA 41 sampel 12 kali, dan rata-rata bergerak 1 jam 28 kali. Jika noise ternyata setinggi batas atas (0,014 °C), MA 3 sampel membantu, tetapi MA 41 sampel tetap 7 kali lebih buruk daripada data mentah.
+- **Malam dan siang berlawanan** (E8, ditambahkan setelah protokol). Dengan noise malam sebagai noise alat, MA 3 sampel menurunkan median galat Intel Lab dari 0,0067 menjadi 0,0045 °C di malam hari, tetapi menaikkannya menjadi 0,0150 °C di siang hari. Tanpa MA paling baik bagi 1 dari 42 mote di malam hari dan 38 dari 40 di siang hari; di CU-BEMS 3 dari 23 dan 23 dari 23.
 - **Bandwidth −3 dB disamakan:** selisihnya tetap 4,0–4,4% di Intel Lab.
 - **Filter lain:** Whittaker (Kalman smoother) setara Butterworth. Savitzky-Golay 1–2% lebih buruk daripada MA di Intel Lab dan tidak konsisten di CU-BEMS.
 - **Jendela terbaik tumbuh sebagai σ^0,71** di Intel Lab dan σ^0,55 di CU-BEMS, lebih cepat daripada σ^0,4 menurut teori untuk sinyal mulus.

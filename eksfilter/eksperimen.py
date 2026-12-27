@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import noise, risk, stats, teori
-from .data import Jendela
+from .data import HARI_AWAL, Jendela
 from .filters import TEPI, Keluarga, butterworth, keluarga_filter, moving_average, nu3_ma, whittaker
 from .pilih import uji_pemilihan
 
@@ -370,4 +370,55 @@ def e7_teori(k: Kasus) -> dict:
                                                                     "q1": np.quantile(daya, 0.25, axis=1)[1:-1], "q3": np.quantile(daya, 0.75, axis=1)[1:-1]})}}
 
 
-SEMUA = {"e1": e1_noise, "e2": e2_noise_asli, "e3": e3_sapuan, "e3b": e3b_salah_sigma, "e4": e4_tepi, "e5": e5_pemilihan, "e6": e6_ketahanan, "e7": e7_teori}
+# ---------------------------------------------------------------- E8. Malam dan siang (dari crosscheck, di luar protokol)
+
+def e8_waktu(k: Kasus) -> dict:
+    """Noise menurut jam, lalu pengaruh MA pada rekaman malam dan siang.
+
+    Noise alat ditaksir dari rekaman malam milik sensor itu sendiri, saat suhu ruangan paling tenang. Rekaman malam mulai pukul 18-24
+    dan rekaman siang mulai pukul 7-13, jadi masing-masing berisi enam jam malam atau siang.
+    """
+    j, hari0 = k.jendela, HARI_AWAL[k.jendela.nama].weekday()
+    def waktu_blok(t):
+        return {"jam": (t // 3600 % 24).astype(int), "akhir_pekan": (t // 86400 + hari0) % 7 >= 5}
+    blok, tambahan = [], []
+    for nama in k.noise_sensor["sensor"]:
+        momen = {"malam": [], "kerja": []}
+        for t0, x in k.sesi[nama]:
+            if len(x) > 3 * noise.BLOK:
+                awal, varians = noise.varians_blok(x)
+                blok.append(pd.DataFrame({"sensor": nama, **waktu_blok(t0 + awal * j.periode_s), "varians": varians}))
+                awal, m = noise.momen_blok(x)
+                w = waktu_blok(t0 + awal * j.periode_s)
+                momen["malam"].append(m[(w["jam"] >= 18) | (w["jam"] < 6)])
+                momen["kerja"].append(m[(w["jam"] >= 9) & (w["jam"] < 18) & ~w["akhir_pekan"]])
+        malam, siang = (np.concatenate(v) for v in momen.values())
+        if min(len(malam), len(siang)) >= 10 and np.median(siang[:, 0]) > 1.5 * np.median(malam[:, 0]):  # tanpa tambahan yang jelas, polanya tidak bermakna
+            tambahan.append(noise.korelasi_tambahan(malam, siang))
+    blok = pd.concat(blok)
+    lokal = blok.groupby(["jam", "sensor"])["varians"].agg(["median", "size"]).query("size >= 3")["median"] ** 0.5
+    per_jam = lokal.groupby("jam").agg(noise_median="median", q1=lambda v: v.quantile(0.25), q3=lambda v: v.quantile(0.75), jumlah_sensor="size").reset_index()
+    kerja = blok.query("9 <= jam < 18").groupby(["akhir_pekan", "sensor"])["varians"].median().groupby("akhir_pekan").median() ** 0.5
+
+    jam, ma = j.mulai_s / 3600 % 24, k.keluarga["MA"]
+    dengan_kosong = Keluarga("MA", (1,) + ma.parameter, (0.5,) + ma.nu3, moving_average)
+    waktu = {"malam": jam >= 18, "siang": (jam >= 7) & (jam < 13), "semua": np.ones(len(jam), bool)}
+    y = np.where(j.ada, j.acuan, np.nan)
+    noise_malam = {s: noise.noise_tenang(list(y[:, i].T)) for s in np.unique(j.sensor) if len(i := np.flatnonzero(waktu["malam"] & (j.sensor == s))) >= 2}
+    sigma = np.array([noise_malam.get(s, np.nan) for s in j.sensor])
+    angka = {"noise_malam": _kuartil(np.array(list(noise_malam.values()))), "jam_kerja": {"hari_kerja": float(kerja[False]), "akhir_pekan": float(kerja[True])},
+             "per_jam": {"min": float(per_jam["noise_median"].min()), "maks": float(per_jam["noise_median"].max())},
+             "korelasi_tambahan_jam_kerja": {f"jeda_{n + 1}": _kuartil(v) for n, v in enumerate(np.array(tambahan).T)}}
+    tabel = []
+    for bagian, pilih in waktu.items():
+        i = np.flatnonzero(pilih & np.isfinite(sigma))
+        rmse, sensor = stats.rmse_sensor(risk.sure_noise_asli(dengan_kosong, j.pilih(i), k.tepi, sigma[i]), j.sensor[i])
+        terbaik = np.array(dengan_kosong.parameter)[np.nanargmin(rmse, axis=0)]
+        angka[bagian] = {"jumlah_sensor": len(sensor), "jumlah_rekaman": len(i), "jendela_terbaik": _kuartil(terbaik), "sensor_tanpa_ma_terbaik": int((terbaik == 1).sum()),
+                         "rmse_tanpa_ma": float(np.median(rmse[0])), "rmse_terbaik": float(np.median(np.nanmin(rmse, axis=0)))}
+        for n, w in enumerate(dengan_kosong.parameter):
+            tabel.append({"waktu": bagian, "jendela_ma": w, "rmse_median": np.nanmedian(rmse[n]), "rasio_median_terhadap_noise": np.nanmedian(rmse[n] / rmse[0]), "sensor_memburuk": int((rmse[n] > rmse[0]).sum()), "jumlah_sensor": len(sensor)})
+    return {"angka": angka, "tabel": {"e8_per_jam": per_jam, "e8_malam_siang": pd.DataFrame(tabel)}}
+
+
+SEMUA = {"e1": e1_noise, "e2": e2_noise_asli, "e3": e3_sapuan, "e3b": e3b_salah_sigma, "e4": e4_tepi, "e5": e5_pemilihan, "e6": e6_ketahanan, "e7": e7_teori, "e8": e8_waktu}

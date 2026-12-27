@@ -1,12 +1,13 @@
 """Tes inti perhitungan terhadap cara independen. Jalankan: python -m unittest discover -s tests -t ."""
 
+import json
 import unittest
 
 import numpy as np
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, sosfiltfilt
 
-from eksfilter import data, filters, noise, pilih, risk, stats, teori
+from eksfilter import data, eksperimen, filters, noise, pilih, risk, stats, teori
 
 ACAK = np.random.default_rng(3)
 
@@ -84,6 +85,42 @@ class TesFilter(unittest.TestCase):
             c = maju[t][1] @ f.T @ np.linalg.inv(maju[t + 1][3])
             halus.append(maju[t][0] + c @ (halus[-1] - maju[t + 1][2]))
         np.testing.assert_allclose(hasil, np.array(halus)[::-1, 0], atol=1e-3)
+
+
+class TesMalamSiang(unittest.TestCase):
+    def test_varians_blok_dan_noise_tenang(self):
+        x = 20 + ACAK.normal(scale=0.01, size=20000)
+        x[ACAK.random(len(x)) < 0.2] = np.nan
+        awal, varians = noise.varians_blok(x)
+        self.assertTrue((awal % noise.BLOK == 0).all() and (np.diff(awal) > 0).all())
+        self.assertAlmostEqual(np.sqrt(np.median(varians)), noise.noise_tenang([x]))
+        self.assertLess(abs(noise.noise_tenang([x]) / 0.01 - 1), 0.05)
+
+    def test_korelasi_tambahan_membedakan_noise_putih_dari_perubahan_suhu(self):
+        n = 200_000
+        dasar = lambda: ACAK.normal(scale=0.007, size=n)  # noqa: E731
+        malam = noise.momen_blok(dasar())[1]
+        putih = noise.momen_blok(dasar() + ACAK.normal(scale=0.015, size=n))[1]
+        suhu = noise.momen_blok(dasar() + np.cumsum(ACAK.normal(scale=0.025, size=n)))[1]
+        np.testing.assert_allclose(noise.korelasi_tambahan(malam, putih), [-2 / 3, 1 / 6], atol=0.04)
+        np.testing.assert_allclose(noise.korelasi_tambahan(malam, suhu), [-1 / 2, 0], atol=0.04)
+
+    def test_ma_membantu_malam_yang_tenang_dan_merusak_siang_yang_gelisah(self):
+        n, hari, cfg = 720, 6, json.loads((data.Path(__file__).resolve().parents[1] / "config.json").read_text(encoding="utf-8"))
+        sesi, kolom, sensor, mulai = {}, [], [], []
+        for nama in ("a", "b", "c"):
+            t = np.arange(hari * 2880)
+            siang = (t % 2880 >= 840) & (t % 2880 < 2280)  # pukul 7-19
+            suhu = 20 + np.cumsum(ACAK.normal(size=len(t)) * np.where(siang, 0.03, 0.0005)) + ACAK.normal(scale=0.01, size=len(t))
+            sesi[nama] = [(0.0, suhu)]
+            for i in range(0, len(t) - n + 1, n):
+                kolom.append(suhu[i + 120:i + 120 + n] if i + 120 + n <= len(t) else suhu[i:i + n])
+                sensor.append(nama)
+                mulai.append(30.0 * (i + 120 if i + 120 + n <= len(t) else i))
+        x = np.array(kolom).T
+        e8 = eksperimen.e8_waktu(eksperimen.Kasus(data.Jendela("Intel Lab", 30.0, x, np.ones_like(x, bool), np.array(sensor), np.array(mulai)), sesi, cfg, 0.0))["angka"]
+        self.assertLess(abs(e8["noise_malam"]["median"] / 0.01 - 1), 0.1)
+        self.assertEqual((e8["malam"]["sensor_tanpa_ma_terbaik"], e8["siang"]["sensor_tanpa_ma_terbaik"]), (0, 3))
 
 
 class TesRisiko(unittest.TestCase):

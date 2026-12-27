@@ -28,6 +28,12 @@ Untuk mengulang dataset kedua juga (mengunduh 205 MB dari Figshare):
 .venv\Scripts\python jalankan.py --unduh-cubems
 ```
 
+Untuk mengulang satu eksperimen saja, misalnya E8:
+
+```powershell
+.venv\Scripts\python jalankan.py --eksperimen e8
+```
+
 Untuk menjalankan tes:
 
 ```powershell
@@ -57,7 +63,7 @@ Untuk menjalankan tes:
 | `gambar/` | delapan gambar paper dalam PNG 300 dpi dan PDF vektor. Labelnya bisa diubah ke bahasa Inggris lewat `bahasa_gambar` di `config.json` |
 | `literatur/` | matriks 48 paper dari proyek lama dan `referensi.bib` |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
-| `tests/` | 24 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
+| `tests/` | 27 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
 
 ## Eksperimen dan berkas hasilnya
 
@@ -71,6 +77,7 @@ Untuk menjalankan tes:
 | E5 | Bisakah parameter dipilih tanpa ground truth? | `e5_pemilihan` |
 | E6 | Apakah kesimpulan tahan terhadap asumsi? | `e6_ketahanan` |
 | E7 | Mengapa selisih antarfilter sebesar itu? (di luar protokol) | `e7_teori`, `e7_spektrum` |
+| E8 | Apakah hasil di malam dan siang hari berbeda? (di luar protokol) | `e8_per_jam`, `e8_malam_siang` |
 
 Pada tabel perbandingan, metode A adalah Moving Average dan metode B adalah pembandingnya. Selisih positif berarti metode B lebih baik.
 

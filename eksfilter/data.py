@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 HARI_AWAL_INTEL = date(2004, 2, 28)
+HARI_AWAL = {"Intel Lab": HARI_AWAL_INTEL, "CU-BEMS": date(2018, 7, 1)}  # detik ke-0 tiap dataset, waktu setempat
 SUHU_JENUH_C = 100.0       # di atas ini bacaan pasti rusak; nilai jenuh ADC-nya 122,153 °C
 TOLERANSI_JITTER_S = 25.0  # beda waktu terima terhadap epoch; lebih dari ini berarti mote mulai ulang
 
