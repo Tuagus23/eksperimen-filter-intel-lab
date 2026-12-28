@@ -1,0 +1,210 @@
+.halaman {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  padding-top: 48px;
+}
+
+.mulai {
+  display: grid;
+  gap: 36px;
+}
+
+.kendali {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px 24px;
+}
+
+.janji {
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
+.kendali .janji {
+  align-self: center;
+  padding-top: 22px;
+}
+
+.lintas {
+  padding-inline: 14px;
+}
+
+.rel {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--garis);
+}
+
+.isi {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--tinta);
+}
+
+.stasiun {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 3px solid var(--garis-tegas);
+  border-radius: 50%;
+  background: var(--kertas);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stasiun[data-lewat] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+
+.kereta {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 5px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--kuning);
+}
+
+.nama {
+  display: grid;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--teks-label);
+  line-height: 1.2;
+  color: var(--tinta-2);
+}
+
+.nama li {
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.nama li[data-kini] {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.gagal {
+  padding: 14px 18px;
+  border: 1.5px solid var(--ma);
+  border-radius: 6px;
+  background: var(--ma-muda);
+}
+
+.hasil {
+  min-width: 0;
+}
+
+.kosong {
+  padding: 28px 24px;
+  border-radius: 8px;
+  background: var(--abu);
+  color: var(--tinta-2);
+}
+
+.ringkas {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.ringkas p {
+  color: var(--tinta-2);
+}
+
+table.banding {
+  min-width: 0;
+}
+
+.banding tbody th {
+  font-weight: 500;
+  font-size: var(--teks-isi);
+}
+
+.banding .kelompok {
+  padding-top: 26px;
+  font-weight: 700;
+  white-space: normal;
+}
+
+.kelompok span {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 0 8px 1px;
+  border-radius: 3px;
+  background: var(--kuning);
+}
+
+.sini {
+  font-weight: 700;
+}
+
+.sama,
+.lain {
+  white-space: nowrap;
+}
+
+.sama svg {
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+.lain {
+  color: var(--ma);
+  font-weight: 700;
+}
+
+.pasangan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 40px;
+  border-top: 1.5px solid var(--tinta);
+}
+
+.pasangan > p {
+  max-width: 70ch;
+}
+
+.pilih {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.pilih > div {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.judulPasangan {
+  margin: 20px 0 14px;
+  font-weight: 650;
+}
+
+@media (max-width: 640px) {
+  .banding th,
+  .banding td {
+    padding-right: 8px;
+  }
+  .banding td {
+    font-size: 1.0625rem;
+  }
+  .nama {
+    font-family: var(--huruf-ramping);
+    font-size: 0.9375rem;
+  }
+  .kendali .janji {
+    padding-top: 0;
+  }
+}

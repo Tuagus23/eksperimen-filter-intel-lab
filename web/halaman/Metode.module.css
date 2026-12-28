@@ -1,0 +1,266 @@
+.lintas {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 56px;
+}
+
+.isi {
+  min-width: 0;
+}
+
+.isi > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 80px;
+}
+
+.isi > section:first-child {
+  padding-top: 56px;
+}
+
+.isi > section > p {
+  max-width: 70ch;
+}
+
+.isi h3 {
+  margin-top: 8px;
+}
+
+/* Dari bacaan mentah ke rekaman: jalur dengan perhentian. */
+.jalur {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+}
+
+.jalur ol {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.jalur ol::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 16px;
+  bottom: 40px;
+  width: 4px;
+  background: var(--tinta);
+}
+
+.jalur li {
+  position: relative;
+  padding-left: 38px;
+  line-height: 1.45;
+}
+
+.jalur li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--kertas);
+}
+
+.jalur li:last-child::before {
+  background: var(--kuning);
+}
+
+.jalur strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.aturan {
+  display: grid;
+  gap: 10px;
+  max-width: 74ch;
+  padding-left: 1.1em;
+}
+
+.daftar {
+  display: grid;
+}
+
+.daftar > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 28px;
+  padding: 12px 0;
+  border-top: 1px solid var(--garis);
+}
+
+.daftar dt {
+  font-weight: 700;
+}
+
+.daftar dd {
+  max-width: 64ch;
+}
+
+.rumus {
+  display: grid;
+  gap: 28px;
+  list-style: none;
+}
+
+.rumus li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.rumus p {
+  max-width: 70ch;
+}
+
+.persamaan {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 18px 22px;
+  border-radius: 8px;
+  background: var(--abu);
+  font-size: 1.0625rem;
+}
+
+.persamaan :global(.katex-display) {
+  margin: 0;
+  text-align: left;
+}
+
+.persamaan :global(.katex-display > .katex) {
+  text-align: left;
+}
+
+.hipotesis {
+  display: grid;
+  list-style: none;
+}
+
+.hipotesis li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--garis);
+}
+
+.hipotesis h3 {
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.hipotesis h3 span {
+  display: inline-block;
+  min-width: 46px;
+  margin-right: 14px;
+  padding: 0 8px 1px;
+  border-radius: 3px;
+  background: var(--kuning);
+  text-align: center;
+}
+
+.status {
+  padding: 2px 10px 3px;
+  border-radius: 3px;
+  background: var(--tinta);
+  color: var(--kertas);
+  font-size: var(--teks-label);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.status[data-status="sebagian"] {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+  color: var(--tinta);
+}
+
+.hipotesis dl {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 32px;
+  padding-left: 60px;
+  line-height: 1.45;
+}
+
+.hipotesis dt {
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
+.langkah {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-left: 1.4em;
+}
+
+.langkah li {
+  padding-left: 0.4em;
+}
+
+.langkah li::marker {
+  font-weight: 750;
+}
+
+.langkah p {
+  max-width: 68ch;
+  margin-bottom: 10px;
+}
+
+.unduhan th,
+.unduhan td {
+  text-align: left !important;
+  font-family: var(--huruf);
+  font-size: 1rem;
+}
+
+.unduhan tbody th {
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 0.875rem;
+  font-weight: 500 !important;
+}
+
+.unduhan td:last-child {
+  white-space: nowrap;
+}
+
+.unduhan td:last-child a + a {
+  margin-left: 14px;
+}
+
+@media (max-width: 1080px) {
+  .lintas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .jalur,
+  .hipotesis dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hipotesis dl {
+    padding-left: 0;
+  }
+  .hipotesis li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .daftar > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,89 @@
+.bagian {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-top: 88px;
+}
+
+.bagian h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  max-width: 26em;
+}
+
+.no {
+  flex: none;
+  padding: 0.12em 0.4em 0.16em;
+  border-radius: 4px;
+  background: var(--kuning);
+  font-size: 0.72em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  transform: translateY(-0.12em);
+}
+
+.pasangan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.pasangan > p {
+  max-width: 70ch;
+}
+
+.gambar {
+  min-width: 0;
+  padding-bottom: 20px;
+}
+
+.kaki {
+  display: grid;
+  gap: 18px;
+  padding: 22px 24px 20px;
+  border-radius: 8px;
+  background: var(--abu);
+}
+
+.catatan {
+  max-width: 74ch;
+}
+
+.langkah {
+  display: grid;
+  gap: 10px;
+  max-width: 74ch;
+  padding-left: 1.3em;
+}
+
+.langkah li::marker {
+  font-weight: 700;
+}
+
+.tabel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 16px;
+  font-size: var(--teks-label);
+}
+
+@media (max-width: 860px) {
+  .bagian {
+    gap: 24px;
+    padding-top: 64px;
+  }
+  .bagian h2 {
+    display: block;
+  }
+  .no {
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .kaki {
+    margin-inline: calc(-1 * var(--tepi));
+    padding-inline: var(--tepi);
+    border-radius: 0;
+  }
+}

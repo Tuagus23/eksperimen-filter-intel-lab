@@ -1,0 +1,118 @@
+.bingkai {
+  min-width: 0;
+}
+
+.gulung {
+  overflow-x: auto;
+}
+
+.tabel {
+  width: 100%;
+  min-width: 720px;
+  font-family: var(--huruf-ramping);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.tabel caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-family: var(--huruf);
+  font-size: var(--teks-h3);
+  font-weight: 750;
+}
+
+.tabel th,
+.tabel td {
+  padding: 0 22px 0 0;
+  height: 42px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--garis);
+}
+
+.tabel thead th {
+  height: auto;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--tinta);
+  font-size: var(--teks-label);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tinta-2);
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+.tabel th:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+.tabel .beda {
+  font-weight: 700;
+}
+
+.tabel .gambar,
+.tabel .sumbu {
+  position: relative;
+  width: 36%;
+  padding-right: 18px;
+}
+
+.sumbu span {
+  position: absolute;
+  bottom: 8px;
+  transform: translateX(-50%);
+}
+
+.sumbu span:first-child {
+  transform: none;
+}
+
+.sumbu span:last-child {
+  transform: translateX(-100%);
+}
+
+.gambar div {
+  position: relative;
+  height: 42px;
+}
+
+.gambar div > * {
+  position: absolute;
+}
+
+.gambar s {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--garis);
+}
+
+.gambar s:first-child {
+  background: var(--tinta);
+}
+
+.gambar i {
+  top: 19px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bw);
+}
+
+.gambar b {
+  top: 14px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--kertas);
+  border-radius: 50%;
+  background: var(--bw);
+}
+
+.bingkai figcaption {
+  margin-top: 8px;
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}

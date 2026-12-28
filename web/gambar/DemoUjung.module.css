@@ -1,0 +1,85 @@
+.isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 32px;
+  align-items: start;
+}
+
+.samping {
+  display: grid;
+  gap: 14px;
+  line-height: 1.45;
+}
+
+.judul {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--tinta);
+  font-weight: 650;
+}
+
+.garis {
+  flex: none;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.titiktitik {
+  width: 20px;
+  height: 0;
+  border-top: 2.5px dotted var(--tinta);
+}
+
+.titik {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--garis-tegas);
+}
+
+.bolong {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--tinta-2);
+}
+
+/* Batang penuh = seluruh derau masukan lolos ke hasil. */
+.batang {
+  display: block;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 4px;
+  background: var(--abu);
+  overflow: hidden;
+}
+
+.batang i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.samping dl > div + div {
+  margin-top: 14px;
+}
+
+.catatan {
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}
+
+@media (max-width: 960px) {
+  .isi {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .batang i {
+    transition: none;
+  }
+}

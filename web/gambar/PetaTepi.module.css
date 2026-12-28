@@ -1,0 +1,27 @@
+.peta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px 24px;
+  list-style: none;
+}
+
+.peta svg {
+  display: block;
+  width: 100%;
+  border-bottom: 1.5px solid var(--tinta);
+}
+
+.peta h3 {
+  margin-top: 12px;
+  font-size: var(--teks-isi);
+}
+
+.peta h3 i {
+  font-weight: 450;
+  color: var(--tinta-2);
+}
+
+.peta p {
+  font-size: var(--teks-label);
+  line-height: 1.45;
+}

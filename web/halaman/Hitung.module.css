@@ -1,0 +1,19 @@
+.cara {
+  display: grid;
+  gap: 24px;
+  padding-top: 72px;
+}
+
+.cara dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 24px 56px;
+}
+
+.cara dt {
+  font-weight: 700;
+}
+
+.cara dd {
+  max-width: 62ch;
+}

@@ -1,0 +1,177 @@
+.bingkai {
+  display: grid;
+  gap: 24px;
+}
+
+.kendali {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 32px;
+  align-items: center;
+}
+
+.bidang {
+  position: relative;
+  min-width: 0;
+  overflow-x: clip;
+  overflow-clip-margin: 20px;
+}
+
+.bidang svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+
+.sumbu {
+  font-family: var(--huruf-ramping);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--tinta-2);
+}
+
+.garis path,
+.terang path {
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.garis,
+.terang {
+  transition: opacity 0.2s ease;
+}
+
+.redup .garis {
+  opacity: 0.18;
+}
+
+.terang path {
+  stroke-width: 3.5;
+  opacity: 1;
+}
+
+.papan {
+  position: absolute;
+  top: 6px;
+  padding: 3px 10px 4px;
+  border-radius: 3px;
+  background: var(--kuning);
+  font-weight: 700;
+  font-size: var(--teks-label);
+  line-height: 1.25;
+}
+
+.keterangan {
+  position: absolute;
+  transform: translateX(-50%);
+  display: grid;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--tinta);
+  color: var(--kertas);
+  font-size: var(--teks-kecil);
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.keterangan strong {
+  font-size: var(--teks-isi);
+}
+
+.bacaan {
+  display: grid;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.besar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 4.5rem;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.kecil {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.median {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--tinta);
+}
+
+.median strong {
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.pihak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pihak i {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.kunci {
+  display: grid;
+  gap: 4px;
+  margin-top: 18px;
+  list-style: none;
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}
+
+.kunci li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.petunjuk {
+  margin-top: 6px;
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}
+
+@media (max-width: 960px) {
+  .isi {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .bacaan {
+    order: -1;
+  }
+  .besar {
+    font-size: 3.25rem;
+  }
+  .kunci,
+  .petunjuk {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .petunjuk {
+    display: none;
+  }
+}

@@ -1,0 +1,60 @@
+.kelompok {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--teks-kecil);
+  font-weight: 600;
+  color: var(--tinta-2);
+  line-height: 1.3;
+}
+
+.rel {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--abu);
+  box-shadow: inset 0 0 0 1px var(--garis);
+}
+
+.butir {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-size: var(--teks-label);
+  font-weight: 600;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+  transition: color 0.2s ease;
+}
+
+.butir[data-state="on"] {
+  background: var(--kuning);
+  color: var(--tinta);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .butir:hover {
+    color: var(--tinta);
+  }
+}
+
+@media (max-width: 560px) {
+  .butir {
+    padding: 0 10px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 370px) {
+  .rel {
+    flex-wrap: wrap;
+  }
+}

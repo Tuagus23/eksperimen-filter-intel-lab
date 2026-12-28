@@ -1,0 +1,37 @@
+.kotak {
+  display: flex;
+  align-items: stretch;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: var(--kertas);
+}
+
+.kotak pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 16px;
+  overflow-x: auto;
+  border-radius: 6px 0 0 6px;
+}
+
+.kotak code {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.salin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  border: 0;
+  border-radius: 0 6px 6px 0;
+  background: #2b2618;
+  color: var(--kuning);
+}
+
+.kotak :focus-visible {
+  outline-color: var(--kuning);
+  outline-offset: -3px;
+}

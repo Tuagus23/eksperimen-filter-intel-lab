@@ -1,0 +1,27 @@
+.isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 32px;
+  align-items: center;
+}
+
+.nilai {
+  margin-top: 14px;
+}
+
+.nilai i {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.nilai small {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .isi {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

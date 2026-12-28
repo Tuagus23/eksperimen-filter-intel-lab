@@ -1,0 +1,102 @@
+.isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 32px;
+  align-items: center;
+}
+
+.gulung {
+  overflow-x: auto;
+  padding: 3px;
+  margin: -3px;
+}
+
+.matriks {
+  width: 100%;
+  min-width: 600px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+  line-height: 1.2;
+}
+
+.matriks caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-weight: 650;
+}
+
+.matriks thead th {
+  padding: 2px 4px 6px;
+  font-size: var(--teks-label);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+.matriks thead tr:first-child th {
+  color: var(--tinta-2);
+}
+
+.matriks .pojok,
+.matriks tbody th {
+  width: 132px;
+  padding-left: 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--teks-label);
+}
+
+.matriks td {
+  padding: 0;
+}
+
+.sel {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 3px;
+  font-family: var(--huruf-ramping);
+  font-size: 1.1875rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.sel[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--tinta);
+  position: relative;
+  z-index: 1;
+}
+
+.bacaan {
+  display: grid;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.bacaan i {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.besar {
+  font-size: 2.75rem;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.petunjuk {
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}
+
+@media (max-width: 960px) {
+  .isi {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}

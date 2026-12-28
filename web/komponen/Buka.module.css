@@ -1,0 +1,34 @@
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.24em;
+}
+
+.tombol svg path {
+  transform-origin: center;
+}
+
+.tombol svg {
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tombol[data-state="open"] svg {
+  transform: rotate(45deg);
+}
+
+.isi {
+  padding-top: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tombol svg {
+    transition: none;
+  }
+}

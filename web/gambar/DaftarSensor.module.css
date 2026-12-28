@@ -1,0 +1,307 @@
+.halaman {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-top: 40px;
+}
+
+.kendali {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.isi {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+}
+
+.rinci {
+  position: sticky;
+  top: 24px;
+  order: 2;
+  display: grid;
+  gap: 20px;
+}
+
+.rinci dl {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+
+.rinci dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.rinci dt {
+  color: var(--tinta-2);
+}
+
+.rinci dd {
+  font-weight: 650;
+}
+
+.kecil {
+  margin-bottom: 6px;
+  font-size: var(--teks-label);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.batang {
+  display: grid;
+  gap: 3px;
+  list-style: none;
+  font-family: var(--huruf-ramping);
+  font-variant-numeric: tabular-nums;
+}
+
+.batang li {
+  display: grid;
+  grid-template-columns: 34px 1fr 48px;
+  gap: 8px;
+  align-items: center;
+  line-height: 1.5;
+}
+
+.batang li > span:last-child {
+  text-align: right;
+}
+
+.batang li[data-kini] {
+  font-weight: 750;
+}
+
+/* Nol di tengah: biru ke kanan, merah ke kiri. */
+.jalur {
+  position: relative;
+  height: 12px;
+  background: linear-gradient(var(--tinta), var(--tinta)) 50% 0 / 1.5px 100% no-repeat;
+}
+
+.jalur i {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 50%;
+  height: 8px;
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.daftar {
+  min-width: 0;
+}
+
+.alat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+
+.alat p {
+  margin-right: auto;
+  padding-bottom: 8px;
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
+.cari {
+  display: grid;
+  gap: 6px;
+  font-size: var(--teks-kecil);
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+.cari input {
+  width: 150px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 4px;
+  background: var(--kertas);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.cari input::placeholder {
+  color: var(--tinta-2);
+  opacity: 0.85;
+}
+
+.kosong {
+  padding: 28px 24px;
+  border-radius: 8px;
+  background: var(--abu);
+}
+
+.kosong button {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-weight: 650;
+  text-decoration: underline;
+}
+
+.gulung {
+  overflow-x: auto;
+}
+
+.gulung table {
+  width: 100%;
+  min-width: 800px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.gulung thead th,
+.gulung thead td {
+  padding: 0;
+  vertical-align: bottom;
+}
+
+.gulung thead tr:last-child th {
+  border-bottom: 2px solid var(--tinta);
+}
+
+.gulung .kelompok th {
+  padding: 0 0 6px 12px;
+  font-size: var(--teks-label);
+  font-weight: 700;
+  text-align: left;
+  background: linear-gradient(var(--garis-tegas), var(--garis-tegas)) 12px 100% / calc(100% - 24px) 1px no-repeat;
+}
+
+.gulung thead button {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 12px 8px 0;
+  border: 0;
+  background: none;
+  font-size: var(--teks-kecil);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: right;
+  color: var(--tinta-2);
+}
+
+.gulung thead th:first-child button {
+  justify-content: flex-start;
+  padding-left: 10px;
+}
+
+.gulung thead svg {
+  flex: none;
+  margin-bottom: 2px;
+  opacity: 0.25;
+}
+
+.gulung thead [aria-sort] button {
+  color: var(--tinta);
+}
+
+.gulung thead [aria-sort] svg {
+  opacity: 1;
+}
+
+.gulung tbody tr {
+  border-bottom: 1px solid var(--garis);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.gulung tbody tr[data-pilih] {
+  background: var(--kuning);
+}
+
+.gulung tbody th {
+  position: sticky;
+  left: 0;
+  padding: 0;
+  background: var(--kertas);
+  text-align: left;
+}
+
+.gulung tr[data-pilih] th {
+  background: var(--kuning);
+}
+
+.gulung tbody th button {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+}
+
+.gulung tbody td {
+  padding: 0 12px 0 0;
+  text-align: right;
+  font-family: var(--huruf-ramping);
+  font-size: 1.0625rem;
+}
+
+.arah {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+
+.arah i {
+  width: 11px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gulung tbody tr:hover:not([data-pilih]),
+  .gulung tbody tr:hover:not([data-pilih]) th {
+    background: var(--kuning-muda);
+  }
+  .gulung thead button:hover {
+    color: var(--tinta);
+  }
+  .gulung thead button:hover svg {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 1080px) {
+  .isi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rinci {
+    position: static;
+    order: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--abu);
+  }
+  .rinci h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jalur i {
+    transition: none;
+  }
+}

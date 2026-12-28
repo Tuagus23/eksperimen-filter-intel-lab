@@ -1,0 +1,102 @@
+/* Dipakai bersama oleh semua bagan. Sebelum lebarnya terukur, bagan dipotong di batasnya agar halaman ponsel tidak melebar. */
+.bagan {
+  position: relative;
+  min-width: 0;
+  overflow-x: clip;
+  overflow-clip-margin: 20px;
+}
+
+.bagan svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+  overflow: visible;
+}
+
+.bagan text {
+  font-family: var(--huruf-ramping);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--tinta-2);
+}
+
+.bagan text.tegas {
+  fill: var(--tinta);
+  font-weight: 650;
+}
+
+.kendali {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px 28px;
+  margin-bottom: 20px;
+}
+
+.keterangan {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: var(--tinta);
+  color: var(--kertas);
+  font-size: var(--teks-kecil);
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.keterangan strong {
+  font-size: var(--teks-isi);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}
+
+.legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bacaan {
+  display: grid;
+  gap: 2px;
+}
+
+.bacaan dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
+.bacaan dd {
+  font-size: 1.625rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.bacaan dd small {
+  font-size: var(--teks-label);
+  font-weight: 450;
+  letter-spacing: 0;
+  color: var(--tinta-2);
+}
+
+.bacaan dd + dt {
+  margin-top: 14px;
+}

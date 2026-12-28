@@ -55,6 +55,7 @@ Untuk menjalankan tes:
 | `crosscheck/` | enam berkas Excel untuk memeriksa sendiri kelima temuan (`cek_1` sampai `cek_5`) dan bukti tiap rujukan (`cek_6`) |
 | `data/` | dataset Intel Lab, segmen uji awal, dan angka noise dari literatur |
 | `tests/` | 31 tes, termasuk pembanding Monte Carlo dan Kalman smoother |
+| `web/` | Jadwal Bukti, web untuk memeriksa hasil dan menghitung ulang di peramban ([petunjuknya](web/README.md)) |
 
 ## Eksperimen dan berkas hasilnya
 
