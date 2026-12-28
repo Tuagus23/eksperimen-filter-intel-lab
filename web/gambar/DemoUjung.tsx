@@ -24,7 +24,7 @@ const KARANGAN = 26;
 const TEKS = {
   id: {
     tepi: "Lanjutan karangan di luar rekaman", even: "Cermin", odd: "Cermin terbalik", replicate: "Nilai ujung diulang", shrink: "Tidak ada", scipy: "Bawaan SciPy",
-    derau: "Derau tambahan (°C)", acak: "Acak ulang derau", luar: "di luar rekaman", ujung: "ujung rekaman", acuan: "suhu acuan", bacaan: "bacaan berderau", karang: "nilai karangan",
+    derau: "Derau tambahan (°C)", acak: "Acak ulang derau", luar: "di luar rekaman", luarPendek: "karangan", ujung: "ujung rekaman", acuan: "suhu acuan", bacaan: "bacaan berderau", karang: "nilai karangan",
     menit: "Menit dari ujung rekaman", rata: "Galat rata-rata di sampel terakhir", masukan: "derau masukan",
     arti: {
       even: "Kedua filter bercermin pada sampel terakhir. Derau di ujung ikut dirata-ratakan.",
@@ -36,7 +36,7 @@ const TEKS = {
   },
   en: {
     tepi: "Made-up continuation past the record", even: "Mirror", odd: "Inverted mirror", replicate: "Repeat the last value", shrink: "None", scipy: "SciPy defaults",
-    derau: "Added noise (°C)", acak: "Draw new noise", luar: "past the record", ujung: "end of record", acuan: "reference temperature", bacaan: "noisy reading", karang: "made-up value",
+    derau: "Added noise (°C)", acak: "Draw new noise", luar: "past the record", luarPendek: "made up", ujung: "end of record", acuan: "reference temperature", bacaan: "noisy reading", karang: "made-up value",
     menit: "Minutes from the end of the record", rata: "Average error at the last sample", masukan: "input noise",
     arti: {
       even: "Both filters mirror at the last sample. The noise at the end is averaged like anywhere else.",
@@ -122,6 +122,12 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
     });
   }, `${lebar}`);
 
+  // Gambar pertama ikut dikirim bersama halaman. Nilainya tetap, jadi React tidak pernah menimpa gerak di atas.
+  const [mula] = useState(() => ({
+    ma: { d: lintasan(sumbuX, tujuan.slice(0, TAMPIL)), y: tujuan[TAMPIL - 1].toFixed(1) },
+    bw: { d: lintasan(sumbuX, tujuan.slice(TAMPIL)), y: tujuan[2 * TAMPIL - 1].toFixed(1) },
+  }));
+
   const menit = (k: number) => n - 1 + (k * 60) / c.periode_s;
 
   return (
@@ -133,7 +139,7 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
       </div>
       <div className={gaya.isi}>
         <div ref={pasang} className={bagan.bagan}>
-          <svg width={lebar} height={tinggi} role="img" aria-label={`${t.rata}: MA ${angka(bahasa, galat.ma, 2)} °C, Butterworth ${angka(bahasa, galat.bw, 2)} °C. ${t.arti[pilihan]}`}>
+          <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" aria-label={`${t.rata}: MA ${angka(bahasa, galat.ma, 2)} °C, Butterworth ${angka(bahasa, galat.bw, 2)} °C. ${t.arti[pilihan]}`}>
             {garisBantu(a, b, 5).map((v) => (
               <g key={v}>
                 <line x1={kiri} x2={kanan} y1={s(v)} y2={s(v)} stroke="var(--garis)" />
@@ -141,7 +147,7 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
               </g>
             ))}
             <rect x={x(n - 1)} y={0} width={kanan - x(n - 1)} height={tinggi - 44} fill="var(--abu)" />
-            <text x={(x(n - 1) + kanan) / 2} y={18} textAnchor="middle">{t.luar}</text>
+            <text x={(x(n - 1) + kanan) / 2} y={18} textAnchor="middle">{kanan - x(n - 1) < 110 ? t.luarPendek : t.luar}</text>
             {[-40, -30, -20, -10, 0, 10].map((v) => x(menit(v)) <= kanan && <text key={v} x={x(menit(v))} y={tinggi - 24} textAnchor="middle">{angka(bahasa, v)}</text>)}
             <text x={(kiri + kanan) / 2} y={tinggi - 4} textAnchor="middle">{t.menit}</text>
             <clipPath id={potong}><rect x={kiri - 4} y={0} width={Math.max(0, kanan - kiri + 8)} height={tinggi - 44} /></clipPath>
@@ -155,8 +161,8 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
             <line x1={x(n - 1)} x2={x(n - 1)} y1={0} y2={tinggi - 44} stroke="var(--tinta)" strokeWidth={2} />
             {(["ma", "bw"] as const).map((f) => (
               <g key={f}>
-                <path ref={garis[f]} fill="none" stroke={`var(--${f})`} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
-                <circle ref={ujung[f]} cx={x(n - 1)} r={6} fill={`var(--${f})`} stroke="var(--kertas)" strokeWidth={2} />
+                <path ref={garis[f]} d={mula[f].d} fill="none" stroke={`var(--${f})`} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
+                <circle ref={ujung[f]} cx={x(n - 1)} cy={mula[f].y} r={6} fill={`var(--${f})`} stroke="var(--kertas)" strokeWidth={2} />
               </g>
             ))}
           </svg>
@@ -174,8 +180,10 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
             {([["ma", "Moving Average"], ["bw", "Butterworth"]] as const).map(([f, nama]) => (
               <div key={f}>
                 <dt><i className={gaya.garis} style={{ background: `var(--${f})` }} />{nama}</dt>
-                <dd className="angka-sama">{angka(bahasa, galat[f], 2)} °C</dd>
-                <span className={gaya.batang}><i style={{ background: `var(--${f})`, transform: `scaleX(${Math.min(1, galat[f] / sigma)})` }} /></span>
+                <dd className="angka-sama">
+                  {angka(bahasa, galat[f], 2)} °C
+                  <span className={gaya.batang}><i style={{ background: `var(--${f})`, transform: `scaleX(${Math.min(1, galat[f] / sigma)})` }} /></span>
+                </dd>
               </div>
             ))}
           </dl>

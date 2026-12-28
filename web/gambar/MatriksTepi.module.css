@@ -94,6 +94,25 @@
   color: var(--tinta-2);
 }
 
+@media (max-width: 640px) {
+  .matriks {
+    min-width: 0;
+  }
+  .matriks .pojok,
+  .matriks tbody th {
+    width: 78px;
+  }
+  .matriks thead th,
+  .matriks tbody th {
+    font-family: var(--huruf-ramping);
+    line-height: 1.1;
+  }
+  .sel {
+    height: 44px;
+    font-size: 1.0625rem;
+  }
+}
+
 @media (max-width: 960px) {
   .isi {
     grid-template-columns: minmax(0, 1fr);

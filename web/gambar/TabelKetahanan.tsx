@@ -28,7 +28,7 @@ export function TabelKetahanan({ bahasa, sigma, baris }: { bahasa: Bahasa; sigma
             <th scope="col" rowSpan={2}>{t.kondisi}</th>
             {(["intel", "cubems"] as const).map((d) => <th key={d} scope="colgroup" colSpan={sigma.length} className={gaya.kelompok}>{NAMA_DATASET[d]}</th>)}
           </tr>
-          <tr>{(["intel", "cubems"] as const).map((d) => sigma.map((s) => <th key={d + s} scope="col">{ringkas(bahasa, s)} °C</th>))}</tr>
+          <tr>{(["intel", "cubems"] as const).map((d) => sigma.map((s) => <th key={d + s} scope="col">{ringkas(bahasa, s)}<span className={gaya.satuan}> °C</span></th>))}</tr>
         </thead>
         <tbody>
           {baris.map((b) => (

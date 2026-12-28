@@ -6,6 +6,7 @@ import { Segmen } from "@/komponen/Segmen";
 import { angka, bertanda, NAMA_DATASET, ringkas, type Bahasa, type Dataset } from "@/lib/bahasa";
 import { useDeretGerak } from "@/lib/gerak";
 import { linear } from "@/lib/skala";
+import { useDataset } from "@/lib/dataset";
 import { useLebar } from "@/lib/ukuran";
 import bagan from "./Bagan.module.css";
 import gaya from "./DaftarSensor.module.css";
@@ -66,7 +67,7 @@ function JamSensor({ bahasa, s, tengah }: { bahasa: Bahasa; s: Baris; tengah: (n
     <div>
       <p className={gaya.kecil}>{t.jam}</p>
       <div ref={pasang} className={bagan.bagan}>
-        <svg width={lebar} height={tinggi} role="img" aria-label={`${t.jam}: ${s.derau_jam.map((v, i) => (v === null ? "" : `${t.pukul} ${i}: ${angka(bahasa, v, 4)}`)).filter(Boolean).join(", ")}`} style={{ overflow: "hidden" }}>
+        <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" aria-label={`${t.jam}: ${s.derau_jam.map((v, i) => (v === null ? "" : `${t.pukul} ${i}: ${angka(bahasa, v, 4)}`)).filter(Boolean).join(", ")}`} style={{ overflow: "hidden" }}>
           {Array.from({ length: Math.floor(maks / bantu) + 1 }, (_, i) => i * bantu).map((v) => (
             <g key={v}><line x1={40} x2={lebar} y1={y(v)} y2={y(v)} stroke="var(--garis)" /><text x={34} y={y(v)} dy="0.35em" textAnchor="end">{ringkas(bahasa, Number(v.toFixed(4)))}</text></g>
           ))}
@@ -85,7 +86,7 @@ function JamSensor({ bahasa, s, tengah }: { bahasa: Bahasa; s: Baris; tengah: (n
 
 export function DaftarSensor({ bahasa }: { bahasa: Bahasa }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const [setelan, aturSetelan] = useState<Setelan>("sama");
   const [ke, aturKe] = useState(3);
   const [cari, aturCari] = useState("");

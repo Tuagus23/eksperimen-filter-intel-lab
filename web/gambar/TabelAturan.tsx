@@ -16,21 +16,22 @@ export function TabelAturan({ bahasa, sigma, baris }: { bahasa: Bahasa; sigma: n
         <caption>{t.judul}</caption>
         <thead>
           <tr>
-            <th scope="col" rowSpan={2}>Filter</th>
             <th scope="col" rowSpan={2}>{t.aturan}</th>
             {(["intel", "cubems"] as const).map((d) => <th key={d} scope="colgroup" colSpan={sigma.length} className={gaya.kelompok}>{NAMA_DATASET[d]}</th>)}
           </tr>
-          <tr>{(["intel", "cubems"] as const).map((d) => sigma.map((s) => <th key={d + s} scope="col">{ringkas(bahasa, s)} °C</th>))}</tr>
+          <tr>{(["intel", "cubems"] as const).map((d) => sigma.map((s) => <th key={d + s} scope="col">{ringkas(bahasa, s)}<span className={gaya.satuan}> °C</span></th>))}</tr>
         </thead>
-        <tbody>
-          {baris.map((b, i) => (
-            <tr key={i} className={i > 0 && baris[i - 1].filter !== b.filter ? gaya.pisah : undefined}>
-              <th scope="row">{i === 0 || baris[i - 1].filter !== b.filter ? b.filter : <span className="hanya-pembaca">{b.filter}</span>}</th>
-              <td className={gaya.teks}>{t[b.aturan]}</td>
-              {(["intel", "cubems"] as const).map((d) => b.nilai[d].map((v, k) => <td key={d + k} className={v < 10 ? gaya.baik : undefined}>{angka(bahasa, v, 1)}</td>))}
-            </tr>
-          ))}
-        </tbody>
+        {(["Butterworth", "MA"] as const).map((f) => (
+          <tbody key={f}>
+            <tr><th scope="rowgroup" colSpan={1 + 2 * sigma.length} className={gaya.judulKelompok}>{f === "MA" ? "Moving Average" : f}</th></tr>
+            {baris.filter((b) => b.filter === f).map((b) => (
+              <tr key={b.aturan}>
+                <th scope="row" className={gaya.teks}>{t[b.aturan]}</th>
+                {(["intel", "cubems"] as const).map((d) => b.nilai[d].map((v, k) => <td key={d + k} className={v < 10 ? gaya.baik : undefined}>{angka(bahasa, v, 1)}</td>))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     </div>
   );

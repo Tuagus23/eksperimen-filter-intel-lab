@@ -10,7 +10,7 @@ import gaya from "./Bagian.module.css";
 export function Bagian({ id, isi, label, bahasa, gambar }: {
   id: string; isi: IsiBagian; label: IsiHasil["label"]; bahasa: Bahasa; gambar: (ReactNode | null)[];
 }) {
-  const A = (k: Kunci) => <Angka k={k} bahasa={bahasa} />;
+  const A = (k: Kunci, akhir?: string) => <Angka k={k} bahasa={bahasa} akhir={akhir} />;
   return (
     <section id={id} className={gaya.bagian} aria-labelledby={`${id}-judul`} data-perhentian>
       <h2 id={`${id}-judul`}><span className={gaya.no}>{isi.no}</span> {isi.judul}</h2>

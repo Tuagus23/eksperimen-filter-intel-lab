@@ -136,8 +136,8 @@
   .tabel tbody tr {
     display: grid;
     grid-template-columns: 58px 1fr 1fr;
-    gap: 4px 0;
-    padding: 12px 0;
+    gap: 2px 0;
+    padding: 9px 0;
   }
   .tabel tbody th,
   .tabel tbody td {

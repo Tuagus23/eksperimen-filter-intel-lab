@@ -2,6 +2,7 @@ import { HitungUlang, type AcuanPython } from "@/gambar/HitungUlang";
 import { JudulHalaman, Kepala } from "@/komponen/Kepala";
 import { Penutup } from "@/komponen/Penutup";
 import type { Bahasa, Dataset } from "@/lib/bahasa";
+import { ukuranBerkas } from "@/lib/berkas";
 import { baris, dariBerkas } from "@/lib/tabel";
 import gaya from "./Hitung.module.css";
 
@@ -47,7 +48,7 @@ export function Hitung({ bahasa }: { bahasa: Bahasa }) {
         <JudulHalaman judul={t.judul}><p>{t.pengantar}</p></JudulHalaman>
       </Kepala>
       <main id="isi" className="wadah">
-        <HitungUlang bahasa={bahasa} python={{ intel: python("intel"), cubems: python("cubems") }} />
+        <HitungUlang bahasa={bahasa} python={{ intel: python("intel"), cubems: python("cubems") }} ukuran={{ intel: ukuranBerkas("rekaman/intel.bin"), cubems: ukuranBerkas("rekaman/cubems.bin") }} />
         <section className={gaya.cara} aria-labelledby="cara-judul">
           <h2 id="cara-judul">{t.caraJudul}</h2>
           <dl>{t.cara.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>

@@ -30,7 +30,7 @@
 }
 
 .pasangan > p {
-  max-width: 70ch;
+  max-width: 58ch;
 }
 
 .gambar {
@@ -47,13 +47,13 @@
 }
 
 .catatan {
-  max-width: 74ch;
+  max-width: 60ch;
 }
 
 .langkah {
   display: grid;
   gap: 10px;
-  max-width: 74ch;
+  max-width: 60ch;
   padding-left: 1.3em;
 }
 

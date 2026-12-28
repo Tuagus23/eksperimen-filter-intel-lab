@@ -32,16 +32,16 @@ export function SkalaDerau({ bahasa, terdahulu, median }: { bahasa: Bahasa; terd
   const dua = (v: number) => ringkas(bahasa, Number(v.toPrecision(2)));
   const rentang = (d: Terdahulu) => `${dua(d.min)}${d.maks > d.min ? `–${dua(d.maks)}` : ""}`;
   const label = (teks: string, y: number, tegas = false) =>
-    sempit ? <text x={0} y={y - 13} className={tegas ? gaya.tegas : undefined}>{teks}</text> : <text x={0} y={y} dy="0.35em" className={tegas ? gaya.tegas : undefined}>{teks}</text>;
+    sempit ? <text x={0} y={y - 13} className={`${gaya.lingkar} ${tegas ? gaya.tegas : ""}`}>{teks}</text> : <text x={0} y={y} dy="0.35em" className={tegas ? gaya.tegas : undefined}>{teks}</text>;
 
   return (
     <div ref={pasang} className={gaya.bagan}>
-      <svg width={lebar} height={tinggi} role="img" onPointerLeave={() => aturSorot(null)}
+      <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" onPointerLeave={() => aturSorot(null)}
         aria-label={`${t.terukur}: Intel Lab ${angka(bahasa, median.intel, 4)} °C, CU-BEMS ${angka(bahasa, median.cubems, 4)} °C. ${t.dahulu}: ${terdahulu.map((d) => `${d.nama} ${rentang(d)}`).join("; ")}.`}>
         {[0.0001, 0.001, 0.01, 0.1, 1, 10].map((v) => (
           <g key={v}>
             <line x1={x(v)} x2={x(v)} y1={atasUkur - 12} y2={bawah} stroke="var(--garis)" />
-            <text x={x(v)} y={bawah + 18} textAnchor="middle">{ringkas(bahasa, v)}</text>
+            <text x={Math.max(x(v), 21)} y={bawah + 18} textAnchor="middle">{ringkas(bahasa, v)}</text>
           </g>
         ))}
         <text x={(kiri + lebar) / 2} y={tinggi - 4} textAnchor="middle">{t.sumbu}</text>
@@ -66,7 +66,7 @@ export function SkalaDerau({ bahasa, terdahulu, median }: { bahasa: Bahasa; terd
           );
         })}
 
-        <text x={0} y={atasDulu - 26} className={gaya.tegas}>{t.dahulu}</text>
+        <text x={0} y={atasDulu - 26} className={`${gaya.lingkar} ${gaya.tegas}`}>{t.dahulu}</text>
         {terdahulu.map((d, i) => {
           const y = atasDulu + (sempit ? 14 : 4) + i * tinggiBaris;
           const [a, b] = [x(d.min), x(d.maks)];
@@ -79,7 +79,7 @@ export function SkalaDerau({ bahasa, terdahulu, median }: { bahasa: Bahasa; terd
               {b > a && <line x1={a} x2={b} y1={y} y2={y} stroke="var(--garis-tegas)" strokeWidth={4} />}
               <circle cx={a} cy={y} r={5} fill={d.jenis === "taksiran" ? "var(--kertas)" : "var(--garis-tegas)"} stroke="var(--garis-tegas)" strokeWidth={2} />
               {b > a && <circle cx={b} cy={y} r={5} fill="var(--garis-tegas)" stroke="var(--garis-tegas)" strokeWidth={2} />}
-              <text x={a - 12} y={y} dy="0.35em" textAnchor="end">{nilai}</text>
+              <text x={a < kiri + 64 ? b + 12 : a - 12} y={y} dy="0.35em" textAnchor={a < kiri + 64 ? "start" : "end"}>{nilai}</text>
             </g>
           );
         })}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Bahasa } from "@/lib/bahasa";
 import type { Kunci } from "@/lib/angka";
 
-type A = (k: Kunci) => ReactNode;
+type A = (k: Kunci, akhir?: string) => ReactNode;
 
 export type IsiMetode = {
   judul: string;

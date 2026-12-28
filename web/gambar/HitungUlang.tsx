@@ -9,6 +9,7 @@ import { angka, bertanda, NAMA_DATASET, ringkas, type Bahasa, type Dataset } fro
 import type { TepiBW, TepiMA } from "@/lib/hitung/filter.ts";
 import type { Bagian } from "@/lib/hitung/hitung.ts";
 import type { Jawaban, Permintaan, Ringkas, Tahap } from "@/lib/hitung/pekerja.ts";
+import { useDataset } from "@/lib/dataset";
 import { useLebar } from "@/lib/ukuran";
 import tabel from "./TabelData.module.css";
 import gaya from "./HitungUlang.module.css";
@@ -19,7 +20,6 @@ type Klaim = Extract<Jawaban, { jenis: "klaim" }>;
 
 const SIGMA = sensor.intel.sigma;
 const TAHAP: Tahap[] = ["unduh", "derau", "sama", "scipy"];
-const UKURAN: Record<Dataset, number> = { intel: 1.2, cubems: 0.7 };
 
 const TEKS = {
   id: {
@@ -64,9 +64,9 @@ function pythonPasangan(d: Dataset, ma: TepiMA, bw: TepiBW): number[] {
   return SIGMA.map((_, k) => median(s.ma[ma][k].map((v, i) => (100 * (v - s.bw[bw][k][i])) / v)));
 }
 
-export function HitungUlang({ bahasa, python }: { bahasa: Bahasa; python: AcuanPython }) {
+export function HitungUlang({ bahasa, python, ukuran }: { bahasa: Bahasa; python: AcuanPython; ukuran: Record<Dataset, number> }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const [maju, aturMaju] = useState<{ tahap: Tahap; porsi: number } | null>(null);
   const [klaim, aturKlaim] = useState<Partial<Record<Dataset, { hasil: Klaim; detik: number }>>>({});
   const [gagal, aturGagal] = useState<string | null>(null);
@@ -141,7 +141,7 @@ export function HitungUlang({ bahasa, python }: { bahasa: Bahasa; python: AcuanP
             {sibuk
               ? <button type="button" className="tombol tipis" style={{ minHeight: 48 }} onClick={batalkan}>{t.batal}</button>
               : <button type="button" className="tombol" onClick={() => minta({ jenis: "klaim", dataset, sigma: SIGMA })}>{selesai ? t.lagi : t.mulai}</button>}
-            <p className={gaya.janji}>{t.janji(ringkas(bahasa, UKURAN[dataset]))}</p>
+            <p className={gaya.janji}>{t.janji(angka(bahasa, ukuran[dataset] / 1e6, 1))}</p>
           </div>
 
           <div className={gaya.lintas} role="progressbar" aria-label={t.kemajuan} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(letak * 100)} aria-valuetext={maju ? `${t.tahap[maju.tahap]} ${Math.round(maju.porsi * 100)}%` : undefined}>

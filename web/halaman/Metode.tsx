@@ -13,7 +13,7 @@ import gaya from "./Metode.module.css";
 
 export function Metode({ bahasa }: { bahasa: Bahasa }) {
   const t = METODE[bahasa];
-  const A = (k: Kunci) => <Angka k={k} bahasa={bahasa} />;
+  const A = (k: Kunci, akhir?: string) => <Angka k={k} bahasa={bahasa} akhir={akhir} />;
   const bagian = ["data", "tepi", "rumus", "protokol", "jalan", "tabel"] as const;
   const judul = (id: (typeof bagian)[number]) => <h2 id={`${id}-judul`}>{t[id].judul}</h2>;
   return (
@@ -93,7 +93,7 @@ export function Metode({ bahasa }: { bahasa: Bahasa }) {
           <section id="tabel" aria-labelledby="tabel-judul">
             {judul("tabel")}
             <p>{t.tabel.teks}</p>
-            <div className={tabel.gulung} tabIndex={0} role="region" aria-label={t.tabel.judul}>
+            <div className={tabel.gulung} tabIndex={0} role="region" aria-label={`${t.tabel.kepala.join(", ")} (CSV)`}>
               <table className={`${tabel.tabel} ${gaya.unduhan}`}>
                 <thead><tr>{t.tabel.kepala.map((k) => <th key={k} scope="col">{k}</th>)}</tr></thead>
                 <tbody>

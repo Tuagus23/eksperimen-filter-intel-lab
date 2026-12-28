@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Segmen } from "@/komponen/Segmen";
 import { angka, NAMA_DATASET, ringkas, type Bahasa, type Dataset } from "@/lib/bahasa";
 import { lintasan, linear } from "@/lib/skala";
+import { useDataset } from "@/lib/dataset";
 import { useLebar } from "@/lib/ukuran";
 import gaya from "./Bagan.module.css";
 
@@ -18,7 +19,7 @@ const TEBAL: Record<Kebijakan, [string, number, string?]> = { odd: ["var(--garis
 
 export function ProfilUjung({ bahasa, data }: { bahasa: Bahasa; data: Record<Dataset, Profil> }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const [pasang, lebar] = useLebar(700);
   const [ke, aturKe] = useState<number | null>(null);
   const d = data[dataset];
@@ -39,7 +40,7 @@ export function ProfilUjung({ bahasa, data }: { bahasa: Bahasa; data: Record<Dat
         <Segmen label="Dataset" nilai={dataset} ubah={(v) => { aturDataset(v); aturKe(null); }} pilihan={(["intel", "cubems"] as const).map((v) => ({ nilai: v, teks: NAMA_DATASET[v] }))} />
       </div>
       <div ref={pasang} className={gaya.bagan}>
-        <svg width={lebar} height={tinggi} role="img" onPointerMove={tunjuk} onPointerDown={tunjuk} onPointerLeave={() => aturKe(null)}
+        <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" onPointerMove={tunjuk} onPointerDown={tunjuk} onPointerLeave={() => aturKe(null)}
           aria-label={`${t.y}. ${urutan.map((k) => `${t[k]}: ${angka(bahasa, deret[k]![0], 2)}`).join("; ")}.`}>
           <text x={0} y={10}>{t.y}</text>
           {[0, 0.1, 0.2, 0.3, 0.4].map((v) => (

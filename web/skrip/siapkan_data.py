@@ -237,13 +237,13 @@ def contoh() -> None:
         jam, lengkap = j.mulai_s / 3600 % 24, j.ada.mean(axis=0)
         gerak = np.abs(np.diff(j.acuan[::max(1, j.n // 72)], axis=0)).sum(axis=0)
         miring = np.minimum(np.abs(j.acuan[0] - j.acuan[j.n // 12]), np.abs(j.acuan[-1] - j.acuan[-j.n // 12]))
-        def pilih(syarat, skor):
+        def pilih(syarat, skor, kuantil=0.95):  # tidak pernah kasus yang paling ekstrem
             i = np.flatnonzero(syarat)
-            return int(i[np.argsort(skor[i])[-1 - len(i) // 20]])  # persentil 95, bukan kasus paling ekstrem
+            return int(i[np.argsort(skor[i])[round(kuantil * (len(i) - 1))]])
         daftar = {"siang": pilih((jam >= 7) & (jam < 13) & (lengkap > (0.9 if nama == "intel" else 0.97)), miring),
                   "malam": pilih((jam >= 18) & (lengkap > (0.9 if nama == "intel" else 0.97)), -gerak)}
         if nama == "intel":
-            daftar["berlubang"] = pilih((lengkap < 0.68) & (jam >= 7) & (jam < 15), gerak)
+            daftar["berlubang"] = pilih((lengkap < 0.65) & (jam >= 7) & (jam < 15), gerak, 0.5)
         for jenis, c in daftar.items():
             q = np.round((j.acuan[:, c] - awal) / langkah).astype(int)
             isi.append({"dataset": nama, "jenis": jenis, "sensor": str(j.sensor[c]), "mulai_s": float(j.mulai_s[c]), "periode_s": j.periode_s,

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import data from "@/data/sensor.json";
 import { Segmen } from "@/komponen/Segmen";
-import { angka, NAMA_DATASET, ringkas, type Bahasa, type Dataset } from "@/lib/bahasa";
+import { angka, NAMA_DATASET, ringkas, type Bahasa } from "@/lib/bahasa";
+import { useDataset } from "@/lib/dataset";
 import bagan from "./Bagan.module.css";
 import gaya from "./MatriksTepi.module.css";
 
@@ -14,12 +15,12 @@ type Tepi = Record<string, number[][]>;
 const TEKS = {
   id: {
     judul: "Keunggulan Butterworth (%) untuk tiap pasangan perlakuan ujung", derau: "Derau tambahan (°C)", untukMA: "Ujung untuk MA", untukBW: "Ujung untuk Butterworth",
-    even: "cermin", odd: "cermin terbalik", replicate: "ujung diulang", shrink: "mengecil", reflect: "bawaan SciPy", odd9: "bawaan SciPy",
+    even: "cermin", odd: "cermin terbalik", replicate: "ujung diulang", shrink: "mengecil", reflect: "bawaan SciPy (cermin)", odd9: "bawaan SciPy (terbalik)",
     petunjuk: "Tekan satu sel untuk membacanya.", bw: "Butterworth lebih baik", ma: "MA lebih baik", dari: "dari", sensor: "sensor memihak Butterworth", sama: "perlakuan sama",
   },
   en: {
     judul: "Advantage of Butterworth (%) for each pair of end treatments", derau: "Added noise (°C)", untukMA: "Ends for the MA", untukBW: "Ends for Butterworth",
-    even: "mirror", odd: "inverted mirror", replicate: "repeated end", shrink: "shrink", reflect: "SciPy default", odd9: "SciPy default",
+    even: "mirror", odd: "inverted mirror", replicate: "repeated end", shrink: "shrink", reflect: "SciPy default (mirror)", odd9: "SciPy default (inverted)",
     petunjuk: "Press a cell to read it.", bw: "Butterworth better", ma: "MA better", dari: "of", sensor: "sensors favour Butterworth", sama: "same treatment",
   },
 };
@@ -30,16 +31,17 @@ const median = (v: number[]) => {
   return s.length % 2 ? s[t] : (s[t - 1] + s[t]) / 2;
 };
 
-/** Dua warna dengan tengah netral; makin jauh dari nol makin pekat. */
+// Dua warna dengan tengah netral; makin jauh dari nol makin pekat. Porsinya dipilih supaya angkanya selalu terbaca.
+const TANGGA: [batas: number, porsi: number][] = [[1, 7], [2.5, 16], [5, 28], [8, 42], [14, 88], [Infinity, 98]];
+
 function warna(v: number): { background: string; color: string } {
-  const kuat = Math.min(1, Math.abs(v) / 14);
-  const porsi = Math.round(10 + kuat * 80);
-  return { background: `color-mix(in oklab, ${v >= 0 ? "var(--bw)" : "var(--ma)"} ${porsi}%, #ffffff)`, color: porsi > 55 ? "#ffffff" : "var(--tinta)" };
+  const porsi = TANGGA.find(([batas]) => Math.abs(v) < batas)![1];
+  return { background: `color-mix(in oklab, ${v >= 0 ? "var(--bw)" : "var(--ma)"} ${porsi}%, #ffffff)`, color: porsi > 50 ? "#ffffff" : "var(--tinta)" };
 }
 
 export function MatriksTepi({ bahasa }: { bahasa: Bahasa }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const [ke, aturKe] = useState(3);
   const [sel, aturSel] = useState<[number, number]>([4, 4]);
   const d = data[dataset] as unknown as { sensor: string[]; sigma: number[]; ma: Tepi; bw: Tepi };

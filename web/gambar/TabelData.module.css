@@ -74,11 +74,6 @@
   padding-right: 0;
 }
 
-.tabel .pisah th,
-.tabel .pisah td {
-  border-top: 1.5px solid var(--garis-tegas);
-}
-
 .tabel .baik {
   font-weight: 750;
 }
@@ -100,4 +95,33 @@
   display: block;
   font-size: var(--teks-kecil);
   color: var(--tinta-2);
+}
+
+.tabel .judulKelompok {
+  padding-top: 22px;
+  font-weight: 750;
+}
+
+@media (max-width: 640px) {
+  .tabel {
+    min-width: 0;
+  }
+  .tabel th,
+  .tabel td {
+    padding-right: 7px;
+  }
+  .tabel td {
+    font-size: 1.0625rem;
+  }
+  .tabel thead th {
+    font-family: var(--huruf-ramping);
+  }
+  .tabel tbody th,
+  .tabel .teks {
+    font-size: var(--teks-label);
+  }
+  .satuan,
+  .arah i {
+    display: none;
+  }
 }

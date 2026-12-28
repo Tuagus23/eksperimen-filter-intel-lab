@@ -15,6 +15,7 @@ import bagan from "./Bagan.module.css";
 import gaya from "./DemoGcv.module.css";
 
 const SIGMA = [1, 2, 3, 4];
+const LANGKAH = 120;
 
 const TEKS = {
   id: {
@@ -43,7 +44,8 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
   const [ke, aturKe] = useState(3);
   const [benih, aturBenih] = useState(9);
   const [isian, aturIsian] = useState(false);
-  const [geser, aturGeser] = useState<number | null>(8);
+  // Letak kenop pada sumbu logaritma, 0 sampai LANGKAH; null = ikut pilihan GCV.
+  const [geser, aturGeser] = useState<number | null>(28);
   const [pasang, lebar] = useLebar(560);
   const [pasangKurva, lebarKurva] = useLebar(420);
 
@@ -59,7 +61,8 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
   const galat = kurva.map((v) => v.galat);
   const pilihan = letakTerkecil(skor);
   const terbaik = letakTerkecil(galat);
-  const i = geser ?? pilihan;
+  const tempat = (k: number) => Math.round((LANGKAH * Math.log(setara[k] / setara[0])) / Math.log(setara[setara.length - 1] / setara[0]));
+  const i = geser === null ? pilihan : letakTerkecil(setara.map((_, k) => Math.abs(tempat(k) - geser)));
   const rugi = (k: number) => 100 * (galat[k] / galat[terbaik] - 1);
 
   const nu3 = parameter[i];
@@ -75,18 +78,21 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
   const perJam = 3600 / c.periode_s;
   const garis = useRef<SVGPathElement>(null);
   const sumbuX = useMemo(() => Array.from({ length: n }, (_, k) => x(k)), [n, lebar]); // eslint-disable-line react-hooks/exhaustive-deps
-  const tujuan = useMemo(() => halus.map((v) => s(v)), [halus, a, b]); // eslint-disable-line react-hooks/exhaustive-deps
-  useDeretGerak(tujuan, (v) => garis.current?.setAttribute("d", lintasan(sumbuX, v)), `${jenis}${lebar}`);
+  const tujuan = useMemo(() => halus.map((v) => s(v)), [halus, a, b, tinggi]); // eslint-disable-line react-hooks/exhaustive-deps
+  useDeretGerak(tujuan, (v) => garis.current?.setAttribute("d", lintasan(sumbuX, v)), `${jenis}${lebar}${tinggi}`);
+
+  // Gambar pertama ikut dikirim bersama halaman. Nilainya tetap, jadi React tidak pernah menimpa gerak di atas.
+  const [mula] = useState(() => lintasan(sumbuX, tujuan));
 
   // dua bagan kecil dengan sumbu mendatar yang sama
   const tinggiKecil = 132;
-  const xk = logaritma([setara[0], setara[setara.length - 1]], [13, lebarKurva - 13]);
+  const xk = logaritma([setara[0], setara[setara.length - 1]], [13, lebarKurva - 13]); // jari-jari kenop penggeser 13 px
   const kecil = (nilai: number[], min: number, warna: string, tanda: "gcv" | "galat") => {
     const dasar = nilai[min];
     const yk = linear([0, Math.log(5)], [tinggiKecil - 14, 14]);
     const tinggiTitik = (v: number) => yk(Math.min(Math.log(5) * 1.1, Math.log(v / dasar) * (tanda === "gcv" ? 1.6 : 1)));
     return (
-      <svg width={lebarKurva} height={tinggiKecil} aria-hidden="true">
+      <svg width={lebarKurva} height={tinggiKecil} viewBox={`0 0 ${lebarKurva} ${tinggiKecil}`} aria-hidden="true">
         <line x1={0} x2={lebarKurva} y1={tinggiKecil - 0.5} y2={tinggiKecil - 0.5} stroke="var(--garis-tegas)" />
         <line x1={xk(setara[i])} x2={xk(setara[i])} y1={0} y2={tinggiKecil} stroke="var(--tinta)" />
         <path d={lintasan(setara.map(xk), nilai.map(tinggiTitik))} fill="none" stroke={warna} strokeWidth={2.5} strokeLinejoin="round" />
@@ -107,7 +113,7 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
 
       <div className={gaya.isi}>
         <div ref={pasang} className={bagan.bagan}>
-          <svg width={lebar} height={tinggi} role="img" aria-label={`${t.dipilih}: ${m(pilihan)}. ${t.terbaik}: ${m(terbaik)}. ${t.sekarang}: ${m(i)}, ${t.rugi} ${angka(bahasa, rugi(i), 1)}%.`}>
+          <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" aria-label={`${t.dipilih}: ${m(pilihan)}. ${t.terbaik}: ${m(terbaik)}. ${t.sekarang}: ${m(i)}, ${t.rugi} ${angka(bahasa, rugi(i), 1)}%.`}>
             {garisBantu(a, b, 5).map((v) => (
               <g key={v}><line x1={kiri} x2={kanan} y1={s(v)} y2={s(v)} stroke="var(--garis)" /><text x={kiri - 8} y={s(v)} dy="0.35em" textAnchor="end">{ringkas(bahasa, v)}</text></g>
             ))}
@@ -115,7 +121,7 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
             <text x={(kiri + kanan) / 2} y={tinggi - 4} textAnchor="middle">{t.jam}</text>
             <path d={semuaY.map((v, k) => (c.ada[k] ? `M${sumbuX[k]?.toFixed(1)} ${s(v).toFixed(1)}h0` : "")).join("")} stroke="var(--garis-tegas)" strokeWidth={3} strokeLinecap="round" opacity={0.55} />
             <path d={lintasan(sumbuX, Array.from(c.acuan, (v) => s(v)))} fill="none" stroke="var(--tinta)" strokeWidth={1.6} strokeDasharray="2 4" strokeLinecap="round" />
-            <path ref={garis} fill="none" stroke="var(--bw)" strokeWidth={3} strokeLinejoin="round" />
+            <path ref={garis} d={mula} fill="none" stroke="var(--bw)" strokeWidth={3} strokeLinejoin="round" />
           </svg>
           <ul className={bagan.legenda}>
             <li><i className={gaya.garis} />{t.hasil}</li>
@@ -130,7 +136,7 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
             {kecil(skor, pilihan, "var(--tinta)", "gcv")}
             <p className={gaya.nama}>{t.galat}</p>
             {kecil(galat, terbaik, "var(--garis-tegas)", "galat")}
-            <Geser label={t.x} nilai={i} maks={parameter.length - 1} ubah={aturGeser} teksNilai={m(i)} />
+            <Geser label={t.x} nilai={geser ?? tempat(pilihan)} maks={LANGKAH} ubah={aturGeser} teksNilai={m(i)} />
             <p className={gaya.sumbu}><span>{ringkas(bahasa, Number(setara[0].toPrecision(2)))}</span><span>{t.x}</span><span>{ringkas(bahasa, Number(setara[setara.length - 1].toPrecision(3)))}</span></p>
           </div>
           <dl className={gaya.bacaan}>
@@ -139,7 +145,7 @@ export function DemoGcv({ bahasa }: { bahasa: Bahasa }) {
             <div><dt>{t.terbaik}</dt><dd>{m(terbaik)}</dd></div>
             <div className={gaya.rugi}><dt>{t.rugi}</dt><dd>{angka(bahasa, rugi(i), 1)}%</dd></div>
           </dl>
-          <button type="button" className="tombol tipis" disabled={i === pilihan} onClick={() => aturGeser(pilihan)}>{t.pakai}</button>
+          <button type="button" className="tombol tipis" disabled={i === pilihan} onClick={() => aturGeser(null)}>{t.pakai}</button>
         </div>
       </div>
     </div>

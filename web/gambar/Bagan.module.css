@@ -20,6 +20,13 @@
   fill: var(--tinta-2);
 }
 
+.bagan text.lingkar {
+  paint-order: stroke;
+  stroke: var(--kertas);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
 .bagan text.tegas {
   fill: var(--tinta);
   font-weight: 650;

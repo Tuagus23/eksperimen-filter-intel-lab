@@ -59,6 +59,10 @@
   color: var(--tinta-2);
 }
 
+.tarif tbody th span {
+  margin-top: 2px;
+}
+
 .tarif td {
   height: 42px;
   text-align: center;
@@ -66,4 +70,33 @@
   font-size: 1.125rem;
   font-weight: 650;
   border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .tarif {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .tarif thead th {
+    padding-inline: 1px;
+    font-family: var(--huruf-ramping);
+  }
+  .tarif thead th:first-child[rowspan],
+  .tarif tbody th {
+    width: 66px;
+    padding-right: 4px;
+    line-height: 1.1;
+  }
+  .tarif tbody th span {
+    float: none;
+    display: block;
+    font-family: var(--huruf-ramping);
+  }
+  .tarif tbody th small {
+    display: none;
+  }
+  .tarif td {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
 }

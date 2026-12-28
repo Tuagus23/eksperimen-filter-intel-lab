@@ -28,7 +28,7 @@ export function DerauJam({ bahasa, intel, cubems }: { bahasa: Bahasa; intel: Per
 
   return (
     <div ref={pasang} className={gaya.bagan}>
-      <svg width={lebar} height={tinggi} role="img" onPointerMove={tunjuk} onPointerDown={tunjuk} onPointerLeave={() => aturJam(null)}
+      <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" onPointerMove={tunjuk} onPointerDown={tunjuk} onPointerLeave={() => aturJam(null)}
         aria-label={`${t.y}. Intel Lab: ${intel.map((v) => `${v.jam}.00 ${angka(bahasa, v.median, 4)}`).join(", ")}.`}>
         <rect x={x(9)} y={y(0.022)} width={x(18) - x(9)} height={y(0) - y(0.022)} fill="var(--kuning-muda)" opacity={0.7} />
         <text x={(x(9) + x(18)) / 2} y={y(0.022) + 18} textAnchor="middle">{t.kerja}</text>

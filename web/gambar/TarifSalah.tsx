@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { Segmen } from "@/komponen/Segmen";
 import { angka, NAMA_DATASET, ringkas, type Bahasa, type Dataset } from "@/lib/bahasa";
 import gaya from "./TarifSalah.module.css";
+import { useDataset } from "@/lib/dataset";
 import bagan from "./Bagan.module.css";
 
 export type Tarif = { sigma: (number | "asli")[]; derauAsli: number; jendela: number[]; kali: number[][] };
@@ -20,7 +20,7 @@ const TANGGA: [number, string, string][] = [
 
 export function TarifSalah({ bahasa, data }: { bahasa: Bahasa; data: Record<Dataset, Tarif> }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const d = data[dataset];
   const nama = (s: number | "asli") => (s === "asli" ? <>{t.asli} <small>{angka(bahasa, d.derauAsli, 3)}</small></> : ringkas(bahasa, s));
   return (

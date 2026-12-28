@@ -73,7 +73,7 @@ export function Hasil({ bahasa }: { bahasa: Bahasa }) {
             <section id="batasan" className={gaya.batasan} aria-labelledby="batasan-judul">
               <h2 id="batasan-judul">{t.batasan.judul}</h2>
               <dl>
-                {t.batasan.butir.map(([nama, teks]) => <div key={nama}><dt>{nama}</dt><dd>{teks((k) => <Angka k={k} bahasa={bahasa} />)}</dd></div>)}
+                {t.batasan.butir.map(([nama, teks]) => <div key={nama}><dt>{nama}</dt><dd>{teks((k, akhir) => <Angka k={k} bahasa={bahasa} akhir={akhir} />)}</dd></div>)}
               </dl>
             </section>
           </div>

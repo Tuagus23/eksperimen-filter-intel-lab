@@ -27,9 +27,9 @@ function Panel({ bahasa, beta, panel, tampilY }: { bahasa: Bahasa; beta: number[
   const titik = ke === null ? null : panel.titik[ke];
   return (
     <div>
-      <h4 className={gaya.judul}>{nama}</h4>
+      <h3 className={gaya.judul}>{nama}</h3>
       <div ref={pasang} className={bagan.bagan}>
-        <svg width={lebar} height={tinggi} role="img" onPointerLeave={() => aturKe(null)}
+        <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" onPointerLeave={() => aturKe(null)}
           aria-label={`${nama}. ${panel.titik.map((v) => `${NAMA_DATASET[v.dataset]} ${ringkas(bahasa, v.sigma)} °C: ${t.tebakan} ${bertanda(bahasa, v.tebakan)}%, ${t.ukur} ${bertanda(bahasa, v.terukur)}%`).join("; ")}.`}>
           {[-5, 0, 5, 10].map((v) => (
             <g key={v}>

@@ -5,6 +5,7 @@ import { Geser } from "@/komponen/Geser";
 import { Segmen } from "@/komponen/Segmen";
 import { angka, NAMA_DATASET, ringkas, type Bahasa, type Dataset } from "@/lib/bahasa";
 import { lintasan, linear, logaritma } from "@/lib/skala";
+import { useDataset } from "@/lib/dataset";
 import { useLebar } from "@/lib/ukuran";
 import gaya from "./Bagan.module.css";
 import khusus from "./MalamSiang.module.css";
@@ -21,7 +22,7 @@ const WARNA = { malam: "var(--tinta)", siang: "#a87400" };
 
 export function MalamSiang({ bahasa, data }: { bahasa: Bahasa; data: Isi }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const [ke, aturKe] = useState(1);
   const [pasang, lebar] = useLebar(640);
   const d = data[dataset];
@@ -41,7 +42,7 @@ export function MalamSiang({ bahasa, data }: { bahasa: Bahasa; data: Isi }) {
       </div>
       <div className={khusus.isi}>
         <div ref={pasang} className={gaya.bagan}>
-          <svg width={lebar} height={tinggi} role="img" aria-label={`${t.y}. ${t.jendela} ${teksJendela}: ${t.malam} ${angka(bahasa, d.malam[i].kali, 2)}, ${t.siang} ${angka(bahasa, d.siang[i].kali, 2)}.`}>
+          <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" aria-label={`${t.y}. ${t.jendela} ${teksJendela}: ${t.malam} ${angka(bahasa, d.malam[i].kali, 2)}, ${t.siang} ${angka(bahasa, d.siang[i].kali, 2)}.`}>
             <text x={0} y={12}>{t.y}</text>
             {[0.5, 1, 2, 5, 10, 20, 50].map((v) => (
               <g key={v}>

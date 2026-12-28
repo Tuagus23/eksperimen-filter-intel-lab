@@ -88,7 +88,9 @@ h3 {
   letter-spacing: -0.01em;
 }
 
-p {
+p,
+dd,
+li {
   text-wrap: pretty;
 }
 
@@ -223,6 +225,10 @@ code,
 }
 
 /* Angka yang bisa dilacak asalnya */
+.rapat {
+  white-space: nowrap;
+}
+
 .angka {
   display: inline;
   padding: 0 0.08em;
@@ -389,14 +395,14 @@ code,
 .judul-halaman p {
   font-size: var(--teks-pengantar);
   line-height: 1.45;
-  max-width: 62ch;
+  max-width: 54ch;
 }
 
 @media (max-width: 860px) {
   .kepala-baris {
     flex-wrap: wrap;
-    padding-block: 10px 6px;
-    gap: 2px 12px;
+    padding-block: 6px 2px;
+    gap: 0 12px;
   }
   .menu {
     order: 3;
@@ -469,8 +475,9 @@ code,
   color: var(--tinta);
 }
 
+/* Gulir halus hanya setelah pembaca menekan sesuatu di halaman; membuka tautan berjangkar langsung sampai di tempatnya. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:focus-within {
     scroll-behavior: smooth;
   }
 }

@@ -7,6 +7,7 @@ import { Segmen } from "@/komponen/Segmen";
 import { angka, NAMA_DATASET, ringkas, type Bahasa, type Dataset } from "@/lib/bahasa";
 import { useDeretGerak } from "@/lib/gerak";
 import { garisBantu, linear } from "@/lib/skala";
+import { useDataset } from "@/lib/dataset";
 import { useLebar } from "@/lib/ukuran";
 import gaya from "./GarisSensor.module.css";
 
@@ -35,10 +36,11 @@ const median = (v: number[]) => {
 
 export function GarisSensor({ bahasa }: { bahasa: Bahasa }) {
   const t = TEKS[bahasa];
-  const [dataset, aturDataset] = useState<Dataset>("intel");
+  const [dataset, aturDataset] = useDataset();
   const [setelan, aturSetelan] = useState<Setelan>("sama");
   const [ke, aturKe] = useState(3);
-  const [sorot, aturSorot] = useState<number | null>(null);
+  const [disorot, aturSorot] = useState<{ dataset: Dataset; i: number } | null>(null);
+  const sorot = disorot?.dataset === dataset ? disorot.i : null;
   const [pasang, lebar] = useLebar(900);
 
   const d = data[dataset] as unknown as { sensor: string[]; sigma: number[]; ma: Tepi; bw: Tepi };
@@ -76,6 +78,11 @@ export function GarisSensor({ bahasa }: { bahasa: Bahasa }) {
       }
     });
   }, `${dataset}${lebar}`);
+  // Gambar pertama ikut dikirim bersama halaman. Nilainya tetap, jadi React tidak pernah menimpa gerak di atas.
+  const [mula] = useState(() => ma.map((_, i) => {
+    const [y1, y2] = [tujuan[i].toFixed(2), tujuan[ma.length + i].toFixed(2)];
+    return { d: `M${xMA} ${y1}L${xBW} ${y2}`, y1, y2, x1: xMA, x2: xBW, warna: bw[i] <= ma[i] ? "var(--bw)" : "var(--ma)" };
+  }));
 
   const beda = ma.map((v, i) => (100 * (v - bw[i])) / v);
   const menang = beda.filter((v) => v > 0).length;
@@ -87,7 +94,7 @@ export function GarisSensor({ bahasa }: { bahasa: Bahasa }) {
     const y = e.clientY - kotak.top;
     const jarak = ma.map((v, i) => Math.abs(skala(v) + (skala(bw[i]) - skala(v)) * x - y));
     const i = jarak.indexOf(Math.min(...jarak));
-    aturSorot(jarak[i] < 24 ? i : null);
+    aturSorot(jarak[i] < 24 ? { dataset, i } : null);
   };
 
   return (
@@ -95,12 +102,12 @@ export function GarisSensor({ bahasa }: { bahasa: Bahasa }) {
       <div className={gaya.kendali}>
         <Segmen label={t.ujung} nilai={setelan} ubah={aturSetelan} pilihan={[{ nilai: "sama", teks: t.sama }, { nilai: "scipy", teks: t.scipy }]} />
         <Segmen label={t.derau} nilai={String(ke)} ubah={(v) => aturKe(Number(v))} pilihan={d.sigma.map((s, i) => ({ nilai: String(i), teks: ringkas(bahasa, s) }))} />
-        <Segmen label={t.dataset} nilai={dataset} ubah={(v) => { aturDataset(v); aturSorot(null); }} pilihan={(["intel", "cubems"] as const).map((v) => ({ nilai: v, teks: NAMA_DATASET[v] }))} />
+        <Segmen label={t.dataset} nilai={dataset} ubah={aturDataset} pilihan={(["intel", "cubems"] as const).map((v) => ({ nilai: v, teks: NAMA_DATASET[v] }))} />
       </div>
 
       <div className={gaya.isi}>
         <div ref={pasang} className={gaya.bidang}>
-          <svg width={lebar} height={tinggi} onPointerMove={cari} onPointerDown={cari} onPointerLeave={() => aturSorot(null)} role="img"
+          <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} onPointerMove={cari} onPointerDown={cari} onPointerLeave={() => aturSorot(null)} role="img"
             aria-label={`${menang} ${t.dari} ${d.sensor.length} ${t.sensor} ${t.menangBW}. ${t.selisih} ${angka(bahasa, Math.abs(tengah), 1)}%, ${tengah > 0 ? t.lebihBW : t.lebihMA}.`}>
             <text x={(xMA + xBW) / 2} y={tinggi - 8} textAnchor="middle" className={gaya.sumbu}>{t.sumbu}</text>
             {bantu.map((v) => (
@@ -113,9 +120,9 @@ export function GarisSensor({ bahasa }: { bahasa: Bahasa }) {
             <g className={sorot === null ? undefined : gaya.redup}>
               {d.sensor.map((s, i) => (
                 <g key={`${dataset}-${s}`} ref={(g) => { garis.current[i] = g; }} className={sorot === i ? gaya.terang : gaya.garis}>
-                  <path fill="none" />
-                  <circle r={3.2} />
-                  <circle r={3.2} />
+                  <path fill="none" d={mula[i]?.d} stroke={mula[i]?.warna} />
+                  <circle r={3.2} cx={mula[i]?.x1} cy={mula[i]?.y1} fill={mula[i]?.warna} />
+                  <circle r={3.2} cx={mula[i]?.x2} cy={mula[i]?.y2} fill={mula[i]?.warna} />
                 </g>
               ))}
             </g>

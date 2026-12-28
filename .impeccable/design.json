@@ -1,0 +1,72 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-28T12:50:00Z",
+ "title": "Design System: Jadwal Bukti",
+ "extensions": {
+  "colorMeta": {
+   "kuning-jadwal": {
+    "role": "primary",
+    "displayName": "Kuning Jadwal",
+    "canonical": "#ffce00",
+    "tonalRamp": [
+     "#ffffff",
+     "#fff7d6",
+     "#ffeb9c",
+     "#ffce00",
+     "#dba400",
+     "#8f6700",
+     "#4a3500"
+    ]
+   },
+   "merah-ma": {
+    "role": "secondary",
+    "displayName": "Merah MA",
+    "canonical": "#c8102e"
+   },
+   "biru-butterworth": {
+    "role": "secondary",
+    "displayName": "Biru Butterworth",
+    "canonical": "#0054b4"
+   },
+   "tinta": {
+    "role": "neutral",
+    "displayName": "Tinta",
+    "canonical": "#17140b"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Judul halaman hasil saja."
+   },
+   "angka-tabel": {
+    "displayName": "Angka tabel",
+    "purpose": "Sel angka, sumbu bagan, dan menu di ponsel."
+   }
+  },
+  "shadows": [],
+  "motion": {
+   "library": "@animate-ui/react 2 + motion 15",
+   "tokens": {
+    "tanda-bagan": "spring.progress",
+    "penanda-pilihan": "spring.selection (ToggleGroup)",
+    "penanda-rel": "spring.highlight",
+    "ganti-teks": "transition.swap + blur.icon",
+    "buka-tutup": "transition.disclosure (Collapsible)"
+   },
+   "reducedMotion": "useShouldReduceMotion dan ReducedMotionConfig; bagan langsung di tempat"
+  },
+  "breakpoints": {
+   "ponsel": "640px",
+   "tablet": "860px",
+   "rel-menjadi-pilihan": "1080px"
+  }
+ },
+ "narrative": {
+  "northStar": "Jadwal keberangkatan",
+  "rules": [
+   "Aturan Dua Filter",
+   "Aturan Teks Tinta"
+  ]
+ }
+}

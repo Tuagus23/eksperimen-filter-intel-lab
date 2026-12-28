@@ -8,7 +8,7 @@ import { HASIL_ID } from "./hasil.id";
 export type NamaBagian = "derau" | "jendela" | "tepi-sama" | "ujung" | "spektrum" | "gcv" | "ketahanan";
 
 /** Teks yang memuat angka: `A` mengganti kunci dengan angka yang bisa dilacak. */
-export type Teks = (A: (k: Kunci) => ReactNode) => ReactNode;
+export type Teks = (A: (k: Kunci, akhir?: string) => ReactNode) => ReactNode;
 
 export type IsiBagian = {
   no: string;
