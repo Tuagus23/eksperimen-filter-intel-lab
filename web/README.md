@@ -2,6 +2,8 @@
 
 Halaman pendamping naskah: reviewer mencari klaim menurut nomor bagian naskah, melihat buktinya, melacak tiap angka ke tabel asalnya, dan menghitung ulang hasil utamanya di peramban. Dua bahasa: `/` (Indonesia) dan `/en` (Inggris).
 
+Alamatnya https://eksperimen-filter-intel-lab.vercel.app. Setiap push ke cabang `main` tayang otomatis lewat Vercel (folder proyeknya `web`).
+
 Next.js, React, TypeScript, dan [Animate UI](https://animate-ui.com) untuk geraknya. Semua halaman statis; tidak ada server, login, atau pelacak.
 
 ## Menjalankan
