@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/data.txt.gz
+data/cubems
+data/*.npz
+.venv/
+# Naskah paper belum terbit: disimpan di komputer, tidak ikut ke repo publik.
+naskah/

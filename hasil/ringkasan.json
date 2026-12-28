@@ -1,0 +1,904 @@
+{
+  "intel": {
+    "jendela_per_sensor": {
+      "median": 36.0,
+      "min": 1,
+      "maks": 66
+    },
+    "jumlah_hari": 22,
+    "jumlah_jendela": 1714,
+    "jumlah_sensor": 50,
+    "kelengkapan_rata2": 0.7474547841306884,
+    "penyaringan": {
+      "baris_terbaca": 2302918,
+      "baris_jenuh": 383441,
+      "baris_jenuh_lolos_ambang_tegangan": 1,
+      "baris_sah": 1677678
+    },
+    "periode_epoch": {
+      "jumlah_sesi": 329,
+      "detik_per_epoch_median": 30.000912395976687,
+      "detik_per_epoch_min": 29.998847272632393,
+      "detik_per_epoch_maks": 30.004765590668946,
+      "sisa_c_dengan_epoch": 0.03632369999999962,
+      "sisa_c_dengan_timestamp": 0.046209392270310096
+    },
+    "periode_s": 30.0,
+    "sampel_per_jendela": 720,
+    "e1": {
+      "selisih_1": {
+        "median": 0.024010285291788995,
+        "q1": 0.017977601931500303,
+        "q3": 0.028782453002578274,
+        "min": 0.01300477655028496,
+        "maks": 0.04863340732477235,
+        "jumlah": 52
+      },
+      "selisih_2": {
+        "median": 0.013728428573014251,
+        "q1": 0.01025290479421299,
+        "q3": 0.016419731977358396,
+        "min": 0.007941336970382684,
+        "maks": 0.03601933771461495,
+        "jumlah": 52
+      },
+      "selisih_3": {
+        "median": 0.013016361444579995,
+        "q1": 0.010052623616006498,
+        "q3": 0.015751845648619194,
+        "min": 0.007529272795470127,
+        "maks": 0.0329129626733951,
+        "jumlah": 52
+      },
+      "tenang": {
+        "median": 0.008271567091435787,
+        "q1": 0.007789013142164965,
+        "q3": 0.00871586071991574,
+        "min": 0.006707941122429506,
+        "maks": 0.010697635288691857,
+        "jumlah": 52
+      },
+      "sisa_45_menit": {
+        "median": 0.2177416506737218,
+        "q1": 0.17342467453473187,
+        "q3": 0.27847659686634296,
+        "min": 0.13273200764185586,
+        "maks": 0.437481273458541,
+        "jumlah": 52
+      },
+      "autokorelasi_selisih": {
+        "median": 0.4786075111781055,
+        "q1": 0.36916727187559084,
+        "q3": 0.569570545111096,
+        "min": 0.16189351383960074,
+        "maks": 0.7051724157227828,
+        "jumlah": 52
+      },
+      "sensor_allan_minimum_di_satu_sampel": 52,
+      "jumlah_sensor": 52,
+      "noise_pembulatan_adc": 0.0028290163190291665,
+      "rasio_median_sisa_45_menit_terhadap_tenang": 25.29456440569694
+    },
+    "e2": {
+      "tenang": {
+        "sigma_median": 0.008255339121727729,
+        "jendela_ma_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 3.0,
+          "min": 1.0,
+          "maks": 7.0,
+          "jumlah": 50
+        },
+        "sensor_tanpa_filter_terbaik": 34,
+        "sensor_jendela_paling_besar_3": 46,
+        "jumlah_sensor": 50,
+        "rmse_ma_terbaik_per_sensor": 0.008076001070317699,
+        "rmse_butterworth_terbaik_per_sensor": 0.007828408570300264
+      },
+      "selisih_2": {
+        "sigma_median": 0.014150268077448043,
+        "jendela_ma_terbaik": {
+          "median": 3.0,
+          "q1": 3.0,
+          "q3": 3.0,
+          "min": 3.0,
+          "maks": 5.0,
+          "jumlah": 50
+        },
+        "sensor_tanpa_filter_terbaik": 0,
+        "sensor_jendela_paling_besar_3": 44,
+        "jumlah_sensor": 50,
+        "rmse_ma_terbaik_per_sensor": 0.009492836597675474,
+        "rmse_butterworth_terbaik_per_sensor": 0.009379317267594209
+      }
+    },
+    "e3": {
+      "eksponen_jendela_ma": {
+        "median": 0.7076823052241854,
+        "q1": 0.6813598636554998,
+        "q3": 0.7561204973938569,
+        "min": 0.6339637059064033,
+        "maks": 0.9607350952133087,
+        "jumlah": 40,
+        "sensor_di_atas_0p4": 40
+      },
+      "jendela_optimum_per_sensor": {
+        "0.05": {
+          "median": 5.445874509772748,
+          "q1": 4.408951189326308,
+          "q3": 7.060724960430427,
+          "min": 3.0,
+          "maks": 17.839298007813294,
+          "jumlah": 50
+        },
+        "0.1": {
+          "median": 9.17564992337627,
+          "q1": 7.290135397755813,
+          "q3": 11.4188220925998,
+          "min": 4.761925142232273,
+          "maks": 32.28834623509687,
+          "jumlah": 50
+        },
+        "0.2": {
+          "median": 14.40313848185264,
+          "q1": 12.288439850171061,
+          "q3": 17.91256020628133,
+          "min": 8.854015219585802,
+          "maks": 72.81327285806437,
+          "jumlah": 50
+        },
+        "0.5": {
+          "median": 27.54912697544023,
+          "q1": 23.03563980022191,
+          "q3": 35.52849898452889,
+          "min": 16.075528302404923,
+          "maks": 165.35890133886804,
+          "jumlah": 50
+        },
+        "1.0": {
+          "median": 45.67743996925746,
+          "q1": 39.43069330102379,
+          "q3": 59.57558371559159,
+          "min": 26.001698613572803,
+          "maks": 241.0,
+          "jumlah": 50
+        },
+        "2.0": {
+          "median": 80.65390926412306,
+          "q1": 66.98634260594976,
+          "q3": 97.51921127980091,
+          "min": 44.74169657872505,
+          "maks": 241.0,
+          "jumlah": 50
+        }
+      }
+    },
+    "e3b": {
+      "MA": {
+        "rasio_sigma_lama_pada_noise_asli": 8.201943867125431,
+        "rmse_sigma_lama_pada_noise_asli": 0.07019267728458728
+      },
+      "Butterworth": {
+        "rasio_sigma_lama_pada_noise_asli": 7.8668932862390495,
+        "rmse_sigma_lama_pada_noise_asli": 0.06794321822064323
+      }
+    },
+    "e4": {
+      "pipeline_lama": {
+        "rmse_a": 0.12416868261117994,
+        "rmse_b": 0.12537630689145093,
+        "selisih_median_persen": -1.0996593967067128,
+        "ci_bawah": -1.8684386466840586,
+        "ci_atas": -0.49927923200983754,
+        "sensor_b_lebih_baik": 12.0,
+        "jumlah_sensor": 50.0,
+        "p": 5.070202146129077e-06,
+        "p_holm": 5.070202146129077e-06
+      },
+      "bawaan_scipy": {
+        "rmse_a": 0.12161386853741808,
+        "rmse_b": 0.12537630689145093,
+        "selisih_median_persen": -3.317519168158303,
+        "ci_bawah": -4.6094983898405175,
+        "ci_atas": -2.270545469812754,
+        "sensor_b_lebih_baik": 4.0,
+        "jumlah_sensor": 50.0,
+        "p": 9.521272659185342e-13,
+        "p_holm": 7.617018127348274e-12
+      },
+      "sama": {
+        "even": {
+          "rmse_a": 0.1217842508283492,
+          "rmse_b": 0.11684409032890665,
+          "selisih_median_persen": 4.074601813375522,
+          "ci_bawah": 3.958464256531612,
+          "ci_atas": 4.235152839664632,
+          "sensor_b_lebih_baik": 50.0,
+          "jumlah_sensor": 50.0,
+          "p": 1.7763568394002505e-15,
+          "p_holm": 4.440892098500626e-14
+        },
+        "odd": {
+          "rmse_a": 0.13386728600105213,
+          "rmse_b": 0.1283434715878426,
+          "selisih_median_persen": 4.309172674084404,
+          "ci_bawah": 4.028860808844205,
+          "ci_atas": 4.5732006632532824,
+          "sensor_b_lebih_baik": 50.0,
+          "jumlah_sensor": 50.0,
+          "p": 1.7763568394002505e-15,
+          "p_holm": 4.440892098500626e-14
+        },
+        "replicate": {
+          "rmse_a": 0.12416868261117994,
+          "rmse_b": 0.11907402668167658,
+          "selisih_median_persen": 4.060606463745478,
+          "ci_bawah": 3.8836343242413167,
+          "ci_atas": 4.1959170457436175,
+          "sensor_b_lebih_baik": 50.0,
+          "jumlah_sensor": 50.0,
+          "p": 1.7763568394002505e-15,
+          "p_holm": 4.440892098500626e-14
+        },
+        "shrink": {
+          "rmse_a": 0.12225041239960062,
+          "rmse_b": 0.11700592366258643,
+          "selisih_median_persen": 4.209195360996279,
+          "ci_bawah": 4.110500449020137,
+          "ci_atas": 4.393191526333686,
+          "sensor_b_lebih_baik": 50.0,
+          "jumlah_sensor": 50.0,
+          "p": 1.7763568394002505e-15,
+          "p_holm": 4.440892098500626e-14
+        }
+      },
+      "sampel_pertama_dan_terakhir": {
+        "bawaan_scipy": {
+          "awal": 0.5060926150274524,
+          "akhir": 0.33520622515870385
+        },
+        "even": {
+          "awal": 0.19739372871675212,
+          "akhir": 0.24441567589646193
+        }
+      },
+      "bawaan_scipy_tanpa_ujung": {
+        "rmse_a": 0.11844007171394556,
+        "rmse_b": 0.11338190769020354,
+        "selisih_median_persen": 4.4372808381332245,
+        "ci_bawah": 3.9923258892892552,
+        "ci_atas": 4.864771283280707,
+        "sensor_b_lebih_baik": 50,
+        "jumlah_sensor": 50,
+        "p": 1.7763568394002505e-15
+      }
+    },
+    "e5": {
+      "Butterworth | Dari sensor lain (sigma diketahui)": {
+        "min": 19.961127803192614,
+        "maks": 29.340021435586728
+      },
+      "Butterworth | GCV": {
+        "min": 1.715261199156215,
+        "maks": 8.13785768994354
+      },
+      "Butterworth | SURE": {
+        "min": 1.8645053081664087,
+        "maks": 9.232321432053103
+      },
+      "MA | Allan": {
+        "min": 22.883431781186005,
+        "maks": 53.89505731012882
+      },
+      "MA | Dari sensor lain (sigma diketahui)": {
+        "min": 18.276119943477887,
+        "maks": 25.80429093849641
+      },
+      "MA | GCV": {
+        "min": 2.6466751661349597,
+        "maks": 12.462327669925678
+      },
+      "MA | SURE": {
+        "min": 2.144319315962462,
+        "maks": 13.860586666340534
+      },
+      "MA | Sadeghi": {
+        "min": 2.3451141879958004,
+        "maks": 95.53087389231021
+      },
+      "Whittaker | Dari sensor lain (sigma diketahui)": {
+        "min": 19.150904670298008,
+        "maks": 28.850713649113803
+      },
+      "Whittaker | GCV": {
+        "min": 1.7784779373187898,
+        "maks": 7.8200169931656465
+      },
+      "Whittaker | SURE": {
+        "min": 2.0875934279814823,
+        "maks": 8.849444320503398
+      },
+      "jumlah_jendela": 442,
+      "bercelah": {
+        "Butterworth | Dari sensor lain (sigma diketahui)": {
+          "min": 18.414772930447363,
+          "maks": 26.807299287315356
+        },
+        "Butterworth | GCV": {
+          "min": 1.8958487033721272,
+          "maks": 8.598921720083974
+        },
+        "Butterworth | GCV, celah dianggap data": {
+          "min": 20.71066728111758,
+          "maks": 271.00903976185907
+        },
+        "MA | Dari sensor lain (sigma diketahui)": {
+          "min": 18.427326493843466,
+          "maks": 27.27962219907195
+        },
+        "MA | GCV": {
+          "min": 2.6623247972296538,
+          "maks": 12.139034359255573
+        },
+        "MA | GCV, celah dianggap data": {
+          "min": 18.710526918499237,
+          "maks": 264.3849978975873
+        }
+      }
+    },
+    "e6": {
+      "selisih_min_persen": -24.40605335762681,
+      "selisih_maks_persen": 4.705363119055791
+    },
+    "e7": {
+      "p_spektrum": {
+        "median": 2.733189586112444,
+        "q1": 2.5458106386278496,
+        "q3": 3.0045594908883717,
+        "min": 1.3706376032143885,
+        "maks": 3.3336832319270635,
+        "jumlah": 50
+      },
+      "p_dari_pangkat_jendela": {
+        "median": 2.826126900779897,
+        "q1": 2.645081051093655,
+        "q3": 2.935306446244115
+      },
+      "galat_mutlak_rata2_poin_persen": 0.5532823043242985,
+      "jumlah_perbandingan": 24,
+      "tanda_sama": 23
+    },
+    "e8": {
+      "noise_malam": {
+        "median": 0.006721013232869426,
+        "q1": 0.006369552270681802,
+        "q3": 0.007090566911297389,
+        "min": 0.005937567624988876,
+        "maks": 0.009950646305941814,
+        "jumlah": 42
+      },
+      "jam_kerja": {
+        "hari_kerja": 0.018692743539050368,
+        "akhir_pekan": 0.008403281153467489
+      },
+      "per_jam": {
+        "min": 0.00654762655816282,
+        "maks": 0.015462553978574428
+      },
+      "korelasi_tambahan_jam_kerja": {
+        "jeda_1": {
+          "median": -0.45831009729064276,
+          "q1": -0.5282046234916364,
+          "q3": -0.40747307883325434,
+          "min": -0.8798901697240868,
+          "maks": -0.14516906726272924,
+          "jumlah": 42
+        },
+        "jeda_2": {
+          "median": 0.0380315853666696,
+          "q1": -0.04169489001584014,
+          "q3": 0.1900208987932958,
+          "min": -0.24720516734157477,
+          "maks": 0.8337165233529665,
+          "jumlah": 42
+        }
+      },
+      "malam": {
+        "jumlah_sensor": 42,
+        "jumlah_rekaman": 407,
+        "jendela_terbaik": {
+          "median": 3.0,
+          "q1": 3.0,
+          "q3": 5.0,
+          "min": 1.0,
+          "maks": 7.0,
+          "jumlah": 42
+        },
+        "sensor_tanpa_ma_terbaik": 1,
+        "rmse_tanpa_ma": 0.006721013232869425,
+        "rmse_terbaik": 0.004402486836360698
+      },
+      "siang": {
+        "jumlah_sensor": 40,
+        "jumlah_rekaman": 415,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 40
+        },
+        "sensor_tanpa_ma_terbaik": 38,
+        "rmse_tanpa_ma": 0.006721013232869426,
+        "rmse_terbaik": 0.006575736070166064
+      },
+      "semua": {
+        "jumlah_sensor": 42,
+        "jumlah_rekaman": 1675,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 42
+        },
+        "sensor_tanpa_ma_terbaik": 37,
+        "rmse_tanpa_ma": 0.006721013232869425,
+        "rmse_terbaik": 0.006548304862837053
+      }
+    }
+  },
+  "lingkungan": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "cubems": {
+    "jendela_per_sensor": {
+      "median": 248.0,
+      "min": 179,
+      "maks": 285
+    },
+    "jumlah_hari": 76,
+    "jumlah_jendela": 5433,
+    "jumlah_sensor": 23,
+    "kelengkapan_rata2": 0.9752310980223735,
+    "perbaikan_desimal": {
+      "jumlah_nilai": 2309172.0,
+      "nilai_ambigu": 415304.0,
+      "nilai_diperbaiki": 203263.0,
+      "pecahan_01_sampai_09": 0.0,
+      "rasio_pecahan_puluhan_terhadap_lain": 1.9970923103309541
+    },
+    "periode_s": 60.0,
+    "sampel_per_jendela": 360,
+    "e1": {
+      "selisih_1": {
+        "median": 0.02354650858952776,
+        "q1": 0.019520319525254223,
+        "q3": 0.027730543766679328,
+        "min": 0.010007697622772123,
+        "maks": 0.058980501923720806,
+        "jumlah": 23
+      },
+      "selisih_2": {
+        "median": 0.004252797924689005,
+        "q1": 0.004070468592323094,
+        "q3": 0.004673080771217109,
+        "min": 0.003437504004017243,
+        "maks": 0.006840883289887894,
+        "jumlah": 23
+      },
+      "selisih_3": {
+        "median": 0.0037807670187223422,
+        "q1": 0.003684811790883014,
+        "q3": 0.004063839634003665,
+        "min": 0.0031424798353187305,
+        "maks": 0.004387663871114615,
+        "jumlah": 23
+      },
+      "tenang": {
+        "median": 0.0031337466599876047,
+        "q1": 0.003065766263172784,
+        "q3": 0.0032034191487826523,
+        "min": 0.002987910204471779,
+        "maks": 0.0034067417875414388,
+        "jumlah": 23
+      },
+      "sisa_45_menit": {
+        "median": 0.1880477522573542,
+        "q1": 0.15667381986769358,
+        "q3": 0.22110261779126722,
+        "min": 0.07496233975057089,
+        "maks": 0.5127652184036937,
+        "jumlah": 23
+      },
+      "autokorelasi_selisih": {
+        "median": 0.937640183414001,
+        "q1": 0.9248318905777638,
+        "q3": 0.9586466520428762,
+        "min": 0.7284674716608474,
+        "maks": 0.9798765369938459,
+        "jumlah": 23
+      },
+      "sensor_allan_minimum_di_satu_sampel": 23,
+      "jumlah_sensor": 23,
+      "noise_pembulatan_adc": 0.002886751345948129,
+      "rasio_median_sisa_45_menit_terhadap_tenang": 60.00732435024089
+    },
+    "e2": {
+      "tenang": {
+        "sigma_median": 0.003133746659987597,
+        "jendela_ma_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_filter_terbaik": 22,
+        "sensor_jendela_paling_besar_3": 23,
+        "jumlah_sensor": 23,
+        "rmse_ma_terbaik_per_sensor": 0.003133746659987597,
+        "rmse_butterworth_terbaik_per_sensor": 0.0028685477103304532
+      },
+      "selisih_2": {
+        "sigma_median": 0.004252797924689007,
+        "jendela_ma_terbaik": {
+          "median": 3.0,
+          "q1": 1.0,
+          "q3": 3.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_filter_terbaik": 7,
+        "sensor_jendela_paling_besar_3": 23,
+        "jumlah_sensor": 23,
+        "rmse_ma_terbaik_per_sensor": 0.003999227977221505,
+        "rmse_butterworth_terbaik_per_sensor": 0.003085452996842802
+      }
+    },
+    "e3": {
+      "eksponen_jendela_ma": {
+        "median": 0.5470082239173879,
+        "q1": 0.535436718525567,
+        "q3": 0.5759874525754538,
+        "min": 0.5069831919222992,
+        "maks": 0.6201613889452159,
+        "jumlah": 22,
+        "sensor_di_atas_0p4": 22
+      },
+      "jendela_optimum_per_sensor": {
+        "0.05": {
+          "median": 6.525542079539442,
+          "q1": 5.9496613939231935,
+          "q3": 7.5536068692368925,
+          "min": 4.051295219526022,
+          "maks": 8.849260702844305,
+          "jumlah": 23
+        },
+        "0.1": {
+          "median": 9.78430590075394,
+          "q1": 8.429845992980212,
+          "q3": 10.86558510528422,
+          "min": 5.768329924826205,
+          "maks": 12.931487002186088,
+          "jumlah": 23
+        },
+        "0.2": {
+          "median": 14.3071010923061,
+          "q1": 12.033720883772308,
+          "q3": 15.472287243952117,
+          "min": 8.149512264707594,
+          "maks": 19.220225935435632,
+          "jumlah": 23
+        },
+        "0.5": {
+          "median": 22.88907623917486,
+          "q1": 19.050396029294234,
+          "q3": 26.044121139997497,
+          "min": 12.761735311533311,
+          "maks": 38.00376245021408,
+          "jumlah": 23
+        },
+        "1.0": {
+          "median": 34.74231879012641,
+          "q1": 29.129368296510165,
+          "q3": 38.89571950724938,
+          "min": 18.074949740467392,
+          "maks": 77.92130860557846,
+          "jumlah": 23
+        },
+        "2.0": {
+          "median": 51.93478709350937,
+          "q1": 46.66070655236781,
+          "q3": 59.050235050174535,
+          "min": 26.815239602796648,
+          "maks": 171.0,
+          "jumlah": 23
+        }
+      }
+    },
+    "e3b": {
+      "MA": {
+        "rasio_sigma_lama_pada_noise_asli": 19.525567214810298,
+        "rmse_sigma_lama_pada_noise_asli": 0.059978407486140986
+      },
+      "Butterworth": {
+        "rasio_sigma_lama_pada_noise_asli": 13.871323888807723,
+        "rmse_sigma_lama_pada_noise_asli": 0.04424183295804614
+      }
+    },
+    "e4": {
+      "pipeline_lama": {
+        "rmse_a": 0.1348268593784355,
+        "rmse_b": 0.13819224215577391,
+        "selisih_median_persen": -3.0327328056431337,
+        "ci_bawah": -3.23066484096615,
+        "ci_atas": -2.6959769670386384,
+        "sensor_b_lebih_baik": 2.0,
+        "jumlah_sensor": 23.0,
+        "p": 6.031990051269531e-05,
+        "p_holm": 0.0004222393035888672
+      },
+      "bawaan_scipy": {
+        "rmse_a": 0.1315114097267696,
+        "rmse_b": 0.13819224215577391,
+        "selisih_median_persen": -6.365804973655709,
+        "ci_bawah": -7.273580749334296,
+        "ci_atas": -3.2998703304310992,
+        "sensor_b_lebih_baik": 2.0,
+        "jumlah_sensor": 23.0,
+        "p": 1.1920928955078125e-06,
+        "p_holm": 1.430511474609375e-05
+      },
+      "sama": {
+        "even": {
+          "rmse_a": 0.1327458825875616,
+          "rmse_b": 0.12615136809703226,
+          "selisih_median_persen": 5.476314171739694,
+          "ci_bawah": 4.699311851926959,
+          "ci_atas": 5.693334383276316,
+          "sensor_b_lebih_baik": 23.0,
+          "jumlah_sensor": 23.0,
+          "p": 2.384185791015625e-07,
+          "p_holm": 5.9604644775390625e-06
+        },
+        "odd": {
+          "rmse_a": 0.1454597564021213,
+          "rmse_b": 0.13941502600101974,
+          "selisih_median_persen": 4.402286226597434,
+          "ci_bawah": 4.151182475656316,
+          "ci_atas": 4.535675521514683,
+          "sensor_b_lebih_baik": 23.0,
+          "jumlah_sensor": 23.0,
+          "p": 2.384185791015625e-07,
+          "p_holm": 5.9604644775390625e-06
+        },
+        "replicate": {
+          "rmse_a": 0.1348268593784355,
+          "rmse_b": 0.12805738921769436,
+          "selisih_median_persen": 5.166733911976617,
+          "ci_bawah": 4.828686064829215,
+          "ci_atas": 5.355535846494688,
+          "sensor_b_lebih_baik": 23.0,
+          "jumlah_sensor": 23.0,
+          "p": 2.384185791015625e-07,
+          "p_holm": 5.9604644775390625e-06
+        },
+        "shrink": {
+          "rmse_a": 0.1323097192293491,
+          "rmse_b": 0.1252567844103045,
+          "selisih_median_persen": 5.528492971875527,
+          "ci_bawah": 5.052372832897883,
+          "ci_atas": 5.776087980750831,
+          "sensor_b_lebih_baik": 23.0,
+          "jumlah_sensor": 23.0,
+          "p": 2.384185791015625e-07,
+          "p_holm": 5.9604644775390625e-06
+        }
+      },
+      "sampel_pertama_dan_terakhir": {
+        "bawaan_scipy": {
+          "awal": 0.5013463760672965,
+          "akhir": 0.4096200751165895
+        },
+        "even": {
+          "awal": 0.214537244775664,
+          "akhir": 0.21343971241781662
+        }
+      },
+      "bawaan_scipy_tanpa_ujung": {
+        "rmse_a": 0.12772914556842505,
+        "rmse_b": 0.12153827064866866,
+        "selisih_median_persen": 4.912156964381323,
+        "ci_bawah": 4.6740418294590125,
+        "ci_atas": 5.297439287425597,
+        "sensor_b_lebih_baik": 23,
+        "jumlah_sensor": 23,
+        "p": 2.384185791015625e-07
+      }
+    },
+    "e5": {
+      "Butterworth | Dari sensor lain (sigma diketahui)": {
+        "min": 25.15260282709424,
+        "maks": 33.61322885125632
+      },
+      "Butterworth | GCV": {
+        "min": 2.2636896783214455,
+        "maks": 12.060524520894678
+      },
+      "Butterworth | SURE": {
+        "min": 2.9597256916188863,
+        "maks": 15.104144214135463
+      },
+      "MA | Allan": {
+        "min": 45.6302569407524,
+        "maks": 107.48655576807363
+      },
+      "MA | Dari sensor lain (sigma diketahui)": {
+        "min": 24.770716935558767,
+        "maks": 33.22939507501464
+      },
+      "MA | GCV": {
+        "min": 2.866445227175296,
+        "maks": 17.601310988650674
+      },
+      "MA | SURE": {
+        "min": 3.2064869617012937,
+        "maks": 21.17087654781715
+      },
+      "MA | Sadeghi": {
+        "min": 4.054704676530596,
+        "maks": 74.7663214523701
+      },
+      "Whittaker | Dari sensor lain (sigma diketahui)": {
+        "min": 23.025617566788092,
+        "maks": 32.4856407345723
+      },
+      "Whittaker | GCV": {
+        "min": 2.36865808716038,
+        "maks": 10.86718881841664
+      },
+      "Whittaker | SURE": {
+        "min": 3.0816215266998404,
+        "maks": 16.44416519686638
+      },
+      "jumlah_jendela": 230,
+      "bercelah": {
+        "Butterworth | Dari sensor lain (sigma diketahui)": {
+          "min": 24.913309470654752,
+          "maks": 31.166872416703573
+        },
+        "Butterworth | GCV": {
+          "min": 2.321148572148801,
+          "maks": 11.841354665508241
+        },
+        "Butterworth | GCV, celah dianggap data": {
+          "min": 2.6990358700115014,
+          "maks": 17.47374940342641
+        },
+        "MA | Dari sensor lain (sigma diketahui)": {
+          "min": 24.66684788718092,
+          "maks": 30.83605247710981
+        },
+        "MA | GCV": {
+          "min": 3.226460980977519,
+          "maks": 18.117227797822324
+        },
+        "MA | GCV, celah dianggap data": {
+          "min": 3.2816082001521973,
+          "maks": 22.432846258579154
+        }
+      }
+    },
+    "e6": {
+      "selisih_min_persen": -29.79044933432074,
+      "selisih_maks_persen": 7.002861946309418
+    },
+    "e7": {
+      "p_spektrum": {
+        "median": 4.0464152207878445,
+        "q1": 3.8500688512047474,
+        "q3": 4.167778069464903,
+        "min": 3.5667129846834675,
+        "maks": 4.297381451636396,
+        "jumlah": 23
+      },
+      "p_dari_pangkat_jendela": {
+        "median": 3.6562521595690867,
+        "q1": 3.472297861797609,
+        "q3": 3.7352686709783436
+      },
+      "galat_mutlak_rata2_poin_persen": 1.9427206645867905,
+      "jumlah_perbandingan": 24,
+      "tanda_sama": 19
+    },
+    "e8": {
+      "noise_malam": {
+        "median": 0.0026724681311453926,
+        "q1": 0.0024998650309549075,
+        "q3": 0.00267246813114563,
+        "min": 0.002314425292376644,
+        "maks": 0.0031337466599876047,
+        "jumlah": 23
+      },
+      "jam_kerja": {
+        "hari_kerja": 0.003895758278303854,
+        "akhir_pekan": 0.0030177994119093866
+      },
+      "per_jam": {
+        "min": 0.002415805522155747,
+        "maks": 0.004278036366075778
+      },
+      "korelasi_tambahan_jam_kerja": {
+        "jeda_1": {
+          "median": -0.043660228660852424,
+          "q1": -0.29175221568356136,
+          "q3": 0.18033433362009454,
+          "min": -0.48939298448069857,
+          "maks": 0.7177828221770439,
+          "jumlah": 22
+        },
+        "jeda_2": {
+          "median": 0.3885673016131519,
+          "q1": 0.3191346986664944,
+          "q3": 0.4797639044305394,
+          "min": 0.18731155551820633,
+          "maks": 0.6743520117530037,
+          "jumlah": 22
+        }
+      },
+      "malam": {
+        "jumlah_sensor": 23,
+        "jumlah_rekaman": 1367,
+        "jendela_terbaik": {
+          "median": 3.0,
+          "q1": 3.0,
+          "q3": 3.0,
+          "min": 1.0,
+          "maks": 3.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_ma_terbaik": 3,
+        "rmse_tanpa_ma": 0.0026724681311453904,
+        "rmse_terbaik": 0.001893615088859917
+      },
+      "siang": {
+        "jumlah_sensor": 23,
+        "jumlah_rekaman": 1328,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 1.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_ma_terbaik": 23,
+        "rmse_tanpa_ma": 0.0026724681311453904,
+        "rmse_terbaik": 0.0026724681311453904
+      },
+      "semua": {
+        "jumlah_sensor": 23,
+        "jumlah_rekaman": 5433,
+        "jendela_terbaik": {
+          "median": 1.0,
+          "q1": 1.0,
+          "q3": 1.0,
+          "min": 1.0,
+          "maks": 1.0,
+          "jumlah": 23
+        },
+        "sensor_tanpa_ma_terbaik": 23,
+        "rmse_tanpa_ma": 0.0026724681311453887,
+        "rmse_terbaik": 0.0026724681311453887
+      }
+    }
+  }
+}
