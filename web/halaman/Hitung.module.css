@@ -1,13 +1,21 @@
 .cara {
   display: grid;
-  gap: 24px;
-  padding-top: 72px;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: start;
+  margin-top: 64px;
+  padding-top: 44px;
+  border-top: 1px solid var(--garis);
+}
+
+.cara h2 {
+  font-size: 1.75rem;
 }
 
 .cara dl {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
-  gap: 24px 56px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 26px 40px;
 }
 
 .cara dt {
@@ -15,5 +23,14 @@
 }
 
 .cara dd {
-  max-width: 54ch;
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1000px) {
+  .cara {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px;
+    padding-top: 36px;
+  }
 }

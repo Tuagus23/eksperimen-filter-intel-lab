@@ -19,10 +19,11 @@ export const RUJUKAN = {
 export function Rujukan({ bahasa }: { bahasa: Bahasa }) {
   return (
     <>
-      <Kepala bahasa={bahasa} halaman="rujukan">
+      <Kepala bahasa={bahasa} halaman="rujukan" />
+      <main id="isi">
         <JudulHalaman judul={RUJUKAN[bahasa].judul}><p>{RUJUKAN[bahasa].pengantar}</p></JudulHalaman>
-      </Kepala>
-      <main id="isi" className="wadah"><DaftarRujukan bahasa={bahasa} /></main>
+        <div className="wadah"><DaftarRujukan bahasa={bahasa} /></div>
+      </main>
       <Penutup bahasa={bahasa} halaman="rujukan" />
     </>
   );

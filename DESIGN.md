@@ -2,37 +2,49 @@
 name: Jadwal Bukti
 description: Hasil penelitian dibaca seperti jadwal kereta, dari nomor bagian naskah sampai ke datanya.
 colors:
-  kuning-jadwal: "#ffce00"
-  kuning-tua: "#f0b800"
-  kuning-muda: "#fff1b8"
+  kuning-rambu: "#ffce00"
+  kuning-tua: "#f2b900"
+  kuning-muda: "#fff2bf"
   tinta: "#17140b"
-  tinta-redup: "#5a5646"
-  tinta-di-kuning: "#4d4200"
+  tinta-redup: "#5c584a"
+  tinta-tanda: "#8a8676"
   kertas: "#ffffff"
-  abu: "#f4f4f1"
-  garis: "#dbdad3"
-  garis-tegas: "#8d8a7c"
-  merah-ma: "#c8102e"
-  biru-butterworth: "#0054b4"
+  panel: "#f6f5f1"
+  panel-dalam: "#e8e6de"
+  garis: "#dcd9cf"
+  ma-1: "#ffebea"
+  ma-2: "#ffcecf"
+  ma-3: "#fba7a9"
+  ma-4: "#f16f78"
+  merah-ma: "#cf2845"
+  ma-6: "#920528"
+  ma-7: "#5a0416"
+  bw-1: "#e8f1fe"
+  bw-2: "#c8defd"
+  bw-3: "#9dc4f8"
+  bw-4: "#69a0eb"
+  biru-butterworth: "#2573d2"
+  bw-6: "#044b97"
+  bw-7: "#022c5e"
 typography:
   display:
     fontFamily: '"Sofia Sans", "Segoe UI", sans-serif'
-    fontSize: "clamp(2.375rem, 5.1vw, 4.125rem)"
+    fontSize: "3.375rem"
     fontWeight: 780
-    lineHeight: 1
+    lineHeight: 1.02
     letterSpacing: "-0.032em"
   headline:
     fontFamily: '"Sofia Sans", "Segoe UI", sans-serif'
-    fontSize: "2.125rem"
+    fontSize: "2rem"
     fontWeight: 750
     lineHeight: 1.12
     letterSpacing: "-0.018em"
   title:
     fontFamily: '"Sofia Sans", "Segoe UI", sans-serif'
-    fontSize: "1.375rem"
-    fontWeight: 750
-    lineHeight: 1.25
-    letterSpacing: "-0.01em"
+    fontSize: "1.1875rem"
+    fontWeight: 700
+    lineHeight: 1.35
+    letterSpacing: "-0.008em"
   body:
     fontFamily: '"Sofia Sans", "Segoe UI", sans-serif'
     fontSize: "1.0625rem"
@@ -50,10 +62,10 @@ typography:
     lineHeight: 1.2
     fontFeature: '"tnum" 1'
 rounded:
-  sm: "3px"
-  md: "4px"
-  lg: "6px"
-  xl: "8px"
+  sm: "4px"
+  md: "6px"
+  lg: "8px"
+  xl: "12px"
 components:
   tombol:
     backgroundColor: "{colors.tinta}"
@@ -61,69 +73,87 @@ components:
     rounded: "{rounded.md}"
     padding: "0 22px"
     height: "48px"
-  tombol-tipis:
-    backgroundColor: "transparent"
+  tombol-di-bidang-gelap:
+    backgroundColor: "{colors.kuning-rambu}"
     textColor: "{colors.tinta}"
     rounded: "{rounded.md}"
-    padding: "0 14px"
-    height: "40px"
-  segmen-terpilih:
-    backgroundColor: "{colors.kuning-jadwal}"
+    padding: "0 22px"
+    height: "48px"
+  tombol-tipis:
+    backgroundColor: "{colors.kertas}"
     textColor: "{colors.tinta}"
     rounded: "{rounded.md}"
     padding: "0 14px"
     height: "38px"
-  nomor-bagian:
-    backgroundColor: "{colors.kuning-jadwal}"
+  segmen:
+    backgroundColor: "{colors.panel-dalam}"
+    textColor: "{colors.tinta-redup}"
+    rounded: "{rounded.lg}"
+    padding: "2px"
+  segmen-terpilih:
+    backgroundColor: "{colors.kertas}"
     textColor: "{colors.tinta}"
     rounded: "{rounded.md}"
+    padding: "0 11px"
+    height: "34px"
+  bingkai-grafik:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.xl}"
+    padding: "22px 24px 20px"
+  papan-klaim:
+    backgroundColor: "{colors.tinta}"
+    textColor: "{colors.kertas}"
+    rounded: "{rounded.xl}"
+    padding: "26px 28px 20px"
+  nomor-bagian:
+    backgroundColor: "{colors.kuning-rambu}"
+    textColor: "{colors.tinta}"
+    rounded: "{rounded.sm}"
   panel-asal-angka:
     backgroundColor: "{colors.kertas}"
     textColor: "{colors.tinta}"
     rounded: "{rounded.lg}"
     padding: "16px 18px 18px"
     width: "380px"
-  kaki-bagian:
-    backgroundColor: "{colors.abu}"
-    textColor: "{colors.tinta}"
-    rounded: "{rounded.xl}"
-    padding: "22px 24px 20px"
 ---
 
 # Design System: Jadwal Bukti
 
 ## Overview
 
-**Creative North Star: "Jadwal keberangkatan"**
+**Creative North Star: "Peron stasiun"**
 
-Reviewer memperlakukan halaman ini seperti jadwal di stasiun: cari nomor bagian naskah, baca barisnya, lalu ikuti jalurnya sampai ke data. Papan klaim memenuhi layar pertama dengan kuning jadwal dan tinta hitam. Bukti di bawahnya duduk di kertas putih, tenang, dengan kolom bacaan yang sempit dan gambar yang lebar.
+Reviewer memperlakukan halaman ini seperti stasiun: papan keberangkatan memberi tahu ke mana harus pergi, rambu kuning menunjukkan jalannya, dan peta jalur menandai letaknya sekarang. Halamannya sendiri putih dan tenang, supaya grafik dan angkanya yang berbicara.
 
-Dunianya berhenti di bingkai: warna, huruf, nomor perhentian, dan garis lintas. Navigasi, tombol, tabel, dan formulirnya tetap bentuk standar yang sudah dikenal pembaca.
+Penjelasan dan buktinya selalu berdampingan. Pembaca tidak perlu menggulir untuk mencocokkan kalimat dengan grafiknya. Navigasi, tombol, tabel, dan formulirnya memakai bentuk standar yang sudah dikenal.
 
 **Key Characteristics:**
-- Kuning menandai klaim dan letak pembaca; putih memuat bukti.
-- Merah selalu Moving Average, biru selalu Butterworth.
-- Angka bergaris titik selalu bisa ditekan untuk melihat asalnya.
+- Satu warna, satu arti: kuning menunjuk arah, merah Moving Average, biru Butterworth.
+- Teks di atas kertas putih, bukti di dalam bingkai abu-abu hangat.
+- Setiap grafik punya judul, keterangan satuan, dan cara membaca yang tidak bergantung pada warna saja.
 - Terpisah dari web proyek lama ("Meja Ukur", hijau teal), dalam nama maupun rupa.
 
 ## Colors
 
-Satu kuning jenuh, tinta kecokelatan, dan dua warna data.
+Putih dan tinta sebagai dasar, satu kuning untuk petunjuk, dan dua rona untuk data.
 
 ### Primary
-- **Kuning Jadwal** (kuning-jadwal): kepala halaman, papan klaim, kaki halaman, nomor bagian, pilihan yang aktif, dan titik sensor. Kuning tua untuk baris yang disentuh, kuning muda untuk sorotan di atas putih.
+- **Kuning Rambu** (kuning-rambu): strip atas 60 px, nomor bagian, perhentian yang sedang dibaca, nomor dan bulatan di papan klaim, serta tombol di bidang gelap. Kuning muda hanya untuk angka yang disentuh.
 
 ### Secondary
-- **Merah MA** (merah-ma) dan **Biru Butterworth** (biru-butterworth): hanya untuk data kedua filter dan untuk menyatakan siapa yang unggul.
+- **Merah MA** (merah-ma) dan **Biru Butterworth** (biru-butterworth): data kedua filter, dan siapa yang unggul. Tangga ma-1 sampai ma-7 dan bw-1 sampai bw-7 dipakai saat selisih atau kerugiannya bertingkat: makin gelap, makin besar.
 
 ### Neutral
-- **Tinta** (tinta): teks, garis tegas, tombol. Di atas kuning, teks sekunder memakai tinta-di-kuning; di atas putih, tinta-redup.
-- **Kertas** dan **Abu** (kertas, abu): bidang bukti dan bidang catatan.
-- **Garis** dan **Garis Tegas** (garis, garis-tegas): garis bantu bagan, dan deret pembanding yang bukan MA atau Butterworth.
+- **Tinta** (tinta): teks, garis nol, tombol utama, papan klaim, kaki halaman.
+- **Tinta Redup** (tinta-redup): keterangan, label sumbu. **Tinta Tanda** (tinta-tanda): deret pembanding dan titik bacaan.
+- **Kertas** (kertas): halaman dan bidang gambar. **Panel** (panel): bingkai grafik. **Panel Dalam** (panel-dalam): rel pilihan dan wilayah khusus di dalam grafik.
 
 ### Named Rules
-**Aturan Dua Filter.** Merah dan biru tidak dipakai untuk dataset, perlakuan ujung, atau hiasan. Jika semua garis di satu bagan milik Butterworth, bedakan dengan biru, tinta, abu-abu, dan pola garis.
-**Aturan Teks Tinta.** Teks selalu memakai warna tinta; warna data hadir sebagai garis atau titik di sebelahnya.
+**Aturan Penunjuk Arah.** Kuning hanya menjawab "di mana" dan "ke mana". Kuning tidak pernah menjadi warna data, warna pilihan aktif, atau latar bidang besar.
+**Aturan Dua Filter.** Merah dan biru tidak dipakai untuk dataset, waktu, atau hiasan. Siang dan malam pada galat MA memakai dua tingkat merah, karena keduanya galat MA.
+**Aturan Dataset.** Intel Lab bertanda penuh, CU-BEMS bertanda kosong. Bedanya bentuk, bukan warna.
+**Aturan Teks Tinta.** Teks memakai warna tinta; warna data hadir sebagai garis, titik, atau petak di sebelahnya.
 
 ## Typography
 
@@ -131,53 +161,61 @@ Satu kuning jenuh, tinta kecokelatan, dan dua warna data.
 **Label dan Angka:** Sofia Sans Condensed dengan angka selebar sama, seperti kolom jadwal.
 
 ### Hierarchy
-- **Display** (780, 38–66 px, 1): judul halaman hasil, dua kalimat.
-- **Headline** (750, 34 px, ponsel 28 px): klaim tiap bagian, didahului nomor bagian dalam kotak kuning.
-- **Title** (750, 22 px): judul di dalam bagian.
-- **Body** (400, 17 px, 1,6): kolom bacaan paling lebar 58ch, sekitar 75 huruf.
-- **Angka tabel** (ramping, 18 px): semua sel angka dan teks sumbu bagan (15 px).
+- **Display** (780, 54 px, ponsel 38 px): judul halaman hasil, tiap kalimat mulai di baris baru.
+- **Headline** (750, 32 px, ponsel 26 px): klaim tiap bagian, didahului nomor bagian.
+- **Title** (700, 19 px): judul grafik; di bawahnya keterangan satuan 15 px.
+- **Body** (400, 17 px, 1,6): kolom penjelasan 340 px di samping grafik.
+- **Angka tabel** (ramping, 17–18 px) dan teks sumbu (ramping, 15 px).
 
 ## Layout
 
-Isi selebar 1240 px dengan tepi `clamp(16px, 4vw, 40px)`. Halaman hasil dan metode memakai rel 200 px di kiri dan isi di kanan; di bawah 1080 px rel berubah menjadi pilihan bagian yang menempel di atas layar. Jarak antarbagian 88 px (ponsel 64 px), lebih besar di atas judul daripada di bawahnya. Bagan mengukur lebarnya sendiri. Di bawah 640 px semua tabel hasil muat tanpa digeser; hanya daftar sensor yang bergulir mendatar dengan kolom pertama menempel.
+Isi selebar 1240 px dengan tepi `clamp(16px, 4vw, 40px)`. Semua halaman memakai kisi yang sama: 340 px untuk penjelasan, sisanya untuk bukti, jarak 48 px. Penjelasan menempel selama grafiknya masih terlihat. Di bawah 1000 px keduanya bertumpuk.
+
+Peta jalur mendatar menempel di atas isi; di bawah 1090 px berubah menjadi satu pilihan bagian. Bagian dipisahkan garis tipis dengan jarak 64 px di atas dan 44 px di bawahnya.
+
+Isi bingkai mengikuti lebar bingkainya (`@container panel`), bukan lebar layar. Di bawah 620 px bacaan pindah ke bawah grafik dan tabel memakai susunan rapat.
 
 ## Elevation & Depth
 
-Tidak ada bayangan. Kedalaman berasal dari bidang warna, garis tinta 1,5–3 px, dan satu panel mengambang bergaris tinta untuk asal angka.
+Tidak ada bayangan. Kedalaman berasal dari bidang: kertas putih, panel abu-abu hangat, dan papan hitam. Hanya panel asal angka dan keterangan grafik yang mengambang.
 
 ## Shapes
 
-Sudut kecil seperti papan rambu: 3–4 px untuk kontrol, 6 px untuk panel, 8 px untuk bidang catatan. Lingkaran hanya untuk perhentian, titik data, dan kenop.
+Sudut 4 px untuk petak, 6 px untuk kontrol, 8 px untuk rel pilihan dan keterangan, 12 px untuk bingkai dan papan. Di ponsel bingkai dan papan memenuhi lebar layar tanpa sudut. Lingkaran hanya untuk perhentian, titik data, dan kenop. Batang membulat hanya di ujung datanya.
 
 ## Components
 
 ### Buttons
-Hitam di atas kuning maupun putih, tinggi 48 px. Versi tipis bergaris tinta 1,5 px untuk tindakan kedua. Fokus papan ketik selalu terlihat: biru di atas putih, tinta di atas kuning.
+Hitam di atas putih, kuning di atas bidang gelap, tinggi 48 px. Versi tipis berlatar putih dengan garis abu-abu yang menjadi tinta saat disentuh.
 
 ### Segmented control
-Satu baris pilihan di bidang abu-abu; penanda kuning meluncur ke pilihan baru (Animate UI `ToggleGroup`). Dataset yang dipilih berlaku untuk semua gambar.
+Rel abu-abu; pilihan aktif berupa kertas putih bergaris tinta yang meluncur ke pilihan baru. Dataset yang dipilih berlaku untuk semua gambar.
 
-### Papan jadwal
-Baris klaim setinggi sekitar 46 px dengan garis tipis. Seluruh baris menuju buktinya, sedangkan angkanya membuka panel asal. Bulatan penuh berarti bisa dihitung ulang di peramban, bulatan kosong berarti dari tabel Python.
+### Bingkai grafik
+Judul menyebut apa yang digambar, keterangan menyebut satuannya, kendali duduk di kanan selama muat, dan cara membaca ada di kaki. Garis bantu 1 px pejal; garis putus hanya untuk ambang dan median yang diberi nama. Setiap grafik garis dan batang punya keterangan saat disentuh, dan angkanya selalu tersedia juga sebagai tabel atau label.
 
-### Rel
-Garis tinta dengan perhentian bulat; bulatan kuning besar meluncur ke bagian yang sedang dibaca. Bentuk yang sama dipakai untuk kemajuan perhitungan.
+### Papan klaim
+Papan keberangkatan hitam: nomor kuning, klaim putih, angka ramping. Seluruh baris menuju buktinya, angkanya membuka panel asal. Bulatan penuh berarti bisa dihitung ulang di peramban, bulatan kosong berarti dari tabel Python.
 
-### Asal angka
-Setiap angka di teks berasal dari `web/lib/angka.ts` dan membawa nama tabel, baris, dan kolomnya.
+### Peta jalur
+Ruas yang sudah dilewati bergaris tinta, penanda kuning meluncur ke bagian yang sedang dibaca. Bentuk yang sama dipakai untuk kemajuan perhitungan.
+
+### Petak warna
+Tabel yang selnya diberi tangga merah atau biru. Angkanya selalu tertulis di petak, dengan kontras teks sedikitnya 4,5 banding 1.
 
 ### Gerak
-Pegas dari token Animate UI. Tanda di bagan bergerak dengan `spring.progress`, yang tidak pernah melewati nilai tujuannya. Teks yang berganti di tempat memakai `transition.swap`. Saat pengguna meminta gerak dikurangi, semuanya langsung di tempat.
+Pegas dari token Animate UI. Gerak khasnya satu: batang semua sensor berbalik bersama saat perlakuan ujung diganti. Tanda di grafik bergerak dengan `spring.progress`, yang tidak pernah melewati nilai tujuannya. Saat pengguna meminta gerak dikurangi, semuanya langsung di tempat.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** tulis klaim beserta syaratnya, misalnya "pada derau 0,5 °C".
 - **Do** ambil angka dari tabel lewat `A("kunci")`.
-- **Do** letakkan batasan di sebelah hasilnya, di bidang abu-abu tiap bagian.
+- **Do** pakai `tangga()` di `web/lib/warna.ts` untuk petak warna, supaya teksnya pasti terbaca.
+- **Do** beri semua batang di satu tabel skala yang sama.
 
 ### Don't:
 - **Don't** mengetik angka hasil langsung di teks.
 - **Don't** memakai merah atau biru untuk hal selain kedua filter.
-- **Don't** memakai kuning sebagai warna garis atau teks di atas putih; isi titiknya dengan kuning dan beri garis tinta.
+- **Don't** memakai kuning untuk data, pilihan aktif, atau latar satu layar penuh.
 - **Don't** menampilkan nama penulis, kampus, atau tautan akun selama naskah ditelaah.

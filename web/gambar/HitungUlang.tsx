@@ -156,9 +156,6 @@ export function HitungUlang({ bahasa, python, ukuran }: { bahasa: Bahasa; python
           </div>
           <p className="hanya-pembaca" role="status">{maju ? `${t.jalan} ${t.tahap[maju.tahap]}` : selesai ? t.cocok(baris.filter(sama).length, baris.length) : ""}</p>
           {gagal && <p className={gaya.gagal} role="alert">{gagal}</p>}
-        </section>
-
-        <section className={gaya.hasil} aria-label={t.klaim}>
           {!selesai && !gagal && <p className={gaya.kosong}>{sibuk ? t.tunggu : t.kosong}</p>}
           {selesai && (
             <>
@@ -193,8 +190,11 @@ export function HitungUlang({ bahasa, python, ukuran }: { bahasa: Bahasa; python
         </section>
 
         <section className={gaya.pasangan} aria-labelledby="pasangan-lain">
-          <h2 id="pasangan-lain">{t.lain}</h2>
-          <p>{t.lainTeks}</p>
+          <div className={gaya.kiri}>
+            <h2 id="pasangan-lain">{t.lain}</h2>
+            <p>{t.lainTeks}</p>
+          </div>
+          <div className={gaya.panel}>
           <div className={gaya.pilih}>
             <Segmen label={t.untukMA} nilai={tepi.ma} ubah={(ma) => aturTepi((v) => ({ ...v, ma }))} pilihan={(["even", "odd", "replicate", "shrink", "reflect"] as const).map((v) => ({ nilai: v, teks: t.tepi[v] }))} />
             <Segmen label={t.untukBW} nilai={tepi.bw} ubah={(bw) => aturTepi((v) => ({ ...v, bw }))} pilihan={(["even", "odd", "replicate", "shrink", "odd9"] as const).map((v) => ({ nilai: v, teks: t.tepi[v] }))} />
@@ -221,9 +221,10 @@ export function HitungUlang({ bahasa, python, ukuran }: { bahasa: Bahasa; python
                   </tbody>
                 </table>
               </div>
-              <p className={gaya.janji}>{acuanPasangan ? (acuanPasangan.every((v, i) => Math.abs(v - pasangan.hasil[i].selisih) < 1e-4) ? `✓ ${t.sesuai}` : "") : t.tanpaAcuan}</p>
+              <p className={gaya.cocok}>{acuanPasangan ? (acuanPasangan.every((v, i) => Math.abs(v - pasangan.hasil[i].selisih) < 1e-4) ? `✓ ${t.sesuai}` : "") : t.tanpaAcuan}</p>
             </div>
           )}
+          </div>
         </section>
       </div>
     </ReducedMotionConfig>

@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import data from "@/data/sensor.json";
+import { Bingkai } from "@/komponen/Bingkai";
 import { Segmen } from "@/komponen/Segmen";
 import { angka, ringkas, type Bahasa } from "@/lib/bahasa";
 import { CONTOH } from "@/lib/contoh";
@@ -23,7 +24,7 @@ const KARANGAN = 26;
 
 const TEKS = {
   id: {
-    tepi: "Lanjutan karangan di luar rekaman", even: "Cermin", odd: "Cermin terbalik", replicate: "Nilai ujung diulang", shrink: "Tidak ada", scipy: "Bawaan SciPy",
+    judul: "45 menit terakhir satu rekaman Intel Lab", ket: "Suhu (°C). Lingkaran kosong adalah nilai yang dikarang filter.", tepi: "Lanjutan karangan di luar rekaman", even: "Cermin", odd: "Cermin terbalik", replicate: "Ujung diulang", shrink: "Tidak ada", scipy: "Bawaan SciPy",
     derau: "Derau tambahan (°C)", acak: "Acak ulang derau", luar: "di luar rekaman", luarPendek: "karangan", ujung: "ujung rekaman", acuan: "suhu acuan", bacaan: "bacaan berderau", karang: "nilai karangan",
     menit: "Menit dari ujung rekaman", rata: "Galat rata-rata di sampel terakhir", masukan: "derau masukan",
     arti: {
@@ -35,7 +36,7 @@ const TEKS = {
     },
   },
   en: {
-    tepi: "Made-up continuation past the record", even: "Mirror", odd: "Inverted mirror", replicate: "Repeat the last value", shrink: "None", scipy: "SciPy defaults",
+    judul: "The last 45 minutes of one Intel Lab record", ket: "Temperature (°C). Open circles are values made up by the filter.", tepi: "Made-up continuation past the record", even: "Mirror", odd: "Inverted mirror", replicate: "Repeated end", shrink: "None", scipy: "SciPy defaults",
     derau: "Added noise (°C)", acak: "Draw new noise", luar: "past the record", luarPendek: "made up", ujung: "end of record", acuan: "reference temperature", bacaan: "noisy reading", karang: "made-up value",
     menit: "Minutes from the end of the record", rata: "Average error at the last sample", masukan: "input noise",
     arti: {
@@ -98,8 +99,8 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [c, pilihan, ke]);
 
-  const tinggi = 360;
-  const [kiri, kanan] = [44, lebar - 6];
+  const tinggi = 350;
+  const [kiri, kanan] = [30, lebar - 4];
   const x = linear([n - TAMPIL, n - 1 + KARANGAN], [kiri, kanan]);
   const ekor = Array.from(c.acuan.subarray(n - TAMPIL));
   const [a, b] = [Math.min(...ekor) - 3 * sigma, Math.max(...ekor) + 3 * sigma];
@@ -130,66 +131,70 @@ export function DemoUjung({ bahasa }: { bahasa: Bahasa }) {
 
   const menit = (k: number) => n - 1 + (k * 60) / c.periode_s;
 
+  const kendali = (
+    <>
+      <Segmen label={t.tepi} nilai={pilihan} ubah={aturPilihan} pilihan={(["scipy", "even", "odd", "replicate", "shrink"] as const).map((v) => ({ nilai: v, teks: t[v] }))} />
+      <Segmen label={t.derau} nilai={String(ke)} ubah={(v) => aturKe(Number(v))} pilihan={SIGMA.map((i) => ({ nilai: String(i), teks: ringkas(bahasa, data.intel.sigma[i]) }))} />
+      <button type="button" className="tombol tipis" onClick={() => aturBenih((v) => v + 1)}>{t.acak}</button>
+    </>
+  );
+  const kaki = (
+    <ul className={bagan.legenda}>
+      {([["ma", "Moving Average"], ["bw", "Butterworth"]] as const).map(([f, nama]) => <li key={f}><i className={bagan.kunci} style={{ background: `var(--${f})` }} />{nama}</li>)}
+      <li><i className={gaya.titiktitik} />{t.acuan}</li>
+      <li><i className={gaya.titik} />{t.bacaan}</li>
+      {pilihan !== "shrink" && <li><i className={gaya.bolong} />{t.karang}</li>}
+    </ul>
+  );
+
   return (
-    <div>
-      <div className={bagan.kendali}>
-        <Segmen label={t.tepi} nilai={pilihan} ubah={aturPilihan} pilihan={(["scipy", "even", "odd", "replicate", "shrink"] as const).map((v) => ({ nilai: v, teks: t[v] }))} />
-        <Segmen label={t.derau} nilai={String(ke)} ubah={(v) => aturKe(Number(v))} pilihan={SIGMA.map((i) => ({ nilai: String(i), teks: ringkas(bahasa, data.intel.sigma[i]) }))} />
-        <button type="button" className="tombol tipis" onClick={() => aturBenih((v) => v + 1)}>{t.acak}</button>
-      </div>
-      <div className={gaya.isi}>
+    <Bingkai judul={t.judul} ket={t.ket} kendali={kendali} kaki={kaki}>
+      <div className={bagan.dua}>
         <div ref={pasang} className={bagan.bagan}>
           <svg width={lebar} height={tinggi} viewBox={`0 0 ${lebar} ${tinggi}`} role="img" aria-label={`${t.rata}: MA ${angka(bahasa, galat.ma, 2)} °C, Butterworth ${angka(bahasa, galat.bw, 2)} °C. ${t.arti[pilihan]}`}>
+            <rect x={kiri} y={0} width={x(n - 1) - kiri} height={tinggi - 44} fill="var(--kertas)" />
+            <rect x={x(n - 1)} y={0} width={kanan - x(n - 1)} height={tinggi - 44} fill="var(--panel-2)" />
             {garisBantu(a, b, 5).map((v) => (
               <g key={v}>
                 <line x1={kiri} x2={kanan} y1={s(v)} y2={s(v)} stroke="var(--garis)" />
                 <text x={kiri - 8} y={s(v)} dy="0.35em" textAnchor="end">{ringkas(bahasa, v)}</text>
               </g>
             ))}
-            <rect x={x(n - 1)} y={0} width={kanan - x(n - 1)} height={tinggi - 44} fill="var(--abu)" />
-            <text x={(x(n - 1) + kanan) / 2} y={18} textAnchor="middle">{kanan - x(n - 1) < 110 ? t.luarPendek : t.luar}</text>
+            <text x={(x(n - 1) + kanan) / 2} y={18} textAnchor="middle" className={bagan.tegas}>{kanan - x(n - 1) < 110 ? t.luarPendek : t.luar}</text>
             {[-40, -30, -20, -10, 0, 10].map((v) => x(menit(v)) <= kanan && <text key={v} x={x(menit(v))} y={tinggi - 24} textAnchor="middle">{angka(bahasa, v)}</text>)}
             <text x={(kiri + kanan) / 2} y={tinggi - 4} textAnchor="middle">{t.menit}</text>
-            <clipPath id={potong}><rect x={kiri - 4} y={0} width={Math.max(0, kanan - kiri + 8)} height={tinggi - 44} /></clipPath>
+            <clipPath id={potong}><rect x={kiri} y={0} width={Math.max(0, kanan - kiri)} height={tinggi - 44} /></clipPath>
             <g clipPath={`url(#${potong})`}>
-            <path d={titik(Array.from(y.subarray(n - TAMPIL)), n - TAMPIL)} stroke="var(--garis-tegas)" strokeWidth={5} strokeLinecap="round" opacity={0.75} />
-            {(["ma", "bw"] as const).map((f) => (pilihan !== "scipy" && f === "bw" ? null : luar(f).map((v, k) => Number.isFinite(v) && (
-              <circle key={`${f}${k}`} cx={x(n + k)} cy={s(v)} r={3.4} fill="var(--kertas)" strokeWidth={1.8} stroke={pilihan === "scipy" ? `var(--${f})` : "var(--tinta-2)"} />
-            ))))}
+              <path d={titik(Array.from(y.subarray(n - TAMPIL)), n - TAMPIL)} stroke="var(--tinta-3)" strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+              {(["ma", "bw"] as const).map((f) => (pilihan !== "scipy" && f === "bw" ? null : luar(f).map((v, k) => Number.isFinite(v) && (
+                <circle key={`${f}${k}`} cx={x(n + k)} cy={s(v)} r={3.6} fill="var(--panel-2)" strokeWidth={2} stroke={pilihan === "scipy" ? `var(--${f})` : "var(--tinta-2)"} />
+              ))))}
             </g>
-            <path d={lintasan(sumbuX, ekor.map((v) => s(v)))} fill="none" stroke="var(--tinta)" strokeWidth={2} strokeDasharray="2 5" strokeLinecap="round" />
+            <path d={lintasan(sumbuX, ekor.map((v) => s(v)))} fill="none" stroke="var(--tinta)" strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />
             <line x1={x(n - 1)} x2={x(n - 1)} y1={0} y2={tinggi - 44} stroke="var(--tinta)" strokeWidth={2} />
             {(["ma", "bw"] as const).map((f) => (
               <g key={f}>
                 <path ref={garis[f]} d={mula[f].d} fill="none" stroke={`var(--${f})`} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />
-                <circle ref={ujung[f]} cx={x(n - 1)} cy={mula[f].y} r={6} fill={`var(--${f})`} stroke="var(--kertas)" strokeWidth={2} />
+                <circle ref={ujung[f]} cx={x(n - 1)} cy={mula[f].y} r={7} fill={`var(--${f})`} stroke="var(--kertas)" strokeWidth={2} />
               </g>
             ))}
           </svg>
-          <ul className={bagan.legenda}>
-            {([["ma", "Moving Average"], ["bw", "Butterworth"]] as const).map(([f, nama]) => <li key={f}><i className={gaya.garis} style={{ background: `var(--${f})` }} />{nama}</li>)}
-            <li><i className={gaya.titiktitik} />{t.acuan}</li>
-            <li><i className={gaya.titik} />{t.bacaan}</li>
-            {pilihan !== "shrink" && <li><i className={gaya.bolong} />{t.karang}</li>}
-          </ul>
         </div>
         <div className={gaya.samping}>
-          <p>{t.arti[pilihan]}</p>
+          <p className={gaya.arti}>{t.arti[pilihan]}</p>
           <p className={gaya.judul}>{t.rata}</p>
-          <dl className={bagan.bacaan}>
+          <dl className={gaya.galat}>
             {([["ma", "Moving Average"], ["bw", "Butterworth"]] as const).map(([f, nama]) => (
               <div key={f}>
-                <dt><i className={gaya.garis} style={{ background: `var(--${f})` }} />{nama}</dt>
-                <dd className="angka-sama">
-                  {angka(bahasa, galat[f], 2)} °C
-                  <span className={gaya.batang}><i style={{ background: `var(--${f})`, transform: `scaleX(${Math.min(1, galat[f] / sigma)})` }} /></span>
-                </dd>
+                <dt>{nama}</dt>
+                <dd>{angka(bahasa, galat[f], 2)} °C</dd>
+                <dd aria-hidden="true" className={gaya.batang} style={{ background: `var(--${f}-2)` }}><i style={{ background: `var(--${f})`, transform: `scaleX(${Math.min(1, galat[f] / sigma)})` }} /></dd>
               </div>
             ))}
           </dl>
           <p className={gaya.catatan}>{t.masukan}: {ringkas(bahasa, sigma)} °C</p>
         </div>
       </div>
-    </div>
+    </Bingkai>
   );
 }

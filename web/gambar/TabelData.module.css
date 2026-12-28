@@ -1,23 +1,20 @@
+/* Tabel angka di dalam bingkai. */
 .gulung {
+  position: relative;
   overflow-x: auto;
 }
 
 .tabel {
+  position: relative;
   width: 100%;
-  min-width: 640px;
+  min-width: 600px;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
 
-.tabel caption {
-  padding-bottom: 10px;
-  text-align: left;
-  font-weight: 650;
-}
-
 .tabel th,
 .tabel td {
-  padding: 9px 14px 9px 0;
+  padding: 9px 0 9px 14px;
   text-align: right;
   vertical-align: baseline;
   border-bottom: 1px solid var(--garis);
@@ -28,11 +25,20 @@
   font-size: 1.125rem;
 }
 
+.tabel tbody th,
+.tabel thead th[rowspan],
+.tabel thead tr:only-child th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
 .tabel thead th {
-  font-size: var(--teks-label);
+  padding-bottom: 6px;
+  font-size: var(--teks-kecil);
   font-weight: 600;
   color: var(--tinta-2);
-  border-bottom: 2px solid var(--tinta);
+  vertical-align: bottom;
+  border-bottom: 1.5px solid var(--tinta);
 }
 
 .tabel thead tr:first-child:not(:last-child) th:not([rowspan]) {
@@ -40,42 +46,64 @@
   border-bottom: 0;
 }
 
-.tabel .kelompok {
+.tabel thead tr:first-child .kelompok {
+  padding-left: 30px;
+  text-align: left;
+  font-size: var(--teks-label);
+  font-weight: 700;
   color: var(--tinta);
 }
 
-.tabel tbody th,
-.tabel .teks {
-  text-align: left;
-  font-family: var(--huruf);
-  font-size: var(--teks-isi);
-}
-
-.tabel thead th[rowspan] {
-  text-align: left;
-  font-size: var(--teks-label);
-  vertical-align: bottom;
-}
-
-.tabel thead tr:only-child th:first-child {
-  text-align: left;
-}
-
 .tabel tbody th {
+  font-family: var(--huruf);
+  font-size: 1rem;
   font-weight: 650;
 }
 
-.tabel tbody th.teks {
+.tabel .teks {
+  text-align: left;
+  font-family: var(--huruf);
+  font-size: 1rem;
   font-weight: 500;
 }
 
-.tabel td:last-child,
-.tabel tr th:last-child {
-  padding-right: 0;
+.tabel tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .tabel .baik {
   font-weight: 750;
+}
+
+.tabel .judulKelompok {
+  padding-top: 20px;
+  font-weight: 700;
+}
+
+.tabel tbody:first-of-type .judulKelompok {
+  padding-top: 12px;
+}
+
+/* Pemisah antardataset: jarak, bukan garis. */
+.tabel .awal {
+  padding-left: 30px;
+}
+
+.tabel tr[data-sorot] > * {
+  background: var(--panel-2);
+}
+
+.rapat {
+  margin-top: 14px;
+}
+
+.rapat th,
+.rapat td {
+  padding-block: 7px;
+}
+
+.rapat td {
+  font-size: 1.0625rem;
 }
 
 .arah {
@@ -92,36 +120,54 @@
 }
 
 .tabel small {
-  display: block;
   font-size: var(--teks-kecil);
   color: var(--tinta-2);
 }
 
-.tabel .judulKelompok {
-  padding-top: 22px;
-  font-weight: 750;
+.sempit {
+  display: none;
+}
+
+@container panel (max-width: 720px) {
+  .lebar {
+    display: none;
+  }
+  .sempit {
+    display: grid;
+    gap: 14px;
+  }
+  .sempit .tabel {
+    min-width: 0;
+  }
 }
 
 @media (max-width: 640px) {
+  .tabel .kelompok {
+    padding-left: 12px !important;
+  }
   .tabel {
     min-width: 0;
   }
   .tabel th,
   .tabel td {
-    padding-right: 7px;
+    padding-left: 6px;
   }
   .tabel td {
     font-size: 1.0625rem;
   }
   .tabel thead th {
     font-family: var(--huruf-ramping);
+    line-height: 1.1;
   }
   .tabel tbody th,
   .tabel .teks {
     font-size: var(--teks-label);
+    line-height: 1.2;
   }
-  .satuan,
-  .arah i {
+  .tabel .awal {
+    padding-left: 12px;
+  }
+  .satuan {
     display: none;
   }
 }

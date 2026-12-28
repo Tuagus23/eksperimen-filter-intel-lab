@@ -1,32 +1,46 @@
-/* Jadwal Bukti: kuning jadwal keberangkatan, tinta hitam, kertas putih.
-   Merah selalu Moving Average, biru selalu Butterworth. */
+/* Jadwal Bukti. Satu warna, satu arti:
+   kuning = penunjuk arah (strip atas, nomor bagian, letak pembaca, tombol di bidang gelap),
+   merah = Moving Average, biru = Butterworth (terang ke gelap = selisih atau kerugian yang makin besar),
+   selain itu tinta dan abu-abu hangat. */
 
 :root {
   --kuning: #ffce00;
-  --kuning-tua: #f0b800;
-  --kuning-muda: #fff1b8;
+  --kuning-tua: #f2b900;
+  --kuning-muda: #fff2bf;
   --tinta: #17140b;
-  --tinta-2: #5a5646;
-  --tinta-kuning: #4d4200;
+  --tinta-2: #5c584a;
+  --tinta-3: #8a8676;
   --kertas: #ffffff;
-  --abu: #f4f4f1;
-  --garis: #dbdad3;
-  --garis-tegas: #8d8a7c;
-  --ma: #c8102e;
-  --bw: #0054b4;
-  --ma-muda: #fbe3e6;
-  --bw-muda: #e0ebf8;
+  --panel: #f6f5f1;
+  --panel-2: #e8e6de;
+  --garis: #dcd9cf;
+  --ma: #cf2845;
+  --ma-1: #ffebea;
+  --ma-2: #ffcecf;
+  --ma-3: #fba7a9;
+  --ma-4: #f16f78;
+  --ma-6: #920528;
+  --ma-7: #5a0416;
+  --bw: #2573d2;
+  --bw-1: #e8f1fe;
+  --bw-2: #c8defd;
+  --bw-3: #9dc4f8;
+  --bw-4: #69a0eb;
+  --bw-6: #044b97;
+  --bw-7: #022c5e;
 
   --lebar: 1240px;
   --tepi: clamp(16px, 4vw, 40px);
-  --sudut: 4px;
+  --sudut: 6px;
+  --sudut-panel: 12px;
 
   --teks-kecil: 0.875rem;
   --teks-label: 0.9375rem;
   --teks-isi: 1.0625rem;
-  --teks-pengantar: 1.25rem;
-  --teks-h3: 1.375rem;
-  --teks-h2: 2.125rem;
+  --teks-pengantar: 1.1875rem;
+  --teks-h3: 1.25rem;
+  --teks-h2: 2rem;
+  --teks-h1: 3.375rem;
 
   color-scheme: light;
   accent-color: var(--tinta);
@@ -41,7 +55,7 @@
 html {
   scroll-padding-top: 24px;
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--garis-tegas) var(--abu);
+  scrollbar-color: var(--tinta-3) var(--panel);
 }
 
 body {
@@ -129,12 +143,15 @@ code,
 :focus-visible {
   outline: 3px solid var(--bw);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
-.kepala :focus-visible,
-.penutup :focus-visible {
+.strip :focus-visible {
   outline-color: var(--tinta);
+}
+
+.gelap :focus-visible {
+  outline-color: var(--kuning);
 }
 
 /* ---------- umum ---------- */
@@ -201,17 +218,29 @@ code,
 }
 
 .tombol.tipis {
-  min-height: 40px;
+  min-height: 38px;
   padding: 0 14px;
-  background: transparent;
+  background: var(--kertas);
   color: var(--tinta);
-  box-shadow: inset 0 0 0 1.5px var(--tinta);
+  box-shadow: inset 0 0 0 1.5px var(--tinta-3);
   font-size: var(--teks-label);
 }
 
+.gelap .tombol {
+  background: var(--kuning);
+  color: var(--tinta);
+}
+
+.gelap .tombol.tipis {
+  background: transparent;
+  color: var(--kertas);
+  box-shadow: inset 0 0 0 1.5px #7d7866;
+}
+
 .tombol:disabled {
-  background: var(--garis);
+  background: var(--panel-2);
   color: var(--tinta-2);
+  box-shadow: none;
   cursor: default;
 }
 
@@ -220,7 +249,15 @@ code,
     background: #3a3421;
   }
   .tombol.tipis:hover:not(:disabled) {
-    background: var(--kuning-muda);
+    background: var(--kertas);
+    box-shadow: inset 0 0 0 1.5px var(--tinta);
+  }
+  .gelap .tombol:hover:not(:disabled) {
+    background: #ffdc4d;
+  }
+  .gelap .tombol.tipis:hover:not(:disabled) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--kertas);
   }
 }
 
@@ -254,13 +291,14 @@ code,
     background: var(--kuning-muda);
     text-decoration-color: currentColor;
   }
-  .kepala .angka:hover {
-    background: var(--kertas);
+  .gelap .angka:hover {
+    background: var(--kuning);
+    color: var(--tinta);
   }
 }
 
-.kepala .angka[aria-expanded="true"] {
-  background: var(--kertas);
+.gelap .angka[aria-expanded="true"] {
+  color: var(--tinta);
 }
 
 /* Panel kecil: asal angka */
@@ -269,7 +307,7 @@ code,
   width: min(380px, calc(100vw - 24px));
   padding: 16px 18px 18px;
   border: 1.5px solid var(--tinta);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--kertas);
   color: var(--tinta);
   font-size: var(--teks-label);
@@ -303,17 +341,17 @@ code,
   font-weight: 650;
 }
 
-/* ---------- kepala halaman ---------- */
+/* ---------- strip atas ---------- */
 
-.kepala {
+.strip {
   background: var(--kuning);
 }
 
 .kepala-baris {
   display: flex;
-  align-items: center;
-  gap: 8px 28px;
-  min-height: 64px;
+  align-items: stretch;
+  gap: 0 28px;
+  min-height: 60px;
 }
 
 .nama {
@@ -329,48 +367,64 @@ code,
 
 .menu {
   display: flex;
-  gap: 4px;
   margin-left: auto;
 }
 
 .menu a {
-  padding: 8px 12px;
-  border-radius: var(--sudut);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
   font-weight: 600;
-  font-size: var(--teks-label);
+  font-size: 1rem;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+}
+
+/* Halaman yang sedang dibuka: palang tinta di tepi bawah strip. */
+.menu a::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 0;
+  height: 5px;
+  background: var(--tinta);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .menu a[aria-current="page"] {
-  background: var(--tinta);
-  color: var(--kertas);
+  font-weight: 750;
+}
+
+.menu a[aria-current="page"]::after {
+  transform: none;
 }
 
 .bahasa {
   display: flex;
   align-items: center;
-  font-weight: 650;
+  font-weight: 600;
   font-size: var(--teks-label);
 }
 
 .bahasa > * {
-  padding: 8px 8px;
+  padding: 10px 8px;
 }
 
 .bahasa [aria-current="true"] {
+  font-weight: 750;
   text-decoration: underline 2.5px;
   text-underline-offset: 0.3em;
 }
 
 .bahasa a {
-  color: var(--tinta-kuning);
+  color: #4d4200;
   text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .menu a:hover:not([aria-current]) {
-    background: var(--kuning-tua);
+  .menu a:hover:not([aria-current])::after {
+    transform: scaleY(0.4);
   }
   .bahasa a:hover {
     color: var(--tinta);
@@ -381,47 +435,61 @@ code,
 
 .judul-halaman {
   display: grid;
-  gap: 16px;
-  padding-block: 40px 48px;
-  max-width: 820px;
+  gap: 14px;
+  padding-block: 44px 8px;
 }
 
 .judul-halaman h1 {
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-size: 2.875rem;
   letter-spacing: -0.028em;
-  line-height: 1.04;
+  line-height: 1.05;
 }
 
 .judul-halaman p {
+  max-width: 62ch;
   font-size: var(--teks-pengantar);
-  line-height: 1.45;
-  max-width: 54ch;
+  line-height: 1.5;
+  color: var(--tinta-2);
 }
 
 @media (max-width: 860px) {
+  :root {
+    --teks-h1: 2.375rem;
+    --teks-h2: 1.625rem;
+    --teks-pengantar: 1.0625rem;
+  }
   .kepala-baris {
     flex-wrap: wrap;
-    padding-block: 6px 2px;
+    padding-top: 6px;
     gap: 0 12px;
+  }
+  .nama {
+    min-height: 40px;
   }
   .menu {
     order: 3;
-    width: 100%;
+    width: calc(100% + 16px);
     margin: 0 -8px;
-    gap: 0;
     justify-content: space-between;
   }
   .menu a {
-    padding: 8px 8px;
+    min-height: 42px;
+    padding: 0 8px 2px;
     font-family: var(--huruf-ramping);
     font-size: 1.0625rem;
+  }
+  .menu a::after {
+    inset-inline: 8px;
+    height: 4px;
   }
   .bahasa {
     margin-left: auto;
   }
-  :root {
-    --teks-h2: 1.75rem;
-    --teks-pengantar: 1.125rem;
+  .judul-halaman {
+    padding-block: 28px 14px;
+  }
+  .judul-halaman h1 {
+    font-size: var(--teks-h1);
   }
 }
 
@@ -436,16 +504,17 @@ code,
   }
 }
 
-/* ---------- penutup ---------- */
+/* ---------- kaki halaman ---------- */
 
 .penutup {
-  margin-top: 96px;
-  background: var(--kuning);
+  margin-top: 88px;
+  background: var(--tinta);
+  color: var(--kertas);
 }
 
 .penutup .wadah {
   display: grid;
-  gap: 28px;
+  gap: 32px;
   padding-block: 48px 40px;
 }
 
@@ -461,18 +530,27 @@ code,
   max-width: 22ch;
 }
 
+.penutup-tombol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.penutup-tombol .tombol {
+  min-height: 48px;
+}
+
 .penutup-catatan {
   display: grid;
-  gap: 6px;
+  gap: 4px;
   padding-top: 20px;
-  border-top: 1.5px solid var(--tinta);
+  border-top: 1px solid #4a4636;
   font-size: var(--teks-label);
-  color: var(--tinta-kuning);
-  max-width: none;
+  color: #bdb8a8;
 }
 
 .penutup-catatan a {
-  color: var(--tinta);
+  color: var(--kertas);
 }
 
 /* Gulir halus hanya setelah pembaca menekan sesuatu di halaman; membuka tautan berjangkar langsung sampai di tempatnya. */
@@ -483,9 +561,10 @@ code,
 }
 
 @media print {
-  .kepala,
+  .strip,
   .penutup {
     background: none;
+    color: inherit;
   }
   .menu,
   .tombol,

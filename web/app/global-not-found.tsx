@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "404", robots: { index: false } };
 export default function TidakAda() {
   return (
     <html lang="id" className={kelasHuruf}>
-      <body className="kepala" style={{ minHeight: "100vh" }}>
+      <body className="strip" style={{ minHeight: "100vh" }}>
         <main className="wadah" style={{ display: "grid", gap: 20, alignContent: "center", justifyItems: "start", minHeight: "100vh", paddingBlock: 40 }}>
           <Lambang ukuran={48} />
           <h1 style={{ fontSize: "3rem" }}>Halaman ini tidak ada di jadwal.</h1>

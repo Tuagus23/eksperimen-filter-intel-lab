@@ -1,19 +1,19 @@
 .peta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 28px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px 18px;
   list-style: none;
 }
 
 .peta svg {
   display: block;
   width: 100%;
-  border-bottom: 1.5px solid var(--tinta);
+  border-radius: 6px;
 }
 
 .peta h3 {
-  margin-top: 12px;
-  font-size: var(--teks-isi);
+  margin-top: 10px;
+  font-size: 1rem;
 }
 
 .peta h3 i {

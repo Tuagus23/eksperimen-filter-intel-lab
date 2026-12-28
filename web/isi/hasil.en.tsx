@@ -24,9 +24,9 @@ export const HASIL_EN: IsiHasil = {
       { no: "III-G", ke: "ketahanan", klaim: "When 0.1 °C noise is strongly correlated, the MA is better", intel: "ar.intel", cubems: "ar.cubems", hitung: false },
     ],
   },
-  garis: {
-    judul: "One line, one sensor",
-    teks: "Each line joins the error of one sensor after smoothing with the MA (left) and with Butterworth (right). A falling line means Butterworth stays closer to the reference temperature. Change how the ends are treated and watch where all the lines turn.",
+  batang: {
+    judul: "One bar, one sensor",
+    teks: "A bar upwards means Butterworth is closer to the reference temperature, downwards the MA. Change the record ends and watch which way the bars turn.",
   },
   label: { cara: "How it is computed", catatan: "Keep in mind", tabel: "Tables", daftar: "Paper sections", lompat: "Jump to a section" },
   bagian: {

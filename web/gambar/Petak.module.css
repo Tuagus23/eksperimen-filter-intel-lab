@@ -1,0 +1,189 @@
+/* Tabel berpetak warna: angkanya dibaca, warnanya menunjukkan mana yang mahal. */
+.gulung {
+  position: relative;
+  overflow-x: auto;
+  padding: 2px;
+  margin: -2px;
+}
+
+.petak {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.petak thead th {
+  padding: 2px 6px 6px;
+  text-align: center;
+  font-size: var(--teks-label);
+  font-weight: 650;
+  vertical-align: bottom;
+}
+
+.petak thead tr:first-child th {
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+.petak thead th[rowspan],
+.petak tbody th {
+  text-align: left;
+  padding-left: 0;
+}
+
+.petak small {
+  display: block;
+  font-weight: 450;
+  color: var(--tinta-2);
+}
+
+.petak tbody th {
+  width: 158px;
+  padding: 0 12px 0 0;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.petak tbody th small {
+  display: inline;
+}
+
+.petak tbody th span {
+  float: right;
+  margin-top: 2px;
+  font-weight: 450;
+  font-size: var(--teks-kecil);
+  color: var(--tinta-2);
+}
+
+.petak td {
+  height: 44px;
+  text-align: center;
+  font-family: var(--huruf-ramping);
+  font-size: 1.125rem;
+  font-weight: 650;
+  border-radius: 4px;
+}
+
+.tepat {
+  box-shadow: inset 0 0 0 1.5px var(--tinta);
+}
+
+.kunci {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+
+.kunci > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kunci i {
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.kunci > span > i {
+  background: var(--kertas);
+}
+
+.kunci b {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* Tabel aturan: petaknya ada di dalam sel, supaya kedua dataset bisa diberi jarak. */
+.aturan thead tr:first-child .dataset {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.aturan thead tr:last-child th {
+  font-size: var(--teks-kecil);
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+.aturan td {
+  height: auto;
+  padding: 0;
+}
+
+.aturan td span {
+  display: block;
+  padding: 7px 0;
+  border-radius: 4px;
+}
+
+.aturan tbody th {
+  width: 216px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.aturan .kelompok {
+  padding: 14px 0 4px;
+  font-size: var(--teks-label);
+  font-weight: 700;
+}
+
+.aturan .awal {
+  padding-left: 16px;
+}
+
+.aturan .tebal {
+  font-weight: 750;
+}
+
+.aturan .biasa {
+  font-weight: 450;
+}
+
+@container panel (max-width: 620px) {
+  .petak {
+    min-width: 0;
+    table-layout: fixed;
+    border-spacing: 2px;
+  }
+  .petak thead th {
+    padding-inline: 1px;
+    font-family: var(--huruf-ramping);
+  }
+  .petak thead th[rowspan],
+  .petak tbody th {
+    width: 66px;
+    padding-right: 4px;
+    line-height: 1.1;
+  }
+  .petak tbody th span {
+    float: none;
+    display: block;
+    font-family: var(--huruf-ramping);
+  }
+  .petak tbody th small {
+    display: none;
+  }
+  .petak td {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .petak.aturan tbody th {
+    width: 104px;
+    font-size: var(--teks-kecil);
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .petak.aturan .awal {
+    padding-left: 6px;
+  }
+  .satuan {
+    display: none;
+  }
+}

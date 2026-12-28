@@ -1,0 +1,65 @@
+/* Kendali duduk di kanan judul selama muat; kalau tidak, turun ke baris sendiri.
+   Isinya menyesuaikan diri dengan lebar panel (`@container panel`), bukan lebar layar. */
+.bingkai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px 28px;
+  min-width: 0;
+  padding: 22px 24px 20px;
+  border-radius: var(--sudut-panel);
+  background: var(--panel);
+}
+
+.judul {
+  display: grid;
+  flex: 1 1 280px;
+  align-self: start;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.judul strong {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+
+.judul span {
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
+.kendali {
+  --isi-butir: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 14px;
+  max-width: 100%;
+}
+
+.isi {
+  container: panel / inline-size;
+  flex: 1 0 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+.kaki {
+  flex: 1 0 100%;
+  width: 100%;
+  font-size: var(--teks-kecil);
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 640px) {
+  .bingkai {
+    margin-inline: calc(-1 * var(--tepi));
+    padding: 20px var(--tepi);
+    border-radius: 0;
+  }
+}

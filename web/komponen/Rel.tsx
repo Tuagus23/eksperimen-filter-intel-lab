@@ -7,10 +7,11 @@ import gaya from "./Rel.module.css";
 
 export type Perhentian = { id: string; no?: string; nama: string };
 
-/** Peta lintas: daftar bagian di samping halaman, dengan penanda yang meluncur ke bagian yang sedang dibaca. */
+/** Peta jalur di atas isi halaman: bagian yang sudah dilewati bergaris tinta, dan penandanya meluncur ke bagian yang sedang dibaca. */
 export function Rel({ judul, perhentian }: { judul: string; perhentian: Perhentian[] }) {
   const [kini, aturKini] = useState<string | null>(null);
   const luncur = useTempoTransition(spring.highlight);
+  const letak = perhentian.findIndex((p) => p.id === kini);
 
   useEffect(() => {
     const el = perhentian.map((p) => document.getElementById(p.id)).filter((v) => v !== null);
@@ -29,19 +30,19 @@ export function Rel({ judul, perhentian }: { judul: string; perhentian: Perhenti
   return (
     <ReducedMotionConfig>
       <nav className={gaya.rel} aria-label={judul}>
-        <ol>
-          {perhentian.map((p) => (
-            <li key={p.id} data-kini={kini === p.id || undefined}>
+        <ol className="wadah">
+          {perhentian.map((p, i) => (
+            <li key={p.id} data-kini={kini === p.id || undefined} data-lewat={i < letak || undefined}>
               <a href={`#${p.id}`} aria-current={kini === p.id ? "location" : undefined}>
                 <span className={gaya.titik}>{kini === p.id && <motion.i layoutId="kereta" transition={luncur} />}</span>
-                <span>{p.no && <b>{p.no}</b>} {p.nama}</span>
+                <span className={gaya.nama}>{p.no && <b>{p.no}</b>} {p.nama}</span>
               </a>
             </li>
           ))}
         </ol>
       </nav>
       <div className={gaya.ponsel}>
-        <label>
+        <label className="wadah">
           <span className="hanya-pembaca">{judul}</span>
           <select value={kini ?? ""} onChange={(e) => document.getElementById(e.target.value)?.scrollIntoView()}>
             <option value="" disabled>{judul}</option>

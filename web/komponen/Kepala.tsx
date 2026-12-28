@@ -6,10 +6,11 @@ import { PilihBahasa } from "./PilihBahasa";
 
 const URUTAN: Halaman[] = ["hasil", "hitung", "sensor", "metode", "rujukan"];
 
-export function Kepala({ bahasa, halaman, children }: { bahasa: Bahasa; halaman: Halaman; children: ReactNode }) {
+/** Strip kuning di atas tiap halaman: nama situs, menu, dan pilihan bahasa. */
+export function Kepala({ bahasa, halaman }: { bahasa: Bahasa; halaman: Halaman }) {
   const id = bahasa === "id";
   return (
-    <header className="kepala">
+    <header className="strip">
       <a className="lompat" href="#isi">{id ? "Lompat ke isi" : "Skip to content"}</a>
       <div className="wadah kepala-baris">
         <Link className="nama" href={ALAMAT[bahasa].hasil}>
@@ -25,7 +26,6 @@ export function Kepala({ bahasa, halaman, children }: { bahasa: Bahasa; halaman:
         </nav>
         <PilihBahasa bahasa={bahasa} tujuan={ALAMAT[id ? "en" : "id"][halaman]} />
       </div>
-      {children}
     </header>
   );
 }

@@ -3,7 +3,7 @@
   position: relative;
   min-width: 0;
   overflow-x: clip;
-  overflow-clip-margin: 20px;
+  overflow-clip-margin: 24px;
 }
 
 .bagan svg {
@@ -22,7 +22,7 @@
 
 .bagan text.lingkar {
   paint-order: stroke;
-  stroke: var(--kertas);
+  stroke: var(--panel);
   stroke-width: 5px;
   stroke-linejoin: round;
 }
@@ -32,43 +32,61 @@
   font-weight: 650;
 }
 
-.kendali {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 16px 28px;
-  margin-bottom: 20px;
+.bagan text.nilai {
+  fill: var(--tinta);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* Bagan dengan bacaan di kanannya. */
+.dua {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 28px;
+  align-items: center;
 }
 
 .keterangan {
   position: absolute;
   z-index: 2;
   display: grid;
-  gap: 2px;
-  padding: 8px 12px;
-  border-radius: 4px;
+  gap: 1px;
+  padding: 8px 12px 9px;
+  border-radius: 8px;
   background: var(--tinta);
-  color: var(--kertas);
+  color: #e9e6da;
   font-size: var(--teks-kecil);
-  line-height: 1.35;
+  line-height: 1.4;
   white-space: nowrap;
   pointer-events: none;
   font-variant-numeric: tabular-nums;
 }
 
 .keterangan strong {
-  font-size: var(--teks-isi);
+  font-size: 1rem;
+  color: var(--kertas);
+}
+
+.keterangan span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .legenda {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 22px;
-  margin: 12px 0 0;
+  gap: 4px 20px;
+  margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--teks-kecil);
   color: var(--tinta-2);
+}
+
+.bagan + .legenda,
+.bagan svg + .legenda {
+  margin-top: 12px;
 }
 
 .legenda li {
@@ -77,9 +95,17 @@
   gap: 8px;
 }
 
+/* Kunci warna: garis pendek, seperti garis di bagannya. */
+.kunci {
+  flex: none;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
 .bacaan {
   display: grid;
-  gap: 2px;
+  gap: 18px;
 }
 
 .bacaan dt {
@@ -87,23 +113,33 @@
   align-items: center;
   gap: 8px;
   font-size: var(--teks-label);
+  line-height: 1.35;
   color: var(--tinta-2);
 }
 
 .bacaan dd {
   font-size: 1.625rem;
   font-weight: 750;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
 }
 
 .bacaan dd small {
-  font-size: var(--teks-label);
+  display: block;
+  font-size: var(--teks-kecil);
   font-weight: 450;
+  line-height: 1.4;
   letter-spacing: 0;
   color: var(--tinta-2);
 }
 
-.bacaan dd + dt {
-  margin-top: 14px;
+@container panel (max-width: 620px) {
+  .dua {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .dua .bacaan {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px 20px;
+  }
 }

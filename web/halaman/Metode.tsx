@@ -7,26 +7,36 @@ import { Penutup } from "@/komponen/Penutup";
 import { Perintah } from "@/komponen/Perintah";
 import { Rel } from "@/komponen/Rel";
 import { Rumus } from "@/komponen/Rumus";
+import type { ReactNode } from "react";
 import type { Kunci } from "@/lib/angka";
 import type { Bahasa } from "@/lib/bahasa";
 import gaya from "./Metode.module.css";
+
+/** Satu bab: judul dan pengantarnya di kiri, isinya di kanan. */
+function Bab({ id, judul, teks, children }: { id: string; judul: string; teks?: ReactNode; children: ReactNode }) {
+  return (
+    <section id={id} className={gaya.bab} aria-labelledby={`${id}-judul`}>
+      <div className={gaya.kiri}>
+        <h2 id={`${id}-judul`}>{judul}</h2>
+        {teks && <p>{teks}</p>}
+      </div>
+      <div className={gaya.kanan}>{children}</div>
+    </section>
+  );
+}
 
 export function Metode({ bahasa }: { bahasa: Bahasa }) {
   const t = METODE[bahasa];
   const A = (k: Kunci, akhir?: string) => <Angka k={k} bahasa={bahasa} akhir={akhir} />;
   const bagian = ["data", "tepi", "rumus", "protokol", "jalan", "tabel"] as const;
-  const judul = (id: (typeof bagian)[number]) => <h2 id={`${id}-judul`}>{t[id].judul}</h2>;
   return (
     <>
-      <Kepala bahasa={bahasa} halaman="metode">
+      <Kepala bahasa={bahasa} halaman="metode" />
+      <main id="isi">
         <JudulHalaman judul={t.judul}><p>{t.pengantar}</p></JudulHalaman>
-      </Kepala>
-      <main id="isi" className={`wadah ${gaya.lintas}`}>
         <Rel judul={bahasa === "id" ? "Isi halaman" : "On this page"} perhentian={bagian.map((id) => ({ id, nama: t[id].pendek }))} />
-        <div className={gaya.isi}>
-          <section id="data" aria-labelledby="data-judul">
-            {judul("data")}
-            <p>{t.data.teks}</p>
+        <div className="wadah">
+          <Bab id="data" judul={t.data.judul} teks={t.data.teks}>
             <div className={gaya.jalur}>
               {t.data.jalur.map((j) => (
                 <div key={j.nama}>
@@ -37,17 +47,14 @@ export function Metode({ bahasa }: { bahasa: Bahasa }) {
             </div>
             <h3>{t.data.aturanJudul}</h3>
             <ul className={gaya.aturan}>{t.data.aturan.map((f, i) => <li key={i}>{f(A)}</li>)}</ul>
-          </section>
+          </Bab>
 
-          <section id="tepi" aria-labelledby="tepi-judul">
-            {judul("tepi")}
-            <p>{t.tepi.teks}</p>
+          <Bab id="tepi" judul={t.tepi.judul} teks={t.tepi.teks}>
             <PetaTepi bahasa={bahasa} />
             <dl className={gaya.daftar}>{t.tepi.filter.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-          </section>
+          </Bab>
 
-          <section id="rumus" aria-labelledby="rumus-judul">
-            {judul("rumus")}
+          <Bab id="rumus" judul={t.rumus.judul}>
             <ol className={gaya.rumus}>
               {t.rumus.butir.map((r) => (
                 <li key={r.nama}>
@@ -57,11 +64,9 @@ export function Metode({ bahasa }: { bahasa: Bahasa }) {
                 </li>
               ))}
             </ol>
-          </section>
+          </Bab>
 
-          <section id="protokol" aria-labelledby="protokol-judul">
-            {judul("protokol")}
-            <p>{t.protokol.teks}</p>
+          <Bab id="protokol" judul={t.protokol.judul} teks={t.protokol.teks}>
             <ol className={gaya.hipotesis}>
               {t.protokol.baris.map((b) => (
                 <li key={b.h}>
@@ -75,11 +80,9 @@ export function Metode({ bahasa }: { bahasa: Bahasa }) {
               ))}
             </ol>
             <p>{t.protokol.susulan}</p>
-          </section>
+          </Bab>
 
-          <section id="jalan" aria-labelledby="jalan-judul">
-            {judul("jalan")}
-            <p>{t.jalan.teks}</p>
+          <Bab id="jalan" judul={t.jalan.judul} teks={t.jalan.teks}>
             <ol className={gaya.langkah}>
               {t.jalan.langkah.map(([teks, perintah], i) => (
                 <li key={i}>
@@ -88,11 +91,9 @@ export function Metode({ bahasa }: { bahasa: Bahasa }) {
                 </li>
               ))}
             </ol>
-          </section>
+          </Bab>
 
-          <section id="tabel" aria-labelledby="tabel-judul">
-            {judul("tabel")}
-            <p>{t.tabel.teks}</p>
+          <Bab id="tabel" judul={t.tabel.judul} teks={t.tabel.teks}>
             <div className={tabel.gulung} tabIndex={0} role="region" aria-label={`${t.tabel.kepala.join(", ")} (CSV)`}>
               <table className={`${tabel.tabel} ${gaya.unduhan}`}>
                 <thead><tr>{t.tabel.kepala.map((k) => <th key={k} scope="col">{k}</th>)}</tr></thead>
@@ -107,7 +108,7 @@ export function Metode({ bahasa }: { bahasa: Bahasa }) {
                 </tbody>
               </table>
             </div>
-          </section>
+          </Bab>
         </div>
       </main>
       <Penutup bahasa={bahasa} halaman="metode" />

@@ -19,18 +19,21 @@ export type IsiPapan = { judul: string; naskah: string; klaim: string; hitung: s
 
 function Tanda({ penuh }: { penuh: boolean }) {
   return (
-    <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" className={gaya.tanda}>
-      <circle cx="6.5" cy="6.5" r="5" fill={penuh ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" />
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={gaya.tanda}>
+      <circle cx="6" cy="6" r="4.75" fill={penuh ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }
 
-/** Jadwal klaim: tiap baris menunjuk bagian naskah, isinya, angkanya, dan letak buktinya di halaman ini. */
+/** Papan keberangkatan: tiap baris satu klaim, dengan nomor bagian naskah, angkanya, dan jalan ke buktinya di halaman ini. */
 export function Papan({ isi, bahasa }: { isi: IsiPapan; bahasa: Bahasa }) {
   return (
-    <div className={gaya.papan}>
-      <table role="table" className={gaya.tabel}>
-        <caption className="hanya-pembaca">{isi.judul}</caption>
+    <section className={`${gaya.papan} gelap`} aria-labelledby="papan-judul">
+      <div className={gaya.kepala}>
+        <h2 id="papan-judul">{isi.judul}</h2>
+        <p>{isi.petunjuk}</p>
+      </div>
+      <table role="table" className={gaya.tabel} aria-labelledby="papan-judul">
         <thead role="rowgroup">
           <tr role="row">
             <th role="columnheader" scope="col">{isi.naskah}</th>
@@ -54,11 +57,10 @@ export function Papan({ isi, bahasa }: { isi: IsiPapan; bahasa: Bahasa }) {
           ))}
         </tbody>
       </table>
-      <p className={gaya.catatan}>
+      <p className={gaya.kunci}>
         <span><Tanda penuh />{isi.hitung}</span>
         <span><Tanda penuh={false} />{isi.tabel}</span>
-        <span>{isi.petunjuk}</span>
       </p>
-    </div>
+    </section>
   );
 }

@@ -1,32 +1,41 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-28T12:50:00Z",
+ "generatedAt": "2026-12-28T16:00:00Z",
  "title": "Design System: Jadwal Bukti",
  "extensions": {
   "colorMeta": {
-   "kuning-jadwal": {
+   "kuning-rambu": {
     "role": "primary",
-    "displayName": "Kuning Jadwal",
-    "canonical": "#ffce00",
-    "tonalRamp": [
-     "#ffffff",
-     "#fff7d6",
-     "#ffeb9c",
-     "#ffce00",
-     "#dba400",
-     "#8f6700",
-     "#4a3500"
-    ]
+    "displayName": "Kuning Rambu",
+    "canonical": "#ffce00"
    },
    "merah-ma": {
     "role": "secondary",
     "displayName": "Merah MA",
-    "canonical": "#c8102e"
+    "canonical": "#cf2845",
+    "tonalRamp": [
+     "#ffebea",
+     "#ffcecf",
+     "#fba7a9",
+     "#f16f78",
+     "#cf2845",
+     "#920528",
+     "#5a0416"
+    ]
    },
    "biru-butterworth": {
     "role": "secondary",
     "displayName": "Biru Butterworth",
-    "canonical": "#0054b4"
+    "canonical": "#2573d2",
+    "tonalRamp": [
+     "#e8f1fe",
+     "#c8defd",
+     "#9dc4f8",
+     "#69a0eb",
+     "#2573d2",
+     "#044b97",
+     "#022c5e"
+    ]
    },
    "tinta": {
     "role": "neutral",
@@ -39,33 +48,42 @@
     "displayName": "Display",
     "purpose": "Judul halaman hasil saja."
    },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Judul grafik di dalam bingkai."
+   },
    "angka-tabel": {
     "displayName": "Angka tabel",
-    "purpose": "Sel angka, sumbu bagan, dan menu di ponsel."
+    "purpose": "Sel angka, sumbu grafik, peta jalur, dan menu di ponsel."
    }
   },
   "shadows": [],
   "motion": {
    "library": "@animate-ui/react 2 + motion 15",
    "tokens": {
-    "tanda-bagan": "spring.progress",
+    "tanda-grafik": "spring.progress",
     "penanda-pilihan": "spring.selection (ToggleGroup)",
-    "penanda-rel": "spring.highlight",
+    "penanda-jalur": "spring.highlight",
     "ganti-teks": "transition.swap + blur.icon",
     "buka-tutup": "transition.disclosure (Collapsible)"
    },
-   "reducedMotion": "useShouldReduceMotion dan ReducedMotionConfig; bagan langsung di tempat"
+   "reducedMotion": "useShouldReduceMotion dan ReducedMotionConfig; grafik langsung di tempat"
   },
   "breakpoints": {
    "ponsel": "640px",
-   "tablet": "860px",
-   "rel-menjadi-pilihan": "1080px"
+   "papan-bertumpuk": "760px",
+   "dua-kolom": "1000px",
+   "peta-jalur": "1090px",
+   "layar-pertama-dua-kolom": "1180px",
+   "panel-rapat": "@container panel 620px"
   }
  },
  "narrative": {
-  "northStar": "Jadwal keberangkatan",
+  "northStar": "Peron stasiun",
   "rules": [
+   "Aturan Penunjuk Arah",
    "Aturan Dua Filter",
+   "Aturan Dataset",
    "Aturan Teks Tinta"
   ]
  }

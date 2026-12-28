@@ -29,13 +29,13 @@ const TEKS = {
 export function Penutup({ bahasa, halaman }: { bahasa: Bahasa; halaman: Halaman }) {
   const t = TEKS[bahasa];
   return (
-    <footer className="penutup">
+    <footer className="penutup gelap">
       <div className="wadah">
         <div className="penutup-ajakan">
           <h2>{halaman === "hitung" ? t.ajakanUnduh : t.ajakan}</h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+          <div className="penutup-tombol">
             {halaman !== "hitung" && <Link className="tombol" href={ALAMAT[bahasa].hitung}>{t.tombol}<Panah /></Link>}
-            <a className="tombol tipis" style={{ minHeight: 48 }} href="/unduh/kode-dan-hasil.zip" download>{t.unduh}<span style={{ fontWeight: 450 }}>ZIP, {Math.round(ukuranBerkas("unduh/kode-dan-hasil.zip") / 1024)} KB</span></a>
+            <a className="tombol tipis" href="/unduh/kode-dan-hasil.zip" download>{t.unduh}<span style={{ fontWeight: 450 }}>ZIP, {Math.round(ukuranBerkas("unduh/kode-dan-hasil.zip") / 1024)} KB</span></a>
           </div>
         </div>
         <div className="penutup-catatan">

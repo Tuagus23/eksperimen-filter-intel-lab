@@ -1,0 +1,27 @@
+.judul {
+  margin-bottom: 8px;
+  font-size: var(--teks-label);
+  font-weight: 650;
+}
+
+.daftar {
+  display: grid;
+  list-style: none;
+  font-size: var(--teks-label);
+  line-height: 1.3;
+}
+
+.daftar li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--garis);
+}
+
+.daftar b {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

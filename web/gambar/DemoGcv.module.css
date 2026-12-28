@@ -1,13 +1,13 @@
 .isi {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: 36px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
 }
 
 .kanan {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   justify-items: start;
   min-width: 0;
 }
@@ -18,43 +18,36 @@
   min-width: 0;
 }
 
-.kanan svg {
-  display: block;
-  max-width: 100%;
-}
-
 .nama {
-  margin-top: 6px;
+  margin-bottom: 5px;
   font-size: var(--teks-label);
   font-weight: 650;
   line-height: 1.3;
 }
 
-.sumbu {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: -6px;
-  font-family: var(--huruf-ramping);
-  font-size: 0.9375rem;
-  line-height: 1.25;
-  color: var(--tinta-2);
+.nama:not(:first-child) {
+  margin-top: 14px;
 }
 
-.sumbu span:nth-child(2) {
-  text-align: center;
+.sumbu {
+  margin-top: -4px;
+  font-size: var(--teks-kecil);
+  line-height: 1.35;
+  color: var(--tinta-2);
 }
 
 .bacaan {
   display: grid;
-  gap: 2px;
-  margin-top: 6px;
+  gap: 1px;
+  margin-top: 4px;
+  font-size: var(--teks-label);
   font-variant-numeric: tabular-nums;
 }
 
 .bacaan div {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 16px;
 }
 
@@ -69,19 +62,17 @@
 
 .bacaan .rugi {
   margin-top: 6px;
-  padding-top: 8px;
-  border-top: 1.5px solid var(--tinta);
+  padding-top: 6px;
+  border-top: 1px solid var(--garis);
 }
 
 .rugi dt {
   color: var(--tinta);
 }
 
-.garis {
-  width: 18px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--bw);
+.rugi dd {
+  font-size: 1.25rem;
+  font-weight: 750;
 }
 
 .putus {
@@ -93,12 +84,12 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--garis-tegas);
+  background: var(--tinta-3);
 }
 
-@media (max-width: 960px) {
+@container panel (max-width: 620px) {
   .isi {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 22px;
   }
 }

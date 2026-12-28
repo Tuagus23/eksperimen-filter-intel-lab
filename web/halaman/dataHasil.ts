@@ -5,7 +5,7 @@ import type { WaktuJendela } from "@/gambar/MalamSiang";
 import type { Profil } from "@/gambar/ProfilUjung";
 import type { Terdahulu } from "@/gambar/SkalaDerau";
 import type { BarisAturan } from "@/gambar/TabelAturan";
-import type { BarisBanding } from "@/gambar/TabelBanding";
+import type { BarisBanding } from "@/gambar/Banding";
 import type { BarisKetahanan } from "@/gambar/TabelKetahanan";
 import type { Tarif } from "@/gambar/TarifSalah";
 import type { PanelTeori } from "@/gambar/TebakanTeori";

@@ -14,7 +14,7 @@
   flex: 1;
   height: 6px;
   border-radius: 3px;
-  background: var(--garis);
+  background: var(--panel-2);
 }
 
 .isi {
@@ -28,9 +28,9 @@
   display: block;
   width: 26px;
   height: 26px;
-  border: 3px solid var(--tinta);
+  border: 7px solid var(--tinta);
   border-radius: 50%;
-  background: var(--kuning);
+  background: var(--kertas);
 }
 
 .kenop:focus-visible {

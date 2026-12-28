@@ -1,13 +1,19 @@
 .halaman {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 56px;
-  padding-top: 48px;
+  gap: 64px;
+  padding-top: 28px;
 }
 
-.mulai {
+.mulai,
+.panel {
   display: grid;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  min-width: 0;
+  padding: 26px 28px;
+  border-radius: var(--sudut-panel);
+  background: var(--panel);
 }
 
 .kendali {
@@ -35,7 +41,7 @@
   position: relative;
   height: 6px;
   border-radius: 3px;
-  background: var(--garis);
+  background: var(--panel-2);
 }
 
 .isi {
@@ -51,9 +57,9 @@
   width: 18px;
   height: 18px;
   margin: -9px 0 0 -9px;
-  border: 3px solid var(--garis-tegas);
+  border: 3px solid var(--tinta-3);
   border-radius: 50%;
-  background: var(--kertas);
+  background: var(--panel);
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -97,25 +103,21 @@
 .gagal {
   padding: 14px 18px;
   border: 1.5px solid var(--ma);
-  border-radius: 6px;
-  background: var(--ma-muda);
-}
-
-.hasil {
-  min-width: 0;
+  border-radius: 8px;
+  background: var(--ma-1);
 }
 
 .kosong {
-  padding: 28px 24px;
-  border-radius: 8px;
-  background: var(--abu);
+  padding-top: 18px;
+  border-top: 1px solid var(--garis);
   color: var(--tinta-2);
 }
 
 .ringkas {
   display: grid;
-  gap: 8px;
-  margin-bottom: 24px;
+  gap: 6px;
+  padding-top: 24px;
+  border-top: 1px solid var(--garis);
 }
 
 .ringkas p {
@@ -141,7 +143,7 @@ table.banding {
   display: inline-block;
   margin-right: 12px;
   padding: 0 8px 1px;
-  border-radius: 3px;
+  border-radius: 5px;
   background: var(--kuning);
 }
 
@@ -166,14 +168,20 @@ table.banding {
 
 .pasangan {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  padding-top: 40px;
-  border-top: 1.5px solid var(--tinta);
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: start;
+  padding-top: 44px;
+  border-top: 1px solid var(--garis);
 }
 
-.pasangan > p {
-  max-width: 58ch;
+.kiri {
+  display: grid;
+  gap: 14px;
+}
+
+.kiri h2 {
+  font-size: 1.75rem;
 }
 
 .pilih {
@@ -187,12 +195,33 @@ table.banding {
   overflow-x: auto;
 }
 
+.cocok {
+  margin-top: 12px;
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
 .judulPasangan {
-  margin: 20px 0 14px;
+  margin: 0 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--garis);
   font-weight: 650;
 }
 
+@media (max-width: 1000px) {
+  .pasangan {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 36px;
+  }
+}
+
 @media (max-width: 640px) {
+  .mulai,
+  .panel {
+    margin-inline: calc(-1 * var(--tepi));
+    padding: 22px var(--tepi);
+    border-radius: 0;
+  }
   .banding th,
   .banding td {
     padding-right: 8px;

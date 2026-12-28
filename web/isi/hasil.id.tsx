@@ -24,9 +24,9 @@ export const HASIL_ID: IsiHasil = {
       { no: "4.7", ke: "ketahanan", klaim: "Pada derau 0,1 °C yang sangat berkorelasi, MA yang lebih baik", intel: "ar.intel", cubems: "ar.cubems", hitung: false },
     ],
   },
-  garis: {
-    judul: "Satu garis, satu sensor",
-    teks: "Tiap garis menghubungkan galat satu sensor setelah dihaluskan MA (kiri) dan Butterworth (kanan). Garis yang turun berarti Butterworth lebih dekat ke suhu acuan. Ganti perlakuan ujungnya, lalu lihat ke mana semua garis berbelok.",
+  batang: {
+    judul: "Satu batang, satu sensor",
+    teks: "Batang ke atas berarti Butterworth lebih dekat ke suhu acuan, ke bawah berarti MA. Ganti perlakuan ujungnya, lalu lihat ke mana batangnya berbalik.",
   },
   label: { cara: "Cara menghitung", catatan: "Yang perlu diingat", tabel: "Tabel", daftar: "Bagian naskah", lompat: "Lompat ke bagian" },
   bagian: {

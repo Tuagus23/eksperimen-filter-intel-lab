@@ -1,11 +1,12 @@
 .isi {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 28px;
   align-items: center;
 }
 
 .gulung {
+  position: relative;
   overflow-x: auto;
   padding: 3px;
   margin: -3px;
@@ -13,23 +14,18 @@
 
 .matriks {
   width: 100%;
-  min-width: 600px;
+  min-width: 480px;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: 2px;
+  border-spacing: 3px;
   line-height: 1.2;
 }
 
-.matriks caption {
-  padding-bottom: 10px;
-  text-align: left;
-  font-weight: 650;
-}
-
 .matriks thead th {
-  padding: 2px 4px 6px;
-  font-size: var(--teks-label);
+  padding: 2px 2px 6px;
+  font-size: var(--teks-kecil);
   font-weight: 600;
+  line-height: 1.15;
   vertical-align: bottom;
 }
 
@@ -39,11 +35,12 @@
 
 .matriks .pojok,
 .matriks tbody th {
-  width: 132px;
+  width: 104px;
   padding-left: 0;
   text-align: left;
   font-weight: 600;
-  font-size: var(--teks-label);
+  font-size: var(--teks-kecil);
+  line-height: 1.15;
 }
 
 .matriks td {
@@ -51,56 +48,134 @@
 }
 
 .sel {
+  position: relative;
+  display: block;
   width: 100%;
   height: 46px;
+  padding: 0;
   border: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--huruf-ramping);
   font-size: 1.1875rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
+/* Tanda sama dengan kecil di pojok: MA dan Butterworth diberi perlakuan yang sama. */
+.sel[data-sama]::before {
+  content: attr(data-sama);
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .sel[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--tinta);
-  position: relative;
+  box-shadow: 0 0 0 2.5px var(--tinta);
   z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sel:hover:not([aria-pressed="true"]) {
+    box-shadow: 0 0 0 1.5px var(--tinta-3);
+  }
 }
 
 .bacaan {
   display: grid;
-  gap: 8px;
+  gap: 6px;
+  font-size: var(--teks-label);
   line-height: 1.4;
-}
-
-.bacaan i {
-  display: inline-block;
-  width: 18px;
-  height: 4px;
-  margin-right: 8px;
-  border-radius: 2px;
-  vertical-align: middle;
 }
 
 .besar {
   font-size: 2.75rem;
   font-weight: 780;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+}
+
+.pihak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+
+.pihak i {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.bacaan dl {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--garis);
+}
+
+.bacaan dt {
+  color: var(--tinta-2);
+}
+
+.bacaan dd {
+  font-weight: 600;
 }
 
 .petunjuk {
+  margin-top: 4px;
   font-size: var(--teks-kecil);
   color: var(--tinta-2);
 }
 
-@media (max-width: 640px) {
+.kunci {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.kunci b {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.kunci b i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.sama {
+  margin-left: 14px;
+}
+
+.sama i {
+  margin-right: 6px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+@container panel (max-width: 620px) {
+  .isi {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@container panel (max-width: 480px) {
   .matriks {
     min-width: 0;
+    border-spacing: 2px;
   }
   .matriks .pojok,
   .matriks tbody th {
-    width: 78px;
+    width: 74px;
   }
   .matriks thead th,
   .matriks tbody th {
@@ -108,14 +183,9 @@
     line-height: 1.1;
   }
   .sel {
-    height: 44px;
     font-size: 1.0625rem;
   }
-}
-
-@media (max-width: 960px) {
-  .isi {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+  .sama {
+    margin-left: 0;
   }
 }

@@ -1,0 +1,123 @@
+.bingkai {
+  --isi-butir: 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "bacaan bacaan"
+    "utama tambahan"
+    "gambar gambar"
+    "kaki kaki";
+  gap: 16px 20px;
+  padding: 24px 26px 20px;
+  border-radius: var(--sudut-panel);
+  background: var(--panel);
+}
+
+/* Dua bacaan berdampingan: berapa sensor, dan berapa selisihnya. */
+.bacaan {
+  grid-area: bacaan;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  gap: 0 32px;
+  align-items: baseline;
+  line-height: 1.35;
+}
+
+.besar {
+  font-size: 2.75rem;
+  font-weight: 780;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.besar > span:last-child {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.median strong {
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--teks-label);
+  color: var(--tinta-2);
+}
+
+.sub i {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.utama {
+  grid-area: utama;
+}
+
+.tambahan {
+  grid-area: tambahan;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.gambar {
+  grid-area: gambar;
+}
+
+.gambar svg path {
+  transition: opacity 0.15s ease;
+}
+
+.redup path:not(.terang) {
+  opacity: 0.35;
+}
+
+.arah text {
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.kaki {
+  grid-area: kaki;
+  font-size: var(--teks-kecil);
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
+.kaki {
+  max-width: 61ch;
+}
+
+.kaki strong {
+  color: var(--tinta);
+}
+
+@media (max-width: 760px) {
+  .bingkai {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "bacaan" "utama" "gambar" "tambahan" "kaki";
+    margin-inline: calc(-1 * var(--tepi));
+    padding: 22px var(--tepi) 20px;
+    border-radius: 0;
+  }
+  .bacaan {
+    gap: 0 20px;
+  }
+  .besar {
+    font-size: 2.375rem;
+  }
+  .besar > span:last-child,
+  .median strong {
+    font-size: 1.1875rem;
+  }
+}

@@ -44,15 +44,16 @@ export function Hitung({ bahasa }: { bahasa: Bahasa }) {
   const t = HITUNG[bahasa];
   return (
     <>
-      <Kepala bahasa={bahasa} halaman="hitung">
+      <Kepala bahasa={bahasa} halaman="hitung" />
+      <main id="isi">
         <JudulHalaman judul={t.judul}><p>{t.pengantar}</p></JudulHalaman>
-      </Kepala>
-      <main id="isi" className="wadah">
+        <div className="wadah">
         <HitungUlang bahasa={bahasa} python={{ intel: python("intel"), cubems: python("cubems") }} ukuran={{ intel: ukuranBerkas("rekaman/intel.bin"), cubems: ukuranBerkas("rekaman/cubems.bin") }} />
         <section className={gaya.cara} aria-labelledby="cara-judul">
           <h2 id="cara-judul">{t.caraJudul}</h2>
           <dl>{t.cara.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
         </section>
+        </div>
       </main>
       <Penutup bahasa={bahasa} halaman="hitung" />
     </>

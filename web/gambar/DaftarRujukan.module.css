@@ -1,8 +1,8 @@
 .halaman {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
-  padding-top: 40px;
+  gap: 24px;
+  padding-top: 28px;
 }
 
 .kendali {
@@ -32,7 +32,7 @@
   height: 44px;
   padding: 0 14px;
   border: 1.5px solid var(--tinta);
-  border-radius: 4px;
+  border-radius: var(--sudut);
   background: var(--kertas);
   font-size: 1rem;
   font-weight: 500;
@@ -51,8 +51,8 @@
 
 .kosong {
   padding: 28px 24px;
-  border-radius: 8px;
-  background: var(--abu);
+  border-radius: var(--sudut-panel);
+  background: var(--panel);
 }
 
 .kosong button {
@@ -65,7 +65,7 @@
 
 .daftar {
   list-style: none;
-  border-top: 3px solid var(--tinta);
+  border-top: 1.5px solid var(--tinta);
 }
 
 .daftar li {

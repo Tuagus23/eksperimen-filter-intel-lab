@@ -19,13 +19,13 @@ type Kolom = "id" | "derau" | "derau_malam" | "bacaan" | "rekaman" | "kelengkapa
 
 const TEKS = {
   id: {
-    ujung: "Perlakuan ujung", sama: "Sama untuk keduanya", scipy: "Bawaan SciPy", derau: "Derau tambahan (°C)", cari: "Cari sensor", unduh: "Unduh tabel ini (CSV)", kosong: "Tidak ada sensor yang cocok dengan pencarian itu.", hapus: "Hapus pencarian",
+    ujung: "Perlakuan ujung", sama: "Disamakan", scipy: "Bawaan SciPy", derau: "Derau tambahan (°C)", cari: "Cari sensor", unduh: "Unduh tabel ini (CSV)", kosong: "Tidak ada sensor yang cocok dengan pencarian itu.", hapus: "Hapus pencarian",
     kolom: { id: "Sensor", derau: "Derau (°C)", derau_malam: "Derau malam (°C)", bacaan: "Bacaan", rekaman: "Rekaman 6 jam", kelengkapan: "Kelengkapan", jendela_terbaik: "Jendela terbaik", ma: "Galat MA (°C)", bw: "Galat Butter\u00adworth (°C)", beda: "Keunggulan Butter\u00adworth" } as Record<Kolom, string>,
     kelompok: ["Data asli", "Dengan derau tambahan"], tanpa: "tanpa MA", rinci: "Rincian sensor", jam: "Derau menurut jam (°C)", median: "median semua sensor", ini: "sensor ini", keunggulan: "Keunggulan Butterworth (%) menurut derau tambahan",
     tanpaRekaman: "Sensor ini tidak punya rekaman 6 jam yang cukup lengkap, jadi hanya deraunya yang ditaksir.", banyak: (a: number, b: number) => `${a} dari ${b} sensor`, judul: "Daftar sensor", pukul: "pukul", bw: "Butterworth lebih baik", malb: "MA lebih baik",
   },
   en: {
-    ujung: "Record ends", sama: "Same for both", scipy: "SciPy defaults", derau: "Added noise (°C)", cari: "Find a sensor", unduh: "Download this table (CSV)", kosong: "No sensor matches that search.", hapus: "Clear search",
+    ujung: "Record ends", sama: "Matched", scipy: "SciPy defaults", derau: "Added noise (°C)", cari: "Find a sensor", unduh: "Download this table (CSV)", kosong: "No sensor matches that search.", hapus: "Clear search",
     kolom: { id: "Sensor", derau: "Noise (°C)", derau_malam: "Night noise (°C)", bacaan: "Readings", rekaman: "6-hour records", kelengkapan: "Complete\u00adness", jendela_terbaik: "Best window", ma: "MA error (°C)", bw: "Butter\u00adworth error (°C)", beda: "Advantage of Butter\u00adworth" } as Record<Kolom, string>,
     kelompok: ["Original data", "With added noise"], tanpa: "no MA", rinci: "Sensor details", jam: "Noise by hour (°C)", median: "median of all sensors", ini: "this sensor", keunggulan: "Advantage of Butterworth (%) by added noise",
     tanpaRekaman: "This sensor has no 6-hour record that is complete enough, so only its noise is estimated.", banyak: (a: number, b: number) => `${a} of ${b} sensors`, judul: "List of sensors", pukul: "at", bw: "Butterworth better", malb: "MA better",
@@ -72,13 +72,13 @@ function JamSensor({ bahasa, s, tengah }: { bahasa: Bahasa; s: Baris; tengah: (n
             <g key={v}><line x1={40} x2={lebar} y1={y(v)} y2={y(v)} stroke="var(--garis)" /><text x={34} y={y(v)} dy="0.35em" textAnchor="end">{ringkas(bahasa, Number(v.toFixed(4)))}</text></g>
           ))}
           {[0, 6, 12, 18, 23].map((v) => <text key={v} x={x(v)} y={tinggi - 3} textAnchor={v === 23 ? "end" : "middle"}>{v}</text>)}
-          <path d={tengah.map((v, i) => (v === null ? "" : `${i === 0 ? "M" : "L"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)).join("")} fill="none" stroke="var(--garis-tegas)" strokeWidth={2} />
-          {s.derau_jam.map((v, i) => <circle key={i} ref={(el) => { titik.current[i] = el; }} cx={x(i)} r={4.4} fill="var(--kuning)" stroke="var(--tinta)" strokeWidth={1.4} />)}
+          <path d={tengah.map((v, i) => (v === null ? "" : `${i === 0 ? "M" : "L"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`)).join("")} fill="none" stroke="var(--tinta-3)" strokeWidth={2} />
+          {s.derau_jam.map((v, i) => <circle key={i} ref={(el) => { titik.current[i] = el; }} cx={x(i)} r={4.4} fill="var(--tinta)" stroke="var(--panel)" strokeWidth={1.4} />)}
         </svg>
       </div>
       <ul className={bagan.legenda}>
-        <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="var(--kuning)" stroke="var(--tinta)" strokeWidth="1.4" /></svg>{t.ini}</li>
-        <li><svg width="22" height="8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="var(--garis-tegas)" strokeWidth="2" /></svg>{t.median}</li>
+        <li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="var(--tinta)" /></svg>{t.ini}</li>
+        <li><svg width="22" height="8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="var(--tinta-3)" strokeWidth="2" /></svg>{t.median}</li>
       </ul>
     </div>
   );
@@ -117,6 +117,10 @@ export function DaftarSensor({ bahasa }: { bahasa: Bahasa }) {
   const s = semua.find((b) => b.id === pilih[dataset])!;
   const menurutDerau = sigma.map((_, k) => isi(dataset, setelan, k).find((b) => b.id === s.id)!.beda);
   const batas = Math.max(8, ...menurutDerau.map((v) => Math.abs(v ?? 0)));
+  // Batang kecil di kolom terakhir: satu skala untuk semua baris, dari selisih terkecil sampai terbesar di tabel ini.
+  const beda = semua.map((b) => b.beda ?? 0);
+  const [kiriBeda, kananBeda] = [Math.min(0, ...beda), Math.max(0, ...beda)];
+  const letak = (v: number) => (100 * (v - kiriBeda)) / (kananBeda - kiriBeda);
 
   const sel = (b: Baris, k: Kolom): string => {
     const v = b[k];
@@ -203,7 +207,7 @@ export function DaftarSensor({ bahasa }: { bahasa: Bahasa }) {
                     <tr key={b.id} data-pilih={b.id === s.id || undefined} onClick={() => buka(b.id)}>
                       <th scope="row"><button type="button" aria-pressed={b.id === s.id}>{b.id}</button></th>
                       {KOLOM.slice(1).map((k) => (
-                        <td key={k}>{k === "beda" && b.beda !== null ? <span className={gaya.arah}><i style={{ background: b.beda >= 0 ? "var(--bw)" : "var(--ma)" }} title={b.beda >= 0 ? t.bw : t.malb} />{sel(b, k)}</span> : sel(b, k)}</td>
+                        <td key={k}>{k === "beda" && b.beda !== null ? <span className={gaya.arah}><span title={b.beda >= 0 ? t.bw : t.malb}><i style={{ background: b.beda >= 0 ? "var(--bw)" : "var(--ma)", left: `${letak(Math.min(0, b.beda))}%`, width: `${letak(Math.max(0, b.beda)) - letak(Math.min(0, b.beda))}%` }} /><s style={{ left: `${letak(0)}%` }} /></span>{sel(b, k)}</span> : sel(b, k)}</td>
                       ))}
                     </tr>
                   ))}

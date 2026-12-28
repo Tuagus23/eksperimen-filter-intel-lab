@@ -28,7 +28,7 @@ export type IsiHasil = {
   pengantar: string;
   tombol: string;
   papan: IsiPapan;
-  garis: { judul: string; teks: string };
+  batang: { judul: string; teks: string };
   label: { cara: string; catatan: string; tabel: string; daftar: string; lompat: string };
   bagian: Record<NamaBagian, IsiBagian>;
   batasan: { pendek: string; judul: string; butir: [string, Teks][] };

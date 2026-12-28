@@ -1,0 +1,157 @@
+.gulung {
+  position: relative;
+  overflow-x: auto;
+}
+
+.tabel {
+  width: 100%;
+  min-width: 620px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.tabel th,
+.tabel td {
+  padding: 9px 0 8px 10px;
+  white-space: nowrap;
+  text-align: right;
+  vertical-align: top;
+  border-bottom: 1px solid var(--garis);
+}
+
+.tabel tbody th,
+.tabel thead th[rowspan] {
+  padding-left: 0;
+  text-align: left;
+}
+
+.tabel thead th {
+  padding-bottom: 6px;
+  font-size: var(--teks-kecil);
+  font-weight: 600;
+  color: var(--tinta-2);
+  vertical-align: bottom;
+  border-bottom: 1.5px solid var(--tinta);
+}
+
+.tabel thead tr:first-child .kelompok {
+  padding-bottom: 0;
+  padding-left: 26px;
+  text-align: left;
+  border-bottom: 0;
+  font-size: var(--teks-label);
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.tabel tbody th {
+  width: 27%;
+  padding-right: 8px;
+  white-space: normal;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.tabel .awal {
+  padding-left: 26px;
+}
+
+.utama th,
+.utama b {
+  font-weight: 750 !important;
+}
+
+.tabel tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabel b {
+  display: inline-block;
+  min-width: 38px;
+  font-family: var(--huruf-ramping);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.tabel small {
+  display: block;
+  font-size: var(--teks-kecil);
+  line-height: 1.3;
+  color: var(--tinta-2);
+}
+
+/* Batang dari garis nol: ke kanan Butterworth, ke kiri MA. */
+.batang {
+  position: relative;
+  display: inline-block;
+  width: 66px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.batang i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 0 3px 3px 0;
+}
+
+.batang i[data-arah="kiri"] {
+  border-radius: 3px 0 0 3px;
+}
+
+.batang s {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: var(--tinta);
+}
+
+.kunci {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.kunci span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kunci i {
+  width: 18px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+@container panel (max-width: 620px) {
+  .tabel {
+    min-width: 0;
+  }
+  .tabel th,
+  .tabel td {
+    padding-left: 4px;
+  }
+  .tabel .awal {
+    padding-left: 10px;
+  }
+  .tabel tbody th {
+    font-size: var(--teks-label);
+    line-height: 1.2;
+  }
+  .batang {
+    display: block;
+    width: 50px;
+    height: 8px;
+    margin: 4px 0 6px auto;
+  }
+  .batang s {
+    top: -3px;
+    bottom: -3px;
+  }
+}

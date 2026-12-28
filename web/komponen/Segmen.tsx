@@ -4,7 +4,7 @@ import * as ToggleGroup from "@animate-ui/react/primitives/radix-ui/toggle-group
 import type { ReactNode } from "react";
 import gaya from "./Segmen.module.css";
 
-/** Pilihan tunggal berjajar. Penanda kuningnya meluncur ke pilihan baru. */
+/** Pilihan tunggal berjajar. Penandanya meluncur ke pilihan baru. */
 export function Segmen<T extends string>({ label, nilai, pilihan, ubah, tampilLabel = true }: {
   label: string; nilai: T; pilihan: { nilai: T; teks: ReactNode; aria?: string }[]; ubah: (v: T) => void; tampilLabel?: boolean;
 }) {
